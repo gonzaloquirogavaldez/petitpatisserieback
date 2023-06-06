@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{css/style.css}">
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Ysabeau:wght@1;200;400;700&display=swap" rel="stylesheet">
+    <title>Petit Patisserie</title>
+</head>
+<body>
+    <div th:insert="~{header :: header}">
+    </div>
+    <main>
+        <section id="headerStore">
+            <img th:src="@{/img/sources/backgroundStore.png}" alt="background store image" id="storeImg">
+            <div class="container-fluid row" id="brandContainer">
+                <img class="iconHeaderStore " th:src="@{/img/sources/group 1.svg}" alt="icons of cake and more">
+                <img class="" id="brandStore" th:src="@{/img/sources/brand.svg}" alt="brand logo of Petit">
+                <img class="iconHeaderStore " th:src="@{img/sources/flor1.svg}" alt="flower icon">
+            </div>
+            <form action="/searchProducts">
+                <div class="container searchContainer row">
+                    <img class="col-1 icon" th:src="@{/img/icon/lens.svg}" alt="lens icon">
+                    <input class="col-4" type="text" placeholder="Buscar productos" id="searchStore">
+                </div>
+                <div class="row">
+                    <input class="col multipleChoiceStore" type="checkbox" name="optionsCake" id="OptionCake1">
+                    <label class="col" for="OptionCake1"> Clásicas</label>
+                    <input class="col multipleChoiceStore" type="checkbox" name="optionsCake" id="OptionCake2">
+                    <label class="col" for="OptionCake2"> Number / Letter Cake</label>
+                    <input class="col multipleChoiceStore" type="checkbox" name="optionsCake" id="OptionCake3">
+                    <label class="col" for="OptionCake3"> Rellenas</label>
+                    <input class="col multipleChoiceStore" type="checkbox" name="optionsCake" id="OptionCake4">
+                    <label class="col" for="OptionCake4"> Brownies</label>
+                    <input class="col multipleChoiceStore" type="checkbox" name="optionsCake" id="OptionCake5">
+                    <label class="col" for="OptionCake5"> Temáticas</label>
+                    <input class="col multipleChoiceStore" type="checkbox" name="optionsCake" id="OptionCake6">
+                    <label class="col" for="OptionCake6"> Piñatas</label>
+                </div>
+                
+            </form>
+            
+        <section id="showroom"></section>
+        <section id="promotions"></section>
+        <section id="contact"></section>
+    </main>
+    <div th:insert="~{footer :: footer}">
+    </div>
+</body>
+</html>

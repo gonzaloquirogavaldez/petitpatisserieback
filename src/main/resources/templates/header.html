@@ -1,0 +1,39 @@
+<header th:fragment="header" class="container-fluid sticky-top">
+    <nav class="navbar  navbar-expand-xl bg-body-tertiary">
+        <div class="container-fluid d-flex">
+            <a class="navbar-brand" href="/index">
+                <img th:src="@{/img/sources/brand.svg}" alt="brand title" id="brandImg">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse itemsContainerNavbar" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 custom-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/Store">Tienda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Consume">Consumo en Petit</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Gifts">Regalos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Bookings">Reservas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Contact">Contacto</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Account">Cuenta</a>
+                </li>
+                <li class="nav-item row" id="shoppingCartContainer">
+                    <img th:src="@{/img/icon/shoppingCart.svg}" class="col" alt="shoppingCart icon">
+                    <a class="nav-link col" href="/ShoppingCart">Mi carrito</a>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+    <img src="@{/img/sources/header.png}" alt="">
+</header>

@@ -1,0 +1,144 @@
+/*GENERAL STYLE*/
+
+html{
+    font-family: 'Inter', sans-serif;
+}
+
+.iconContainer{
+    max-width: 20%;
+}
+
+/*NAVBAR*/
+
+nav{
+    color: #9C3E65;
+    font-weight: 600;
+}
+
+header{
+    padding: 0px;
+}
+
+h1, h2{
+    text-align: center;
+    color: rgba(156, 62, 101, 1);
+}
+
+.navItem{
+    display: inline;
+    color: rgba(71, 85, 105, 1);
+}
+
+.icon{
+    max-width: 3.5vw;
+}
+
+.active{
+    text-decoration: underline;
+    color:rgba(156, 62, 101, 1)!important;
+
+}
+
+.custom-nav{
+    margin-left: 40%;
+    margin-right: 0px;
+}
+
+#navItemsContainer{
+    text-align: center;
+    align-items: center;
+}
+
+#shoppingCartContainer{
+    font-size: small;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    
+}
+
+#shoppingCartContainer > a {
+    color: rgba(156, 62, 101, 1);
+    white-space: nowrap;
+    padding: 0px;
+}
+
+
+#shoppingCartContainer > img {
+    padding-left: 1vw;
+    padding-right: 10px;
+    max-width: 45px;
+}
+
+#brandImg{
+    width: 10em;
+    padding-left: 6em;
+}
+
+/* FOOTER STYLE's */
+footer{
+    background-image: url("../img/sources/location.svg");
+    color: white;
+    font-weight: 600;
+    border-radius: 30px 30px 0px 0px;
+    padding: 0px!important;
+}
+
+#footerContainerInfo{
+    position: relative;
+    bottom: -100%;
+    background-color: rgba(156, 62, 101, 0.85);
+}
+
+#textContainer{ 
+    padding-left: 30%;
+}
+
+#imgBackgroundFixer{
+    padding-bottom: 5em;
+}
+
+
+/* STORE */
+
+.iconHeaderStore{
+    max-width: 25vw;
+}
+
+.searchContainer{
+    display: block;
+    box-sizing: content-box;
+    width: 50vw;
+    margin-left: 25vw;
+    padding: 0.25em;
+    border: 1px solid #666666;
+    border-radius: 8px;
+}
+
+.multipleChoiceStore{
+    
+}
+
+#storeImg{
+    max-width: 100vw;
+}
+
+#brandContainer{
+    max-width: 100vw;
+    margin-top: 1vw;
+    margin-bottom: 2vh;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+#brandStore{
+    width: 30vw;
+}
+
+#searchStore{
+    border-style: none;
+    width: 80%;
+}
+
