@@ -10,12 +10,31 @@ public class Products {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-    private String name;
-    private String description;
+    private String title;
+    private String ephitet;
     private String category;
+    private String ref;
     private String imgDirectory;
-    private Double prize;
+    private int prize;
+    private int amount;
 
+    public String getRef() {
+        return ref;
+    }
+
+    public void setRef(String ref) {
+        this.ref = ref;
+    }
+
+    public int getAmount() {
+        return amount;
+    }
+
+    public void setAmount(int amount) {
+        this.amount = amount;
+    }
+    
+    
     public Products() {
     }
 
@@ -31,20 +50,20 @@ public class Products {
         return id;
     }
 
-    public String getName() {
-        return name;
+    public String getTitle() {
+        return title;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
-    public String getDescription() {
-        return description;
+    public String getEphitet() {
+        return ephitet;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setEphitet(String ephitet) {
+        this.ephitet = ephitet;
     }
 
     public String getCategory() {
@@ -55,11 +74,11 @@ public class Products {
         this.category = category;
     }
 
-    public Double getPrize() {
+    public int getPrize() {
         return prize;
     }
 
-    public void setPrize(Double prize) {
+    public void setPrize(int prize) {
         this.prize = prize;
     }
 }

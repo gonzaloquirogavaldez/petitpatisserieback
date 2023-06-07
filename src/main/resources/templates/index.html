@@ -25,7 +25,7 @@
                 <img class="iconHeaderStore " th:src="@{/img/sources/group1.svg}" alt="icons of cake and more">
                 <img class="" id="brandStore" th:src="@{/img/sources/brand.svg}" alt="brand logo of Petit">
                 <img class="iconHeaderStore " th:src="@{img/sources/group2.svg}" alt="flower icon">
-            </div>
+            </div> 
             <form action="/searchProducts">
                 <div class="container searchContainer row">
                     <img class="col-1 icon" th:src="@{/img/icon/lens.svg}" alt="lens icon" id="lensStore">
@@ -57,10 +57,41 @@
                         <label for="OptionCake6"> Piñatas</label>
                     </div>
                 </div>
-                
             </form>
-            
-        <section id="showroom"></section>
+        </section> 
+        <section id="showroom" class="row">
+            <div class="col-3"th:each="products : ${products}">
+                <div class="card productsCard">
+                    <div class="cardBody">
+                        <img class="imgProductCard" th:src="@{/recipesImg/{directory}(directory=${products.imgDirectory})}" alt="product Img">
+                        <div class="prizeContainer">
+                            <p class="prizeCardProducts"th:text="'$'+${products.prize}"></p>
+                        </div>
+                        <p class="titleCardProducts" th:text="${products.title}"></p>
+                        <p class="titleEphitetProducts" th:text="${products.ephitet}"></p>
+                        <div class="seeMoreContainer">
+                            <img th:src="@{/img/icon/eye.svg}" alt="eye icon">
+                            <a class="refCardProducts"th:href="@{/{ref}(ref=${products.ref})}">Ver información</a>
+                        </div>
+                        <div class="buttonContainerCard">
+                            <button class="buttonCard addCard">
+                                +
+                            </button>
+                            <button class="buttonCard counterCard">
+                                0
+                            </button>
+                            <button class="buttonCard removeCard">
+                                -
+                            </button>
+                        </div>
+                        <div class="purchaseContainerCard">
+                            <img th:src="@{/img/icon/plus.svg}" alt="plus icon">
+                            <p class="buttonTextProducts">Añadir al carrito</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         <section id="promotions"></section>
         <section id="contact"></section>
     </main>

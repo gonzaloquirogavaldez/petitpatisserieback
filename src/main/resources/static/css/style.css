@@ -36,6 +36,7 @@ h1, h2{
 .active{
     text-decoration: underline;
     color:rgba(156, 62, 101, 1)!important;
+    font-weight: 600!important;
 
 }
 
@@ -100,7 +101,7 @@ footer{
 }
 
 
-/* STORE */
+/* STORE HEADER */
 
 .iconHeaderStore{
     max-width: 16vw;
@@ -154,7 +155,6 @@ footer{
     margin-bottom: 2vh;
     display: flex;
     justify-content: space-between;
-
 }
 
 #brandStore{
@@ -175,3 +175,92 @@ footer{
     width: 40px;
 }
 
+/* SHOWROOM */
+
+.productsCard{
+    background: #FFFFFF;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 30px;
+    box-sizing: content-box;
+    max-width: 18vw;
+    margin-left: 5vw;
+    margin-top: 2vh;
+    margin-bottom: 1vh;
+    padding: 0px;
+    text-align: center;
+}
+
+.imgProductCard{
+    max-width: 100%;
+    border-radius: 30px;
+}
+
+.cardBody{
+    box-sizing: content-box;
+    width: 18vw;
+    padding:0px;
+}
+
+.prizeCardProducts{
+    font-size: 3vw;
+    color: #9C3E65;
+    font-weight: 600;
+}
+
+.titleCardProducts{
+    font-size: 2vw;
+    font-weight: 600;
+    color: #666666;
+    padding: 0px 0.2vw 0px 0.2vw;
+}
+
+.titleEphitetProducts{
+    font-size:1vw;
+    font-weight: 400;
+    padding: 0px 0.2vw 0px 0.2vw;
+}
+
+.refCardProducts{
+    text-decoration: none;
+    color: #9C3E65;
+    font-weight: 600;
+    font-size: 1.2vw;
+}
+
+.buttonCard{
+    border: 1px solid #999999;
+    border-radius: 8px;
+    text-align: center;
+    box-sizing: content-box;
+    width: 5%;
+    font-size: 1.5vw;
+}
+
+.counterCard{
+    width: 5vw;
+}
+
+.buttonContainerCard{
+    margin-top: 4vh;
+}
+
+.purchaseContainerCard{
+    background-color: #9C3E65;
+    border-radius: 10px;
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color:white;
+    margin-top: 3vh;
+    padding: 1vh;
+    box-sizing: content-box;
+    max-width: 100%;
+}
+
+.buttonTextProducts{
+    margin:0px;
+    margin-left: 1vw;
+    font-size: 1.2vw;
+}
