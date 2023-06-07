@@ -30,7 +30,7 @@ h1, h2{
 }
 
 .icon{
-    max-width: 3.5vw;
+    max-width: 40px;
 }
 
 .active{
@@ -103,21 +103,41 @@ footer{
 /* STORE */
 
 .iconHeaderStore{
-    max-width: 25vw;
+    max-width: 16vw;
 }
 
 .searchContainer{
     display: block;
     box-sizing: content-box;
-    width: 50vw;
-    margin-left: 25vw;
+    width: 30vw;
+    margin-left: 35vw;
     padding: 0.25em;
     border: 1px solid #666666;
     border-radius: 8px;
 }
 
-.multipleChoiceStore{
-    
+.multipleChoiceContainer{
+    margin-top: 1em;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    font-size: small;
+    white-space: nowrap;
+}
+
+.itemMultipleChoice{
+    box-sizing: content-box;
+    width: 10em;
+    text-align: center;
+    color: rgba(128, 128, 128, 1);
+
+}
+
+.multipleChoiceStoreInput{
+    height: 1em;
+    width: 2em;
 }
 
 #storeImg{
@@ -134,11 +154,20 @@ footer{
 }
 
 #brandStore{
-    width: 30vw;
+    width: 20vw;
 }
 
 #searchStore{
     border-style: none;
-    width: 80%;
+    box-sizing: content-box;
+    width: 20vw;
+}
+
+#searchStore:focus{
+    outline: none!important;
+}
+
+#lensStore{
+    width: 40px;
 }
 
