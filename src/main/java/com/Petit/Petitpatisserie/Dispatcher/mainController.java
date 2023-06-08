@@ -23,4 +23,6 @@ public class mainController {
         modelMap.addAttribute("products", auxList);
         return "index.html";
     }
+    
+    
 }

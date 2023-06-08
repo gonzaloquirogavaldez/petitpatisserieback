@@ -9,4 +9,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ProductsRepo extends JpaRepository<Products, Long> {
     
+    @Query("SELECT p FROM Products p WHERE p.category = 'cake'")
+    public List viewAllCakes();
 }

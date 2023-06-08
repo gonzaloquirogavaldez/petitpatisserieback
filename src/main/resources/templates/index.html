@@ -91,9 +91,49 @@
                     </div>
                 </div>
             </div>
+            <div id="showroomButtonContainer" class="row">
+                <button class="col-2" id="seeMoreProducts">
+                    Ver más productos
+                </button>
+                <div class="col-2" id="downloadButtonContainer">
+                    <img th:src="@{/img/icon/download.svg}" alt="download icon">
+                    <button id="downloadButton">
+                        Catálogo
+                    </button>
+                </div>
+                
+            </div>
         </section>
-        <section id="promotions"></section>
-        <section id="contact"></section>
+        <section id="promotions">
+            <div>
+                <h1 style="color:red;">
+                    HAY QUE HACER EL CARRUSEL JUNTO CON LA CODIFICACION EN JAVASCRIPT
+                </h1>
+            </div>
+        </section>
+        <section id="contact" class="row">
+            <img class="col-2"th:src="@{/img/sources/Group3.svg}" alt="Decoration img">
+            <div class="col"id="contactFormContainer">
+                <h2 id="formContactTitle">
+                    Recibí todas nuestras noticias
+                </h2>
+                <h5 id="formContactEphitet">
+                    Dejanos tu correo electrónico y descubrí todas las noticias que tenemos para vos.
+                </h5>
+                <form action="/contactSend" method="POST" id="contactFormContainer">
+                    <label class="formContactItem" for="name">Nombre</label>
+                    <input class="formContactItem" type="text" id="name" name="name">
+                    <label class="formContactItem" for="email">Correo electrónico</label>
+                    <input class="formContactItem" type="text" id="email" name="email">
+                    <div class="formContactItem" id="contactFormButtonContainer">
+                        <img th:src="@{/img/icon/arrow.svg}" alt="icon arrow">
+                        <input type="button" value="Enviar" id="formContactButton">
+                    </div>
+                </form>
+            </div>
+            <img class="col-2"th:src="@{/img/sources/Group4.svg}" alt="Decoration img">
+            
+        </section>
     </main>
     <div th:insert="~{footer :: footer}">
     </div>

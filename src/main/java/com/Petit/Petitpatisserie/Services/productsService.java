@@ -13,7 +13,7 @@ public class ProductsService {
     private ProductsRepo productsPersistence;
     
     public List<Products> viewAllProducts() {
-        return productsPersistence.findAll();
+        return productsPersistence.viewAllCakes();
     }
     
 }
