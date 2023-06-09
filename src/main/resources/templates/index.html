@@ -101,16 +101,41 @@
                         Catálogo
                     </button>
                 </div>
-                
             </div>
         </section>
-        <section id="promotions">
-            <div>
-                <h1 style="color:red;">
-                    HAY QUE HACER EL CARRUSEL JUNTO CON LA CODIFICACION EN JAVASCRIPT
-                </h1>
-            </div>
+        <!--<section id="promotions">
+            <div id="promotionsCarousel" class="carousel slide">
+                <div class="carousel-inner">
+                    <div th:each="promotions : ${promotions}">
+                        <div class="promotionsContainer">
+                            <div class="carousel-item active">
+                                <img  th:src="@{/{ref} (ref=${promotions.ref})}" alt="...">
+                                <div class="promotionsTextContainer">
+                                    <h1 th:text="${promotions.title}"></h1>
+                                    <h5 th:text="${promotions.ingredients}"></h5>
+                                    <p th:text="${promotions.discount}"></p>
+                                    <div class="purchaseContainerCard">
+                                        <img th:src="@{/img/icon/plus.svg}" alt="plus icon">
+                                        <p class="buttonTextProducts">Añadir al carrito</p>
+                                    </div>
+                                    <p th:text="${promotions.valid}"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#promotionsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#promotionsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+                </div>
         </section>
+        -->
         <section id="contact" class="row">
             <img class="col-2"th:src="@{/img/sources/Group3.svg}" alt="Decoration img">
             <div class="col"id="contactFormContainer">
@@ -126,7 +151,7 @@
                     <label class="formContactItem" for="email">Correo electrónico</label>
                     <input class="formContactItem" type="text" id="email" name="email">
                     <div class="formContactItem" id="contactFormButtonContainer">
-                        <img th:src="@{/img/icon/arrow.svg}" alt="icon arrow">
+                        <img class="icon" th:src="@{/img/icon/arrow.svg}" alt="icon arrow" id="sendIconButton">
                         <input type="button" value="Enviar" id="formContactButton">
                     </div>
                 </form>
@@ -138,4 +163,5 @@
     <div th:insert="~{footer :: footer}">
     </div>
 </body>
+<script th:src="@{/js/app.js}"></script>
 </html>

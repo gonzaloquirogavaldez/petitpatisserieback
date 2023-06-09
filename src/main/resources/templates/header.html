@@ -9,23 +9,53 @@
             </button>
             <div class="collapse navbar-collapse itemsContainerNavbar" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 custom-nav">
-                <li class="nav-item">
-                    <a class="nav-link active" href="/Store">Tienda</a>
+                <li class="nav-item"> 
+                    <div th:if="${activeItem == 'store'}">
+                        <a class="nav-link active" href="/" id="store">Tienda</a>
+                    </div>
+                    <div th:if="${activeItem != 'store'}">
+                        <a class="nav-link" href="/" id="store">Tienda</a>
+                    </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/Consume">Consumo en Petit</a>
+                    <div th:if="${activeItem == 'consume'}">
+                        <a class="nav-link active" href="/Consume" id="consume">Consumo en Petit</a>
+                    </div>
+                    <div th:if="${activeItem != 'consume'}">
+                        <a class="nav-link" href="/Consume" id="consume">Consumo en Petit</a>
+                    </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/Gifts">Regalos</a>
+                    <div th:if="${activeItem == 'gifts'}">
+                        <a class="nav-link active" href="/Gifts" id="gifts">Regalos</a>
+                    </div>
+                    <div th:if="${activeItem != 'gifts'}">
+                        <a class="nav-link" href="/Gifts" id="gifts">Regalos</a>
+                    </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/Bookings">Reservas</a>
+                    <div th:if="${activeItem == 'bookings'}">
+                        <a class="nav-link active" href="/Bookings" id="bookings">Reservas</a>
+                    </div>
+                    <div th:if="${activeItem != 'bookings'}">
+                        <a class="nav-link" href="/Bookings" id="bookings">Reservas</a>
+                    </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/Contact">Contacto</a>
+                    <div th:if="${activeItem == 'contact'}">
+                        <a class="nav-link active" href="/Contact" id="contact">Contacto</a>
+                    </div>
+                    <div th:if="${activeItem != 'contact'}">
+                        <a class="nav-link" href="/Contact" id="contact">Contacto</a>
+                    </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/Account">Cuenta</a>
+                    <div th:if="${activeItem == 'account'}">
+                        <a class="nav-link active" href="/Account" id="account">Cuenta</a>
+                    </div>
+                    <div th:if="${activeItem != 'account'}">
+                        <a class="nav-link" href="/Account" id="account">Cuenta</a>
+                    </div>
                 </li>
                 <li class="nav-item row" id="shoppingCartContainer">
                     <img th:src="@{/img/icon/shoppingCart.svg}" class="col" alt="shoppingCart icon">
@@ -37,3 +67,14 @@
     </nav>
     <img src="@{/img/sources/header.png}" alt="">
 </header>
+<script>
+    let navItems = document.getElementsByClassName("nav-item");
+    for (i=0; i<navItems.length; i++){
+        navItems[i].children[0].addEventListener('click', (event) => {
+            event.preventDefault();
+            if (event.target.classList.contains("active")){
+                event.target.classList.remove("active");
+            };
+        });
+    };
+</script>

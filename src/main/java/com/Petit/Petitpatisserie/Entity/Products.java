@@ -2,14 +2,14 @@ package com.Petit.Petitpatisserie.Entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import java.util.UUID;
 
 @Entity
 public class Products {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
+    @GeneratedValue(generator = "UUID")
+    private UUID id;
     private String title;
     private String ephitet;
     private String category;
@@ -46,7 +46,7 @@ public class Products {
         this.imgDirectory = imgDirectory;
     }
     
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
