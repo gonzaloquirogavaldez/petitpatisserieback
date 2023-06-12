@@ -1,5 +1,35 @@
-var carouselFather = document.getElementsByClassName("carousel-inner");
-carouselFather.children[0].classList.add('active');
+//Celebration reason enabled script
 
-var promotionsCarousel = document.getElementById("promotionsCarousel");
-promotionsCarousel.classList.add("pointer-event");
+let celebrationYes = document.getElementById("celebrationYes");
+let celebrationNo = document.getElementById("celebrationNo");
+let celebrationReason = document.getElementById("celebrationReason");
+
+celebrationYes.addEventListener('click', () => {
+    if (celebrationReason.disabled){
+        celebrationReason.disabled = false;
+    };
+})
+
+celebrationNo.addEventListener('click', () => {
+    if (!celebrationReason.disabled){
+        celebrationReason.disabled = true;
+    }
+})
+
+
+// Children age enabled script
+let childrenYes = document.getElementById("childrenYes");
+let childrenNo = document.getElementById("childrenNo");
+let childrenAgeBooking = document.getElementById("childrenAgeBooking");
+
+childrenYes.addEventListener('click', () => {
+    if (childrenAgeBooking.disabled){
+        childrenAgeBooking.disabled = false;
+    };
+})
+
+childrenNo.addEventListener('click', () => {
+    if (!childrenAgeBooking.disabled){
+        childrenAgeBooking.disabled = true;
+    }
+})

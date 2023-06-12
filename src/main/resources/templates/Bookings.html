@@ -29,73 +29,79 @@
                 Reservá un lugar en nuestro local y
                 disfrutá de un momento único
             </h3>
-            <form id="bookingForm" action="/requestBookings">
+            <form id="bookingForm" th:action="@{/requestBookings}" th:object="${formBooking}" method="POST">
                 <div class="container">
                     <div class="row">
                         <div id="group1Input" class="col">
-                            <label for="fullnameBooking">Nombre y apellido del que reserva*</label>
-                            <input class="inputFieldBooking" type="text" id="fullnameBooking">
-                            <label for="emailBooking">Correo electrónico*</label>
-                            <input class="inputFieldBooking" type="email" id="emailBooking">
-                            <label for="dayBooking">Selecciona el día*</label>
-                            <input class="inputFieldBooking" type="date" id="dayBooking">
-                            <label for="dinersBooking">Cantidad de comensales que asistirán*</label>
-                            <input class="inputFieldBooking" type="number" id="dinersBooking">
+                            <label class="labelInputBooking" for="fullnameBooking">Nombre y apellido del que reserva*</label>
+                            <input required th:field="*{fullname}" class="inputFieldBooking" type="text" id="fullnameBooking">
+                            <label class="labelInputBooking" for="emailBooking">Correo electrónico*</label>
+                            <input required th:field="*{email}" class="inputFieldBooking" type="email" id="emailBooking">
+                            <label class="labelInputBooking" for="dayBooking">Selecciona el día*</label>
+                            <input required th:field="*{birthday}" class="inputFieldBooking" type="date" id="dayBooking">
+                            <label class="labelInputBooking" for="dinersBooking">Cantidad de comensales que asistirán*</label>
+                            <input required th:field="*{diners}" class="inputFieldBooking" type="number" id="dinersBooking">
                         </div>
                         <div id="group2Input" class="col">  
-                            <label for="dniBooking">D.N.I</label>
-                            <input class="inputFieldBooking" type="number" id="dniBooking">
-                            <label for="telephoneBooking">Teléfono*</label>
-                            <input class="inputFieldBooking" type="number" id="telephoneBooking">
+                            <label class="labelInputBooking" for="dniBooking">D.N.I</label>
+                            <input required th:field="*{dni}" class="inputFieldBooking" type="number" id="dniBooking">
+                            <label class="labelInputBooking" for="telephoneBooking">Teléfono*</label>
+                            <input required th:field="*{cellphone}" class="inputFieldBooking" type="tel" id="telephoneBooking">
                             
-                            <label for="hourBooking">Selecciona la hora*</label>
-                            <input class="inputFieldBooking" type="time" id="hourBooking">
+                            <label class="labelInputBooking" for="hourBooking">Selecciona la hora*</label>
+                            <input required th:field="*{hour}" class="inputFieldBooking" type="time" id="hourBooking">
                             
-                            <label for="placeBooking">Selecciona lugar*</label>
-                            <select name="placeBooking" id="placeBooking">
+                            <label class="labelInputBooking" for="placeBooking">Selecciona lugar*</label>
+                            <select required th:field="*{place}" name="placeBooking" id="placeBooking">
                                 <option class="inputFieldBooking" value="barra">Barra</option>
                                 <option class="inputFieldBooking" value="outside">Adentro</option>
                                 <option class="inputFieldBooking" value="inside">Afuera</option>
                             </select>
                         </div>
                         <div id="group3Input">
-                            <p>¿Nos visita algún celíaco, intolerante a la lactosa, vegano o vegetariano?</p>
                             <div class="row">
-                                <label class="col">
-                                    <input class="inputFieldBooking" type="radio" name="specialDietBooking" value="yes"> Si
+                                <p class="textFormBooking">¿Nos visita algún celíaco, intolerante a la lactosa, vegano o vegetariano?</p>
+                                <label class="col-2">
+                                    <input th:field="*{itsCeliac}"required type="radio" name="specialDietBooking" th:value="yes"> Si
                                 </label>
-                                <label class="col">
-                                    <input class="inputFieldBooking" type="radio" name="specialDietBooking" value="no"> No
+                                <label class="col-2">
+                                    <input th:field="*{itsCeliac}"required type="radio" name="specialDietBooking" th:value="no"> No
                                 </label>
                             </div>
                             <div class="row">
-                                <p>¿Nos visita algún niño/a?</p>
-                                <label class="col">
-                                    <input class="inputFieldBooking" type="radio" name="childrenBooking"> Si
+                                <p class="textFormBooking">¿Nos visita algún niño/a?</p>
+                                <label class="col-2">
+                                    <input th:field="*{itsChildren}" required type="radio" name="childrenBooking" id="childrenYes" th:value="yes"> Si
                                 </label>
-                                <label class="col">
-                                    <input class="inputFieldBooking" type="radio" name="childrenBooking">No
+                                <label class="col-2">
+                                    <input th:field="*{itsChildren}" required type="radio" name="childrenBooking" id="childrenNo" th:value="no">No
                                 </label>
+                                <div class="col fieldAuxiliary">
+                                    <label for="childrenAgeBooking">Edad de los niños</label>
+                                    <input th:field="*{numberOfChildren}" class="inputFieldBooking" type="number" id="childrenAgeBooking" disabled>
+                                </div>
                             </div>
-                            <label for="childrenAgeBooking">Edad de los niños</label>
-                            <input class="inputFieldBooking" type="number" id="childrenAgeBooking" disabled>
+                            
                             
                             <div class="row">
-                                <p>¿Es un festejo?</p>
-                                <label class="col">
-                                    <input class="inputFieldBooking" type="radio" name="celebration"> Si
+                                <p class="textFormBooking">¿Es un festejo?</p>
+                                <label class="col-2">
+                                    <input th:field="*{itsParty}" required type="radio" name="celebration" id="celebrationYes" th:value="yes"> Si
                                 </label>
-                                <label class="col">
-                                    <input class="inputFieldBooking" type="radio" name="celebration"> No
+                                <label class="col-2">
+                                    <input th:field="*{itsParty}" required type="radio" name="celebration" id="celebrationNo" th:value="no"> No
                                 </label>
+                                <div class="col fieldAuxiliary">
+                                    <label for="celebrationReason">¿Por qué motivo?</label>
+                                    <input th:field="*{partyReason}" class="inputFieldBooking" type="text" id="celebrationReason" disabled>
+                                </div>
                             </div>
-                            <label for="celebrationReason">¿Por qué motivo?</label>
-                            <input class="inputFieldBooking" type="text" id="celebrationReason" disabled>
+                            
                         </div>
                     </div>
                     <div id="buttonSendBookingContainer">
                         <img th:src="@{/img/icon/check.svg}" alt="check icon" class="icon">
-                        <input type="button" value="Reservar" id="buttonSendBooking">
+                        <input type="submit" value="Reservar" id="buttonSendBooking">
                     </div>
                 </div>
             </form>
@@ -105,4 +111,5 @@
     <div th:insert="~{footer :: footer}">
     </div>
 </body>
+<script th:src="@{/js/app.js}"></script>
 </html>
