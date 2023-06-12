@@ -2,6 +2,7 @@ package com.Petit.Petitpatisserie.Services;
 
 import com.Petit.Petitpatisserie.Entity.Booking;
 import com.Petit.Petitpatisserie.Repositories.BookingRepo;
+import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,5 +22,10 @@ public class BookingService {
         }
         
         bookingRepo.save(newBooking);
+    }
+    
+    public boolean searchByDni(String dni){
+        Optional<Booking> bookingResponse = bookingRepo.searchByDni(dni);
+        return bookingResponse.isPresent();
     }
 }

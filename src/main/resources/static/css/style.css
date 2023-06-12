@@ -461,3 +461,45 @@ footer{
 input:disabled{
     color:red;
 }
+
+/*BOOKING RESPONSE*/
+
+#textContainerBookingResponse{
+    text-align: center;
+    color: #666666;
+    box-sizing: content-box;
+    width: 50vw;
+    margin-left: 18%;
+}
+
+#textContainerBookingResponse > h2{
+    font-size: 3vw;
+}
+
+#textContainerBookingResponse > h5{
+    font-size: 1.5vw;
+}
+
+#buttonContainerBookingResponse{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #9C3E65;
+    width: 15vw;
+    border-radius: 10px;
+    padding: 5px;
+    margin-left: 40%;
+    margin-top: 4vh;
+}
+
+#buttonBookingResponse{
+    background-color: #9C3E65;
+    border: none;
+    color:white;
+    font-weight: 600;
+    font-size: 1.5vw;
+}
+
+#containerBookingResponse{
+    margin: 15vh;
+}

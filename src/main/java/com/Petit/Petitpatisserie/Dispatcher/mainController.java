@@ -14,7 +14,6 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class mainController {
@@ -46,10 +45,16 @@ public class mainController {
     }
     
     @PostMapping("/requestBookings")
-    public String bookings(@ModelAttribute("formBooking") Booking booking){
+    public String bookings(ModelMap modelMap,@ModelAttribute("formBooking") Booking booking){
+        modelMap.addAttribute("activeItem", "bookings");
+        if (!bookingService.searchByDni(booking.getDni())){
+            bookingService.newBooking(booking);
+            return "BookingResponse.html";
+        } else {
+            return "Store.html";
+        }
         
-        bookingService.newBooking(booking);
-        return "bookings.html";
+        
     }
     
 }

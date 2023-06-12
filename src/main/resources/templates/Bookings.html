@@ -29,6 +29,8 @@
                 Reservá un lugar en nuestro local y
                 disfrutá de un momento único
             </h3>
+        </section>
+        <section>
             <form id="bookingForm" th:action="@{/requestBookings}" th:object="${formBooking}" method="POST">
                 <div class="container">
                     <div class="row">
@@ -106,7 +108,6 @@
                 </div>
             </form>
         </section>
-        
     </main>
     <div th:insert="~{footer :: footer}">
     </div>
