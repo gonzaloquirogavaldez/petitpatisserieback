@@ -73,6 +73,10 @@ header{
     padding-left: 6em;
 }
 
+#headerImg{
+    width: 99vw;
+}
+
 /* FOOTER STYLE's */
 footer{
     background-image: url("../img/sources/location.svg");
@@ -502,4 +506,40 @@ input:disabled{
 
 #containerBookingResponse{
     margin: 15vh;
+}
+
+
+/* CONTACT */ 
+.contactTextContainer{
+    margin-left: 14vw;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.inputFieldContact{
+    box-sizing: content-box;
+    width: 59vw;
+    border-radius: 10px;
+    border: 1px solid #666666;
+}
+
+#buttonSendContactContainer{
+    background-color: #9C3E65;
+    width: 10vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 8vh;
+    margin-bottom: 5vh;
+    margin-left: 45%;
+}
+
+#textFormContainer{
+    text-align: center;
+    box-sizing: content-box;
+    width: 35vw;
+    color: #666666;
+    margin-left: 32vw;
 }

@@ -13,19 +13,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Ysabeau:wght@1;200;400;700&display=swap" rel="stylesheet">
-    <title>Petit Patisserie</title>
+    <title>Petit Patisserie - Tienda</title>
 </head>
 <body>
     <div th:insert="~{header :: header}">
     </div>
     <main>
         <section id="headerStore">
-            <img th:src="@{/img/sources/backgroundStore.png}" alt="background store image" id="storeImg">
-            <div class="container-fluid row" id="brandContainer">
-                <img class="iconHeaderStore " th:src="@{/img/sources/group1.svg}" alt="icons of cake and more">
-                <img class="" id="brandStore" th:src="@{/img/sources/brand.svg}" alt="brand logo of Petit">
-                <img class="iconHeaderStore " th:src="@{img/sources/group2.svg}" alt="flower icon">
-            </div> 
             <form action="/searchProducts">
                 <div class="container searchContainer row">
                     <img class="col-1 icon" th:src="@{/img/icon/lens.svg}" alt="lens icon" id="lensStore">

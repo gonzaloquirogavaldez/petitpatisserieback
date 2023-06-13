@@ -6,6 +6,10 @@ import com.Petit.Petitpatisserie.Entity.Promotions;
 import com.Petit.Petitpatisserie.Services.BookingService;
 import com.Petit.Petitpatisserie.Services.ProductsService;
 import com.Petit.Petitpatisserie.Services.PromotionsService;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +18,8 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 @Controller
 public class mainController {
@@ -25,6 +31,8 @@ public class mainController {
     @Autowired
     private BookingService bookingService;
 
+    private static final String UPLOAD_DIRECTORY_IMG_PRODUCTS = System.getProperty("user.dir") + "\\src\\main\\resources\\static\\recipesImg";
+    
     @GetMapping("/")
     public String index(ModelMap modelMap){
         List<Products> productsList = productsService.viewAllProducts();
@@ -49,12 +57,42 @@ public class mainController {
         modelMap.addAttribute("activeItem", "bookings");
         if (!bookingService.searchByDni(booking.getDni())){
             bookingService.newBooking(booking);
-            return "BookingResponse.html";
+            return "redirect:/BookingResponse.html";
         } else {
             return "Store.html";
+        }
+    }
+    
+    @GetMapping("/adminTools")
+    public String adminTools(ModelMap modelMap){
+        modelMap.addAttribute("products", new Products());
+        return "adminTools.html";
+    }
+    
+    
+    @PostMapping("/sendAdminData")
+    public String loadAdminData(@ModelAttribute("products") Products products ,
+            @RequestParam("image") MultipartFile image) throws IOException{
+        try {
+            // Image Load
+            StringBuilder fileNames = new StringBuilder();
+            Path newPathImage = Paths.get(UPLOAD_DIRECTORY_IMG_PRODUCTS, image.getOriginalFilename());
+            fileNames.append(image.getOriginalFilename());
+            Files.write(newPathImage, image.getBytes());
+            
+            products.setImgDirectory(image.getOriginalFilename());
+            productsService.insertNewProduct(products);
+            return "redirect:/adminTools";
+        } catch (IOException e ){
+            throw e;
         }
         
         
     }
     
+    @GetMapping("Contact")
+    public String contactUs(ModelMap modelMap){
+        modelMap.addAttribute("activeItem", "contact");
+        return "Contact.html";
+    }
 }

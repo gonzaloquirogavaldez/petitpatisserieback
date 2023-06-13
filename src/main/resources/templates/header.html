@@ -1,4 +1,4 @@
-<header th:fragment="header" class="container-fluid sticky-top">
+<header th:fragment="header" class="sticky-top">
     <nav class="navbar  navbar-expand-xl bg-body-tertiary">
         <div class="container-fluid d-flex">
             <a class="navbar-brand" href="/">
@@ -65,16 +65,12 @@
             </div>
         </div>
     </nav>
-    <img src="@{/img/sources/header.png}" alt="">
+    <section id="headerImg">
+        <img th:src="@{/img/sources/backgroundStore.png}" alt="background store image" id="storeImg">
+        <div class="container-fluid row" id="brandContainer">
+            <img class="iconHeaderStore " th:src="@{/img/sources/group1.svg}" alt="icons of cake and more">
+            <img class="" id="brandStore" th:src="@{/img/sources/brand.svg}" alt="brand logo of Petit">
+            <img class="iconHeaderStore " th:src="@{img/sources/group2.svg}" alt="flower icon">
+        </div>
+    </section>
 </header>
-<script>
-    let navItems = document.getElementsByClassName("nav-item");
-    for (i=0; i<navItems.length; i++){
-        navItems[i].children[0].addEventListener('click', (event) => {
-            event.preventDefault();
-            if (event.target.classList.contains("active")){
-                event.target.classList.remove("active");
-            };
-        });
-    };
-</script>
