@@ -283,6 +283,7 @@ footer{
     border-radius: 15px;
     font-weight: 600;
     text-align: center;
+    padding: 3px;
 }
 
 #downloadButtonContainer{
@@ -521,6 +522,7 @@ input:disabled{
     width: 59vw;
     border-radius: 10px;
     border: 1px solid #666666;
+    padding: 5px;
 }
 
 #buttonSendContactContainer{

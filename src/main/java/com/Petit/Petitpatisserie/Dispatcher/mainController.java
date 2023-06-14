@@ -54,12 +54,16 @@ public class mainController {
     
     @PostMapping("/requestBookings")
     public String bookings(ModelMap modelMap,@ModelAttribute("formBooking") Booking booking){
-        modelMap.addAttribute("activeItem", "bookings");
-        if (!bookingService.searchByDni(booking.getDni())){
-            bookingService.newBooking(booking);
-            return "redirect:/BookingResponse.html";
-        } else {
-            return "Store.html";
+        try {
+            modelMap.addAttribute("activeItem", "bookings");
+            if (!bookingService.searchByDni(booking.getDni())){
+                bookingService.newBooking(booking);
+                return "redirect:/Bookings";
+            } else {
+                return "Store.html";
+            }
+        } catch (Exception e){
+            throw e;
         }
     }
     
@@ -90,9 +94,14 @@ public class mainController {
         
     }
     
-    @GetMapping("Contact")
+    @GetMapping("/Contact")
     public String contactUs(ModelMap modelMap){
         modelMap.addAttribute("activeItem", "contact");
         return "Contact.html";
+    }
+    
+    @GetMapping("/error")
+    public String error(){
+        return "error.html";
     }
 }

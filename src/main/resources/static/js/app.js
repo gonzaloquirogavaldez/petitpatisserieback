@@ -1,3 +1,5 @@
+
+/// SCRIPT FOR BOOKING.HTML
 //Celebration reason enabled script
 
 let celebrationYes = document.getElementById("celebrationYes");
