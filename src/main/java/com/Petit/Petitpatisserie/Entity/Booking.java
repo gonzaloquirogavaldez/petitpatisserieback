@@ -27,6 +27,24 @@ public class Booking {
     public Booking() {
     }
 
+    public Booking(String fullname, String email, String birthday, String diners, String dni, String cellphone, String hour, String place, String itsCeliac, String itsChildren, String numberOfChildren, String itsParty, String partyReason) {
+        this.fullname = fullname;
+        this.email = email;
+        this.birthday = birthday;
+        this.diners = diners;
+        this.dni = dni;
+        this.cellphone = cellphone;
+        this.hour = hour;
+        this.place = place;
+        this.itsCeliac = itsCeliac;
+        this.itsChildren = itsChildren;
+        this.numberOfChildren = numberOfChildren;
+        this.itsParty = itsParty;
+        this.partyReason = partyReason;
+    }
+    
+    
+
     public UUID getId() {
         return id;
     }

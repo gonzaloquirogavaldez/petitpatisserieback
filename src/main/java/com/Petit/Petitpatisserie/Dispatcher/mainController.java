@@ -1,5 +1,6 @@
 package com.Petit.Petitpatisserie.Dispatcher;
 
+import com.Petit.Petitpatisserie.DTO.BookingDTO;
 import com.Petit.Petitpatisserie.Entity.Booking;
 import com.Petit.Petitpatisserie.Entity.Products;
 import com.Petit.Petitpatisserie.Entity.Promotions;
@@ -53,11 +54,11 @@ public class mainController {
     }
     
     @PostMapping("/requestBookings")
-    public String bookings(ModelMap modelMap,@ModelAttribute("formBooking") Booking booking){
+    public String bookings(ModelMap modelMap,@ModelAttribute("formBooking") BookingDTO bookingDTO){
         try {
             modelMap.addAttribute("activeItem", "bookings");
-            if (!bookingService.searchByDni(booking.getDni())){
-                bookingService.newBooking(booking);
+            if (!bookingService.searchByDni(bookingDTO.getDni())){
+                bookingService.newBooking(bookingDTO);
                 return "redirect:/Bookings";
             } else {
                 return "Store.html";
@@ -90,8 +91,6 @@ public class mainController {
         } catch (IOException e ){
             throw e;
         }
-        
-        
     }
     
     @GetMapping("/Contact")
