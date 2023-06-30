@@ -1,12 +1,14 @@
 package com.Petit.Petitpatisserie.Dispatcher;
 
 import com.Petit.Petitpatisserie.DTO.BookingDTO;
+import com.Petit.Petitpatisserie.DTO.UserDTO;
 import com.Petit.Petitpatisserie.Entity.Booking;
 import com.Petit.Petitpatisserie.Entity.Products;
 import com.Petit.Petitpatisserie.Entity.Promotions;
 import com.Petit.Petitpatisserie.Services.BookingService;
 import com.Petit.Petitpatisserie.Services.ProductsService;
 import com.Petit.Petitpatisserie.Services.PromotionsService;
+import com.Petit.Petitpatisserie.Services.UserService;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,6 +33,8 @@ public class mainController {
     private PromotionsService promotionsService;
     @Autowired
     private BookingService bookingService;
+    @Autowired
+    private UserService userService;
 
     private static final String UPLOAD_DIRECTORY_IMG_PRODUCTS = System.getProperty("user.dir") + "\\src\\main\\resources\\static\\recipesImg";
     
@@ -102,5 +106,31 @@ public class mainController {
     @GetMapping("/error")
     public String error(){
         return "error.html";
+    }
+    
+    @GetMapping("/user/login")
+    public String login(){
+        return "login.html";
+    }
+    
+    @PostMapping("/user/logout")
+    public String logout(){
+        return "redirect:/login?logout='true'";
+    }
+    
+    @GetMapping("/user/register")
+    public String register(ModelMap modelMap){
+        modelMap.addAttribute("user", new UserDTO());
+        return "register.html";
+    }
+    
+    @PostMapping("/user/registerData")
+    public String registerData(@ModelAttribute("user") UserDTO userDTO) throws Exception{
+        if (userDTO.getPassword().length() < 6){
+            return "redirect:/user/register?passwordInvalidLength=true";
+        }
+        
+        userService.saveUser(userDTO);
+        return "redirect:/user/login?register=true";
     }
 }

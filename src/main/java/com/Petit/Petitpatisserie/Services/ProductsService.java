@@ -21,5 +21,4 @@ public class ProductsService {
     public void insertNewProduct(Products products) {
         productsPersistence.save(products);
     }
-    
 }

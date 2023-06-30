@@ -6,6 +6,9 @@
     <title>Document</title>
 </head>
 <body>
+    <div th:if="${Authorities} == false">
+        <p>No tienes permiso para visualizar este recurso.</p>
+    </div>
     <H1 style="color:red;">ERROR</H1>
     <a href="/">CLICK AQUI</a>
 </body>
