@@ -1,0 +1,97 @@
+<mat-drawer-container class="example-container">
+  <mat-drawer #sideNav mode="side" opened="true" class="rigth-drawer">
+  </mat-drawer>
+  <mat-drawer-content class="main-content">
+    <div class="cabecera-cart">
+      <button class="close">X</button>
+      <div class="text">
+        <h2>
+          <img src="assets/img/icon/cart.svg" alt="">
+          Detalle de mi compra
+        </h2>
+        Revisa los productos escogidos
+      </div>
+    </div>
+    <div class="container-cartItem" *ngFor="let cartItem of cart.items">
+      <div class="container-img">
+        <img [src]="cartItem.product.imgDirectory" [alt]="cartItem.product.title">
+      </div>
+      <div class="body-single-card">
+        <H5 class="title">{{cartItem.product.title}}</H5>
+        <p class="description">{{cartItem.product.ephitet}}</p>
+        <div class="container-select">
+          Tamaño
+          <select></select>
+        </div>
+        <div class="quantity-input">
+          <button class="button-quantity" (click)="opertionValue(cartItem,-1)">-</button>
+          <input type="number" id="quantity" min=0 [(ngModel)]="cartItem.quantity">
+          <button class="button-quantity" (click)="opertionValue(cartItem,1)">+</button>
+        </div>
+
+        <div class="container-button" (click)="removeFromCart(cartItem)">
+          <h2>
+            <img src="assets/img/icon/trash.png" alt="">
+            Eliminar
+          </h2>
+        </div>
+
+      </div>
+      <div class="pricie">$ {{cartItem.price}}</div>
+    </div>
+    <div class="checkout">
+        <div class="foods-count">Descuento <h2 class="pricie">0 %</h2></div>
+        <div class="divisor"></div>
+        <div class="total-price">Total a pager <h2 class="pricie">$ {{cart.totalPrice}}</h2></div>
+    </div>
+
+  </mat-drawer-content>
+</mat-drawer-container>
+
+
+
+<!--app-title title="Cart Page" margin="1.5rem 0 0 2.5rem"></!--app-title>
+<!--app-non-found [visible]="cart || !cart.items.length" notFoundMessage="Cart Page Is Empty!"
+  resetLinkText="Go To Homepage"></!--app-non-found>
+<div-- class="container" *ngIf="cart && cart.items.length">
+  <ul>
+    <li *ngFor="let cartItem of cart.items">
+      <div>
+        <img [src]="cartItem.product.imgDirectory" [alt]="cartItem.product.title">
+      </div>
+      <div>
+        <a routerLink="/product/{{cartItem.product.id}}">
+          {{cartItem.product.title}}
+        </a>
+      </div>
+      <div>
+        <select #quantitySelect [value]="cartItem.quantity" (change)="changeQuantity(cartItem,quantitySelect.value)">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+        </select>
+      </div>
+
+      <div>
+        {{cartItem.price | currency}}
+      </div>
+
+      <div>
+        <button class="remove-button" (click)="removeFromCart(cartItem)">
+          Remove
+        </button>
+      </div>
+    </li>
+  </ul>
+
+  <div class="checkout">
+    <div>
+      <div class="foods-count">{{cart.totalCount}}</div>
+      <div class="total-price">{{cart.totalPrice | currency}}</div>
+    </div>
+
+    <a routerLink="/checkout">Proceed to Check</a>
+  </div>
+</div-->

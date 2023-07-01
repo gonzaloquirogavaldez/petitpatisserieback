@@ -1,0 +1,28 @@
+@import '~@angular/material/theming';
+@import '~@angular/material';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+// Incluir los estilos comunes de Angular Material
+@include mat-core();
+
+// Definir las paletas de colores para tu tema utilizando las paletas de Material Design
+$frontend-Petit-primary: mat-palette($mat-indigo);
+$frontend-Petit-accent: mat-palette($mat-pink, A200, A100, A400);
+$frontend-Petit-warn: mat-palette($mat-red);
+
+// Crear el tema de Angular Material con la fuente Inter y las paletas de colores definidas
+$frontend-Petit-theme: mat-light-theme((
+  typography: (
+    font-family: 'Inter, sans-serif'
+  ),
+  color: (
+    primary: $frontend-Petit-primary,
+    accent: $frontend-Petit-accent,
+    warn: $frontend-Petit-warn
+  )
+));
+
+// Incluir los estilos de tema para los componentes de Angular Material
+@include angular-material-theme($frontend-Petit-theme);
+
+// Resto de tus reglas y estilos aquí

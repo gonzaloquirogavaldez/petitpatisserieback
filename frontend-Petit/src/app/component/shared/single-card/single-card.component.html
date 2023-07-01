@@ -1,0 +1,29 @@
+<div class="cabecera">
+  {{data.title}}
+  <button class="close" (click)="closeDialog()">X</button>
+</div>
+<div class="container-img">
+  <img [src]="data.imgDirectory" alt="product-img">
+</div>
+<div class="body-single-card">
+  <div class="pricie">$ {{data.prize}}</div>
+  <H5 class="title">{{data.title}}</H5>
+  <p class="description">{{data.ephitet}}</p>
+  <div class="container-select">
+    Tamaño
+    <select></select>
+  </div>
+  <div class="quantity-input">
+    <button class="button-quantity"> - </button>
+    <input type="number" id="quantity" min="0">
+    <button class="button-quantity"> + </button>
+  </div>
+
+  <div class="container-button">
+    <button class="button-left" (click)="closeDialog()"> Cancelar </button>
+    <button class="button-rigth">
+      <div class="add">+</div>
+      Añadir al carrito </button>
+  </div>
+
+</div>
