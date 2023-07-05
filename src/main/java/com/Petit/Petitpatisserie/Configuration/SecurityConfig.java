@@ -44,6 +44,9 @@ public class SecurityConfig {
                 (exception) -> exception
                         .accessDeniedPage("/error?Authorities=false")
         );
+        
+        http.csrf().ignoringRequestMatchers("/products/**");
+        
 
         return http.build();
     }

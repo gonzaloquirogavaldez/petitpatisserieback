@@ -3,20 +3,29 @@ package com.Petit.Petitpatisserie.Entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotNull;
 import java.util.UUID;
 
 @Entity
 public class Products {
+
     @Id
     @GeneratedValue(generator = "UUID")
     private UUID id;
+    @NotNull
     private String title;
+    @NotNull
     private String ephitet;
+    @NotNull
     private String category;
+    @NotNull
     private String ref;
+    @NotNull
     private String imgDirectory;
-    private int prize;
-    private int amount;
+    @NotNull
+    private Integer prize;
+    @NotNull
+    private Integer amount;
 
     public String getRef() {
         return ref;
@@ -26,18 +35,18 @@ public class Products {
         this.ref = ref;
     }
 
-    public int getAmount() {
+    public Integer getAmount() {
         return amount;
     }
 
-    public void setAmount(int amount) {
+    public void setAmount(Integer amount) {
         this.amount = amount;
     }
 
     public Products() {
     }
 
-    public Products(String title, String ephitet, String category, String ref, String imgDirectory, int prize, int amount) {
+    public Products(String title, String ephitet, String category, String ref, String imgDirectory, Integer prize, Integer amount) {
         this.title = title;
         this.ephitet = ephitet;
         this.category = category;
@@ -47,6 +56,10 @@ public class Products {
         this.amount = amount;
     }
 
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
     public String getImgDirectory() {
         return imgDirectory;
     }
@@ -54,7 +67,7 @@ public class Products {
     public void setImgDirectory(String imgDirectory) {
         this.imgDirectory = imgDirectory;
     }
-    
+
     public UUID getId() {
         return id;
     }
@@ -83,11 +96,11 @@ public class Products {
         this.category = category;
     }
 
-    public int getPrize() {
+    public Integer getPrize() {
         return prize;
     }
 
-    public void setPrize(int prize) {
+    public void setPrize(Integer prize) {
         this.prize = prize;
     }
 }
