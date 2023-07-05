@@ -33,9 +33,18 @@ public class Products {
     public void setAmount(int amount) {
         this.amount = amount;
     }
-    
-    
+
     public Products() {
+    }
+
+    public Products(String title, String ephitet, String category, String ref, String imgDirectory, int prize, int amount) {
+        this.title = title;
+        this.ephitet = ephitet;
+        this.category = category;
+        this.ref = ref;
+        this.imgDirectory = imgDirectory;
+        this.prize = prize;
+        this.amount = amount;
     }
 
     public String getImgDirectory() {

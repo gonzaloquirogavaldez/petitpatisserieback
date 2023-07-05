@@ -10,9 +10,11 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import java.util.Collection;
 import java.util.UUID;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 @Entity
-public class MyUser {
+public class MyUser implements UserDetails {
 
     @Id
     @GeneratedValue(generator = "uuid")
@@ -38,8 +40,6 @@ public class MyUser {
         this.email = email;
         this.rol = rol;
     }
-    
-    
 
     public Collection<Roles> getRol() {
         return rol;
@@ -49,6 +49,7 @@ public class MyUser {
         this.rol = rol;
     }
 
+    @Override
     public String getUsername() {
         return username;
     }
@@ -57,6 +58,7 @@ public class MyUser {
         this.username = username;
     }
 
+    @Override
     public String getPassword() {
         return password;
     }
@@ -77,4 +79,28 @@ public class MyUser {
         return id;
     }
 
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return null;
+    }
+ 
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+ 
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+ 
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+ 
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
 }
