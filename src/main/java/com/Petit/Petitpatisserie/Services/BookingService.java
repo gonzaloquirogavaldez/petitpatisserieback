@@ -1,6 +1,5 @@
 package com.Petit.Petitpatisserie.Services;
 
-import com.Petit.Petitpatisserie.DTO.BookingDTO;
 import com.Petit.Petitpatisserie.Entity.Booking;
 import com.Petit.Petitpatisserie.Repositories.BookingRepo;
 import java.util.Optional;
@@ -13,21 +12,21 @@ public class BookingService {
     @Autowired
     private BookingRepo bookingRepo;
     
-    public void newBooking(BookingDTO bookingDTO){
+    public void newBooking(Booking booking){
         Booking newBooking = new Booking(
-               bookingDTO.getFullname(),
-               bookingDTO.getEmail(),
-               bookingDTO.getBirthday(),
-               bookingDTO.getDiners(),
-               bookingDTO.getDni(),
-               bookingDTO.getCellphone(),
-               bookingDTO.getHour(),
-               bookingDTO.getPlace(),
-               bookingDTO.getItsCeliac(),
-               bookingDTO.getItsChildren(),
-               bookingDTO.getNumberOfChildren(),
-               bookingDTO.getItsParty(),
-               bookingDTO.getPartyReason()
+               booking.getFullname(),
+               booking.getEmail(),
+               booking.getBirthday(),
+               booking.getDiners(),
+               booking.getDni(),
+               booking.getCellphone(),
+               booking.getHour(),
+               booking.getPlace(),
+               booking.getItsCeliac(),
+               booking.getItsChildren(),
+               booking.getNumberOfChildren(),
+               booking.getItsParty(),
+               booking.getPartyReason()
         );
         
         

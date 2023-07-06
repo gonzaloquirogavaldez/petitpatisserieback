@@ -10,4 +10,6 @@ public interface UserRepository extends JpaRepository<MyUser, UUID> {
 
     public MyUser findByUsername(String username);
     
+    public MyUser findByEmail(String email);
+    
 }
