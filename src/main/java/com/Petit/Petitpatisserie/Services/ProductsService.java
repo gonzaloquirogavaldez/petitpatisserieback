@@ -49,4 +49,44 @@ public class ProductsService {
             throw e;
         }
     }
+    
+    @Transactional
+    public boolean updateProduct(Products updateProduct){
+        try {
+            Optional<Products> responseProduct = productsPersistence.findById(updateProduct.getId());
+            if (responseProduct.isEmpty()){
+                return false;
+            }
+            Products auxProduct = productsPersistence.findById(updateProduct.getId()).get();
+            auxProduct.setId(updateProduct.getId());
+            if (updateProduct.getTitle() != null){
+                auxProduct.setTitle(updateProduct.getTitle());
+            }
+            if (updateProduct.getAmount() != null){
+                auxProduct.setAmount(updateProduct.getAmount());
+            }
+            if (updateProduct.getCategory() != null){
+                auxProduct.setCategory(updateProduct.getCategory());
+            }
+            if (updateProduct.getEphitet() != null){
+                auxProduct.setEphitet(updateProduct.getEphitet());
+            }
+            if (updateProduct.getImgDirectory() != null){
+                auxProduct.setImgDirectory(updateProduct.getImgDirectory());
+            }
+            if (updateProduct.getPrize() != null){
+                auxProduct.setPrize(updateProduct.getPrize());
+            }
+            if (updateProduct.getRef() != null){
+                auxProduct.setRef(updateProduct.getRef());
+            }
+
+            productsPersistence.save(auxProduct);
+            return true;
+        } catch (Exception e){
+            throw e;
+        }
+    }
+    
+    
 }
