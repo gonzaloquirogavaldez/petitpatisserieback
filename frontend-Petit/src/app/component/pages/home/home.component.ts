@@ -17,9 +17,10 @@ export class HomeComponent implements OnInit {
       if (params.searchTerm)
         this.products = this.productServ.getAllProductBySearchTerm(params.searchTerm);
       else if (params.tag)
-      this.products = this.productServ.getAllProductByCategory(params.tag)
+        //this.products = this.productServ.getAllProductByCategory(params.tag)
+        return;
       else
-      this.products = this.productServ.getAll()
+        this.products = this.productServ.getAll()
     })
   }
 

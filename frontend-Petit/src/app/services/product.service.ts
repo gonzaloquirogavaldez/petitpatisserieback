@@ -22,9 +22,9 @@ export class ProductService {
     return sample_categories;
   }
 
-  getAllProductByCategory(category: string): Product[] {
+  /*getAllProductByCategory(category: string): Product[] {
     return this.getAll().filter(f => f.category?.includes(category.toLowerCase()));
-  }
+  }*/
 
   getProductById(productId: Product): Product {
     return this.getAll().find(f => f.id === productId.id)?? new Product();
