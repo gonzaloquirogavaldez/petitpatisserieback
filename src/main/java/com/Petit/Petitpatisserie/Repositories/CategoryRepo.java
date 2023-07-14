@@ -13,4 +13,5 @@ public interface CategoryRepo extends JpaRepository<Category, UUID>{
     
     @Query("SELECT c FROM Category c WHERE c.name = :name")
     public Optional<Category> findByName(@Param("name") String name);
+    
 }

@@ -22,6 +22,7 @@ public class Category {
     @GeneratedValue(generator = "UUID")
     private UUID id;
     @NotNull
+    @Column(unique = true)
     private String name;
     private UUID parentNode;
     private String childrenNodes;

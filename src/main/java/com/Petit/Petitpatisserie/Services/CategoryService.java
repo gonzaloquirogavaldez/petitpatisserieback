@@ -110,4 +110,16 @@ public class CategoryService {
             categoryRepo.deleteById(id);
         } 
     }
+    
+    /*
+    @Transactional
+    public void deleteCategory(String name){
+        Optional<Category> responseCategory = categoryRepo.findByName(name);
+        
+        if (responseCategory.isPresent()){
+            Category parentNode = categoryRepo.findById(responseCategory.get().getParentNode()).get();
+            deleteChildren(parentNode, responseCategory.get().getId());
+            categoryRepo.deleteByName(name);
+        } 
+    }*/
 }
