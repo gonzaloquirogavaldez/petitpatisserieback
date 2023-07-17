@@ -1,10 +1,15 @@
 package com.Petit.Petitpatisserie.Dispatcher;
 
+import com.Petit.Petitpatisserie.DTO.ProductsDTO;
+import com.Petit.Petitpatisserie.Entity.Category;
 import com.Petit.Petitpatisserie.Entity.Products;
+import com.Petit.Petitpatisserie.Services.CategoryService;
 import com.Petit.Petitpatisserie.Services.ProductsService;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -23,6 +28,9 @@ public class ProductsController {
     @Autowired
     private ProductsService productsService;
 
+    
+    // Products endpoints
+    
     @GetMapping("/products/viewAll")
     public List<Products> index() {
         List<Products> responseProducts = productsService.viewAllProducts();
@@ -37,15 +45,13 @@ public class ProductsController {
     }
 
     @PostMapping("/products/insert")
-    public ResponseEntity<Object> productsInsert(@RequestBody Products product) {
+    public ResponseEntity<Object> productsInsert(@RequestBody ProductsDTO product) throws Exception {
 
         try {
-            if (product == null || product.getId() != null) {
-                return new ResponseEntity<>("El producto ingresado no puede ser nulo y su Id es generado de manera automatica", HttpStatus.NOT_ACCEPTABLE);
+            if (product == null) {
+                return new ResponseEntity<>("El producto ingresado no puede ser nulo", HttpStatus.NOT_ACCEPTABLE);
             }
-            Map<String, Boolean> dataResponse = new HashMap<>();
-            dataResponse.put("productInsert", productsService.insertNewProduct(product.getAmount(), product.getPrize(), product.getCategory(), product.getEphitet(), product.getImgDirectory(), product.getRef(), product.getTitle()));
-            return new ResponseEntity<>(dataResponse, HttpStatus.OK);
+            return new ResponseEntity<>("response entityu", HttpStatus.ACCEPTED);
         } catch (Exception e) {
             throw e;
         }

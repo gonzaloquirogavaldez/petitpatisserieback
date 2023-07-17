@@ -1,9 +1,15 @@
 package com.Petit.Petitpatisserie.Entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.validation.constraints.NotNull;
+import java.util.Collection;
 import java.util.UUID;
 
 @Entity
@@ -17,47 +23,115 @@ public class Products {
     @NotNull
     private String ephitet;
     @NotNull
-    private String category;
-    @NotNull
-    private String ref;
-    @NotNull
     private String imgDirectory;
     @NotNull
     private Integer prize;
     @NotNull
-    private Integer amount;
-
-    public String getRef() {
-        return ref;
-    }
-
-    public void setRef(String ref) {
-        this.ref = ref;
-    }
-
-    public Integer getAmount() {
-        return amount;
-    }
-
-    public void setAmount(Integer amount) {
-        this.amount = amount;
-    }
+    private Integer stock;
+    @NotNull
+    private Boolean isPromotion;
+    @NotNull
+    private Boolean favorite;
+    @NotNull
+    private Integer starts;
+    @NotNull
+    private String origins;
+    @NotNull
+    private String size;
+    @NotNull
+    private String cookTime;
+    @NotNull
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinTable(
+            name = "products_category",
+            //Link between two tables
+            joinColumns = @JoinColumn(name = "product_id", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "category_id", referencedColumnName = "id")
+    )
+    private Collection<Category> category;
 
     public Products() {
     }
 
-    public Products(String title, String ephitet, String category, String ref, String imgDirectory, Integer prize, Integer amount) {
+    public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, 
+            Boolean isPromotion, Boolean favorite, Integer starts, String origins, String size,
+            String cookTime, Collection<Category> category) {
         this.title = title;
         this.ephitet = ephitet;
-        this.category = category;
-        this.ref = ref;
         this.imgDirectory = imgDirectory;
         this.prize = prize;
-        this.amount = amount;
+        this.stock = stock;
+        this.isPromotion = isPromotion;
+        this.favorite = favorite;
+        this.starts = starts;
+        this.origins = origins;
+        this.size = size;
+        this.cookTime = cookTime;
+        this.category = category;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
+    public Collection<Category> getCategory() {
+        return category;
+    }
+
+    public void setCategory(Collection<Category> category) {
+        this.category = category;
+    }
+
+    public Boolean getIsPromotion() {
+        return isPromotion;
+    }
+
+    public void setIsPromotion(Boolean isPromotion) {
+        this.isPromotion = isPromotion;
+    }
+
+    public Boolean getFavorite() {
+        return favorite;
+    }
+
+    public void setFavorite(Boolean favorite) {
+        this.favorite = favorite;
+    }
+
+    public Integer getStarts() {
+        return starts;
+    }
+
+    public void setStarts(Integer starts) {
+        this.starts = starts;
+    }
+
+    public String getOrigins() {
+        return origins;
+    }
+
+    public void setOrigins(String origins) {
+        this.origins = origins;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
+    }
+
+    public String getCookTime() {
+        return cookTime;
+    }
+
+    public void setCookTime(String cookTime) {
+        this.cookTime = cookTime;
+    }
+    
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
     }
 
     public String getImgDirectory() {
@@ -68,6 +142,10 @@ public class Products {
         this.imgDirectory = imgDirectory;
     }
 
+    public void setId(UUID id) {
+        this.id = id;
+    }
+    
     public UUID getId() {
         return id;
     }
@@ -86,14 +164,6 @@ public class Products {
 
     public void setEphitet(String ephitet) {
         this.ephitet = ephitet;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
     }
 
     public Integer getPrize() {
