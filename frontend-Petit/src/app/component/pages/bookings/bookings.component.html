@@ -1,4 +1,107 @@
-<app-search></app-search>
-<div class="cards-container">
-  <!--app-card *ngFor="let product of products" [product]="product"></!--app-card-->
-</div>
+<form>
+  <div class="container-first-row">
+    <div class="col-left">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre y apellido del que reserva*</mat-label>
+        <input matInput placeholder="Nombre y apellido del que reserva">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Correo electrónico*</mat-label>
+        <input matInput placeholder="Correo electrónico">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Selecciona un día*</mat-label>
+        <input matInput [matDatepicker]="picker" placeholder="Selecciona un día">
+        <mat-datepicker-toggle matSuffix [for]="picker">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+      <h4>Cantidad de comensales que asistirán*</h4>
+      <div class="quantity-input">
+        <button class="button-quantity">
+          <img src="assets/img/icon/rest.svg" alt="rest">
+        </button>
+        <input type="number" id="quantity" min=0>
+        <button class="button-quantity">
+          <img src="assets/img/icon/add.png" alt="add">
+        </button>
+      </div>
+    </div>
+    <div class="col-rigth">
+      <mat-form-field appearance="outline">
+        <mat-label>D.N.I*</mat-label>
+        <input matInput placeholder="DNI">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono*</mat-label>
+        <input matInput placeholder="Teléfono">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Selecciona la hora*</mat-label>
+        <mat-select>
+          <mat-option>
+            option 1
+          </mat-option>
+          <mat-option>
+            option 2
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Selecciona lugar*</mat-label>
+        <mat-select>
+          <mat-option>
+            option 1
+          </mat-option>
+          <mat-option>
+            option 2
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="container-center">
+    <h4>¿Nos visita algún celíaco, intolerante a la lactosa, vegano o vegetariano?</h4>
+    <section class="section-selection">
+      <mat-radio-group>
+        <mat-radio-button class="check" value="after">Si</mat-radio-button>
+        <mat-radio-button class="check" value="before">No</mat-radio-button>
+      </mat-radio-group>
+    </section>
+  </div>
+  <div class="container-second-row">
+    <div class="col-left">
+      <h4>¿Nos visita algún niño/a?</h4>
+      <section class="section-selection">
+        <mat-radio-group>
+          <mat-radio-button class="check" value="after">Si</mat-radio-button>
+          <mat-radio-button class="check" value="before">No</mat-radio-button>
+        </mat-radio-group>
+      </section>
+      <h4>¿Es un festejo?</h4>
+      <section class="section-selection">
+        <mat-radio-group>
+          <mat-radio-button class="check" value="after">Si</mat-radio-button>
+          <mat-radio-button class="check" value="before">No</mat-radio-button>
+        </mat-radio-group>
+      </section>
+    </div>
+    <div class="col-rigth">
+      <mat-form-field appearance="outline">
+        <mat-label>Edad de los niños</mat-label>
+        <input matInput placeholder="5 años">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>¿Por que motivo?</mat-label>
+        <input matInput placeholder="Cumpleaños">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </div>
+  </div>
+</form>

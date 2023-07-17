@@ -1,0 +1,24 @@
+form{
+  width: 60%;
+  margin: 0 auto;
+  padding: 0rem 0 2em;
+}
+
+h2,h3 {
+  width: 100%;
+  text-align: left;
+  font-size: 1.2rem;
+  color: gray;
+  font-weight: 600;
+  text-align: center;
+  margin: 0.25rem 0;
+}
+
+.container-first-row{
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.mat-form-field {
+  width: 100%;
+}

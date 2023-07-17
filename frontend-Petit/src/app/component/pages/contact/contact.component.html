@@ -1,0 +1,37 @@
+<h2>¿Tienes alguna duda? </h2>
+<h3>Estaremos felices de ayudarte</h3>
+<form>
+  <div class="container-first-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre y apellido</mat-label>
+      <input matInput placeholder="Nombre y apellido del que reserva">
+      <mat-hint>Hint</mat-hint>
+    </mat-form-field>
+  </div>
+  <div class="container-center">
+    <div class="col-left">
+      <mat-form-field appearance="outline">
+        <mat-label>Correo electrónico*</mat-label>
+        <input matInput placeholder="Correo electrónico">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="col-rigth">
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono*</mat-label>
+        <input matInput placeholder="Teléfono">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="container-second-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Mensajes * </mat-label>
+      <textarea matInput
+                cdkTextareaAutosize
+                #autosize="cdkTextareaAutosize"
+                cdkAutosizeMinRows="1"
+                cdkAutosizeMaxRows="20"></textarea>
+    </mat-form-field>
+  </div>
+</form>

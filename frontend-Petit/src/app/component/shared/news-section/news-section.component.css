@@ -1,0 +1,94 @@
+.news {
+  display: flex;
+  width: 100%;
+  min-height: 20rem;
+  justify-content: space-around;
+  padding: 1.5rem 0;
+}
+
+.news .img-left-box,
+.news .img-right-box {
+  position: relative;
+  width: 18rem;
+  height: 20rem;
+  min-width: 9.5rem;
+}
+
+.news .img-left-box img {
+  position: absolute;
+  width: 65%;
+  height: 60%;
+  top: 27%;
+  left: 10%;
+  object-fit: contain;
+}
+
+.news .img-right-box img {
+  position: absolute;
+  width: 78%;
+  height: 80%;
+  top: 5%;
+  left: 15%;
+  object-fit: contain;
+}
+
+.news .form-box {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  font-weight: 600;
+  color: #666666;
+}
+
+.news .form-box h2 {
+  padding: 0.5rem;
+  font-size: 1.7rem;
+}
+
+.news .form-box p {
+  padding: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.news .form-box form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  justify-content: space-around;
+  padding: 0.7rem 0;
+}
+
+.news .form-box form .mat-form-field {
+  width: 80%;
+  margin: 0 auto;
+}
+
+::ng-deep .mat-form-field-flex > .mat-form-field-infix { padding: 0.4em 0px !important;}
+::ng-deep .mat-form-field-label-wrapper { top: -1.5em; }
+
+::ng-deep .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+    transform: translateY(-1.1em) scale(.75);
+    width: 133.33333%;
+}
+@media only screen and (max-width: 768px) {
+  .news .img-left-box {
+    width: 25%;
+  }
+
+  .news .img-right-box {
+    width: 25%;
+  }
+
+  .news .form-box form {
+    justify-content: space-between;
+    padding: 0.5rem 0;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .news .img-left-box,
+  .news .img-right-box {
+    display: none;
+  }
+}

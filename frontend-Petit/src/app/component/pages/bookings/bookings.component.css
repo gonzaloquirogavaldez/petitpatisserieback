@@ -1,0 +1,122 @@
+form{
+  width: 60%;
+  margin: 0 auto;
+  padding: 0rem 0 2em;
+}
+.container-first-row,
+.container-second-row {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.col-left,
+.col-rigth {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.7rem;
+}
+.col-left h4 {
+  width: 100%;
+  text-align: left;
+  font-size: 1.1rem;
+  color: gray;
+  font-weight: 400;
+}
+.col-left .mat-form-field,
+.col-rigth .mat-form-field {
+  width: 100%;
+}
+
+.quantity-input {
+  display: flex;
+  width: 100%;
+  grid-gap: 0.25rem;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.5rem auto;
+}
+
+.quantity-input input {
+  width: 3rem;
+  height: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #aaaaaa;
+  text-align: center;
+}
+
+.quantity-input button {
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #b3b3b3;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  cursor: pointer;
+}
+
+.quantity-input button img {
+  transform: scale(0.7);
+}
+
+.container-center{
+  padding: 0 0.7rem;
+}
+.container-center h4 {
+  width: 100%;
+  text-align: left;
+  font-size: 1.1rem;
+  color: gray;
+  font-weight: 400;
+}
+
+.container-center .section-selection {
+  margin: 0.7rem 0;
+}
+
+.container-center .section-selection .mat-radio-group {
+  display: flex;
+  gap: 0.7em;
+}
+
+.check{
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.container-second-row .col-left{
+  align-items: flex-start;
+}
+.container-second-row .col-rigth{
+  padding: 0 0.7em;
+}
+
+.container-second-row .col-left .section-selection{
+  margin: 0.7rem 0;
+}
+
+.container-second-row .col-left .mat-radio-group {
+  display: flex;
+  gap: 0.7em;
+}
+
+
+::ng-deep .mat-form-field-flex > .mat-form-field-infix { padding: 0.4em 0px !important;}
+::ng-deep .mat-form-field-label-wrapper { top: -1.5em; }
+
+::ng-deep .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+    transform: translateY(-1.1em) scale(.75);
+    width: 133.33333%;
+}
+
+
+@media only screen and (max-width: 768px) {
+  form{
+    width: 90%;
+  }
+}

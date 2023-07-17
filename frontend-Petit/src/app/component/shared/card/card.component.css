@@ -116,13 +116,14 @@
   width: 1.5rem;
   border-radius: 0.75rem;
   border: 1px solid #b3b3b3;
-  margin: 0 auto;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  font-size: 0.9rem;
-  color: #666666;
   cursor: pointer;
+}
+
+.card .card-body .quantity-input button img {
+  transform: scale(0.7);
 }
 
 .card .card-body .add-cart {
@@ -150,18 +151,19 @@
 }
 
 .card .card-body .add-cart .circle {
-  border: 1.25px solid #ffffff;
   display: flex;
-  justify-content: center;
   align-items: center;
-  border-radius: 1.5rem;
+  justify-content: center;
   width: 1.2rem;
   height: 1.2rem;
+  transform: scale(1.15);
 }
 
 .card .card-body .add-cart .circle span {
   transform: translateY(-6%);
 }
+
+
 
 @media only screen and (max-width: 768px) {
   .card {

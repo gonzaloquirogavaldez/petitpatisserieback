@@ -11,6 +11,7 @@ import { ProductService } from 'src/app/services/product.service';
 export class HomeComponent implements OnInit {
 
   products: Product[] = [];
+  addCart: boolean = false;
 
   constructor(private productServ: ProductService, activaredRoute: ActivatedRoute) {
     activaredRoute.params.subscribe((params) => {
@@ -25,6 +26,11 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
+  }
+
+  handleData(data:boolean) {
+    this.addCart=data;
+    console.log(data);
   }
 
 }

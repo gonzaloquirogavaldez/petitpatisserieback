@@ -1,5 +1,5 @@
 import { CartService } from './../../../services/cart.service';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output,EventEmitter } from '@angular/core';
 import { Product } from '../../../models/Products';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SingleCardComponent } from '../single-card/single-card.component';
@@ -16,8 +16,10 @@ import { CartItem } from 'src/app/data/CartItem';
 export class CardComponent implements OnInit {
 
   @Input() product!: Product;
+  @Output() add = new EventEmitter<boolean>();
   cart!: Cart;
   quantity: number = 0;
+  addCart:boolean=false;
 
   constructor(
     public dialog: MatDialog,
@@ -36,10 +38,15 @@ export class CardComponent implements OnInit {
     });
   }
 
-  addToCart(prod: Product ) {
-    if (prod != undefined)
-      this.cartService.addToCart(this.product, this.quantity);
-    this.router.navigateByUrl('/cart-page');
+  addToCart(prod: Product) {
+    this.addCart=true;
+    this.add.emit(this.addCart);
+
+    setTimeout(() => {
+      if (prod != undefined)
+        this.cartService.addToCart(this.product, this.quantity);
+      this.router.navigateByUrl('/cart-page');
+    }, 2700)
   }
 
   opertionValue(value: number): void {

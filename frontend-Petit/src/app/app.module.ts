@@ -26,6 +26,10 @@ import { MaterialModule } from './material/material/material.module';
 import { CarouselModule } from '@marcreichel/angular-carousel';
 import { CardPromotionComponent } from './component/shared/card-promotion/card-promotion.component';
 import { PopAlertComponent } from './component/shared/pop-alert/pop-alert.component';
+import { NewsSectionComponent } from './component/shared/news-section/news-section.component';
+import { CartAnimationComponent } from './component/shared/cart-animation/cart-animation.component';
+import { LoadingPageComponent } from './component/shared/loading-page/loading-page.component';
+
 
 @NgModule({
   declarations: [
@@ -48,7 +52,10 @@ import { PopAlertComponent } from './component/shared/pop-alert/pop-alert.compon
     SelectFilterComponent,
     TitleComponent,
     CardPromotionComponent,
-    PopAlertComponent
+    PopAlertComponent,
+    NewsSectionComponent,
+    CartAnimationComponent,
+    LoadingPageComponent
   ],
   imports: [
     BrowserModule,

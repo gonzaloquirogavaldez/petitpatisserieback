@@ -22,13 +22,20 @@
       <img src="assets/img/icon/eye.svg" alt="Eyes" class="img-eyes">
       Ver información</button>
     <div class="quantity-input">
-      <button class="button-quantity" (click)="opertionValue(-1)">-</button>
+      <button class="button-quantity" (click)="opertionValue(-1)">
+        <img src="assets/img/icon/rest.svg" alt="rest">
+      </button>
       <input type="number" id="quantity" min=0 [(ngModel)]="quantity">
-      <button class="button-quantity" (click)="opertionValue(1)">+</button>
+      <button class="button-quantity" (click)="opertionValue(1)">
+        <img src="assets/img/icon/add.png" alt="add">
+      </button>
     </div>
     <div class="add-cart">
       <button (click)="addToCart(product)">
-        <div class="circle"> <span>+</span> </div> Añadir al carrito
+        <div class="circle">
+          <img src="assets/img/icon/plus.svg" alt="plus">
+        </div>
+        Añadir al carrito
       </button>
     </div>
   </div>
