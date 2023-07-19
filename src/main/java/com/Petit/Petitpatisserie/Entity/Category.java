@@ -1,16 +1,9 @@
 package com.Petit.Petitpatisserie.Entity;
 
-import aj.org.objectweb.asm.TypeReference;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.persistence.AttributeConverter;
-import jakarta.persistence.Column;
-import jakarta.persistence.Converter;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotNull;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -22,7 +15,6 @@ public class Category {
     @GeneratedValue(generator = "UUID")
     private UUID id;
     @NotNull
-    @Column(unique = true)
     private String name;
     private UUID parentNode;
     private String childrenNodes;

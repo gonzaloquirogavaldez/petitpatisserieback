@@ -1,5 +1,8 @@
 package com.Petit.Petitpatisserie.DTO;
 
+import java.util.Collection;
+import java.util.UUID;
+
 public class ProductsDTO {
 
     private String title;
@@ -9,15 +12,17 @@ public class ProductsDTO {
     private Integer stock;
     private Boolean isPromotion;
     private Boolean favorite;
-    private Integer starts;
+    private Integer stars;
     private String origins;
     private String size;
     private String cookTime;
-    private String category;
-    private String type;
-    private String subType;
+    private Collection<UUID> category;
 
-    public ProductsDTO(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, Integer starts, String origins, String size, String cookTime, String category, String type, String subType) {
+    public ProductsDTO(String title, String ephitet, String imgDirectory, 
+            Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, 
+            Integer starts, String origins, String size, String cookTime, Collection<UUID> category) {
+        
+        
         this.title = title;
         this.ephitet = ephitet;
         this.imgDirectory = imgDirectory;
@@ -25,13 +30,19 @@ public class ProductsDTO {
         this.stock = stock;
         this.isPromotion = isPromotion;
         this.favorite = favorite;
-        this.starts = starts;
+        this.stars = starts;
         this.origins = origins;
         this.size = size;
         this.cookTime = cookTime;
         this.category = category;
-        this.type = type;
-        this.subType = subType;
+    }
+
+    public Collection<UUID> getCategory() {
+        return category;
+    }
+
+    public void setCategory(Collection<UUID> category) {
+        this.category = category;
     }
 
     public ProductsDTO() {
@@ -93,12 +104,12 @@ public class ProductsDTO {
         this.favorite = favorite;
     }
 
-    public Integer getStarts() {
-        return starts;
+    public Integer getStars() {
+        return stars;
     }
 
-    public void setStarts(Integer starts) {
-        this.starts = starts;
+    public void setStars(Integer starts) {
+        this.stars = starts;
     }
 
     public String getOrigins() {
@@ -124,29 +135,4 @@ public class ProductsDTO {
     public void setCookTime(String cookTime) {
         this.cookTime = cookTime;
     }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getSubType() {
-        return subType;
-    }
-
-    public void setSubType(String subType) {
-        this.subType = subType;
-    }
-
 }

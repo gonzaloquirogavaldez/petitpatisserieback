@@ -1,8 +1,12 @@
 package com.Petit.Petitpatisserie.Services;
 
+import com.Petit.Petitpatisserie.DTO.ProductsDTO;
+import com.Petit.Petitpatisserie.Entity.Category;
 import com.Petit.Petitpatisserie.Entity.Products;
 import com.Petit.Petitpatisserie.Repositories.ProductsRepo;
 import jakarta.transaction.Transactional;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -14,6 +18,8 @@ public class ProductsService {
 
     @Autowired
     private ProductsRepo productsPersistence;
+    @Autowired
+    private CategoryService categoryService;
     
     public List<Products> viewAllProducts() {
         return productsPersistence.findAll();
@@ -22,6 +28,44 @@ public class ProductsService {
     @Transactional
     public void insertNewProduct(Products newProduct) {
         productsPersistence.save(newProduct);
+    }
+    
+    @Transactional
+    public void insertNewProduct(ProductsDTO newProducts) throws Exception{
+        //Validate inputs
+        if (newProducts == null){
+            throw new Exception("El producto no puede ser nulo");
+        }
+        if (newProducts.getTitle() == null || newProducts.getEphitet() == null || newProducts.getImgDirectory() == null ||
+                newProducts.getPrize() == null || newProducts.getStock() == null || newProducts.getIsPromotion() == null ||
+                newProducts.getFavorite()== null || newProducts.getStars() == null || newProducts.getOrigins() == null || 
+                newProducts.getSize() == null || newProducts.getCookTime() == null || newProducts.getCategory() == null ||
+                newProducts.getCategory().isEmpty())
+        {
+            throw new Exception("Todos los campos son obligatorios y deben contener sus respectivo datos.");
+        }
+        
+        
+        
+        ArrayList<UUID> auxList = new ArrayList<>(newProducts.getCategory());
+        ArrayList<Category> categoryList = new ArrayList<>();
+        for (UUID auxCategory : auxList){
+            Optional<Category> responseCategory = categoryService.findById(auxCategory);
+            if (responseCategory.isEmpty()){
+                throw new Exception("El Id de categoria no corresponde a una categoria ya creada.");
+            } else {
+                categoryList.add(responseCategory.get());
+            }
+        }
+        
+        Products auxProduct = new Products(
+            newProducts.getTitle(), newProducts.getEphitet(), newProducts.getImgDirectory(), 
+            newProducts.getPrize(), newProducts.getStock(), newProducts.getIsPromotion(), 
+            newProducts.getFavorite(), newProducts.getStars(), newProducts.getOrigins(), newProducts.getSize(),
+            newProducts.getCookTime(), categoryList
+        );
+        System.out.println(auxProduct.getStars());
+        productsPersistence.save(auxProduct);
     }
     
     @Transactional
