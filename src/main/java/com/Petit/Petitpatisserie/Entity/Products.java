@@ -33,7 +33,7 @@ public class Products {
     @NotNull
     private Boolean favorite;
     @NotNull
-    private Integer starts;
+    private Integer stars;
     @NotNull
     private String origins;
     @NotNull
@@ -54,7 +54,7 @@ public class Products {
     }
 
     public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, 
-            Boolean isPromotion, Boolean favorite, Integer starts, String origins, String size,
+            Boolean isPromotion, Boolean favorite, Integer stars, String origins, String size,
             String cookTime, Collection<Category> category) {
         this.title = title;
         this.ephitet = ephitet;
@@ -63,7 +63,7 @@ public class Products {
         this.stock = stock;
         this.isPromotion = isPromotion;
         this.favorite = favorite;
-        this.starts = starts;
+        this.stars = stars;
         this.origins = origins;
         this.size = size;
         this.cookTime = cookTime;
@@ -94,12 +94,12 @@ public class Products {
         this.favorite = favorite;
     }
 
-    public Integer getStarts() {
-        return starts;
+    public Integer getStars() {
+        return stars;
     }
 
-    public void setStarts(Integer starts) {
-        this.starts = starts;
+    public void setStars(Integer starts) {
+        this.stars = starts;
     }
 
     public String getOrigins() {

@@ -31,36 +31,38 @@ public class ProductsController {
     
     // Products endpoints
     
-    @GetMapping("/products/viewAll")
+    @GetMapping("/products")
     public List<Products> index() {
         List<Products> responseProducts = productsService.viewAllProducts();
         return responseProducts;
     }
 
-    @DeleteMapping("/products/delete")
+    @DeleteMapping("/products")
     public ResponseEntity<Object> productsDelete(@RequestParam("id") UUID id) {
         Map<String, Boolean> dataResponse = new HashMap<>();
         dataResponse.put("productDeleted", productsService.deleteProduct(id));
         return new ResponseEntity<>(dataResponse, HttpStatus.OK);
     }
 
-    @PostMapping("/products/insert")
+    @PostMapping("/products")
     public ResponseEntity<Object> productsInsert(@RequestBody ProductsDTO product) throws Exception {
 
         try {
             if (product == null) {
                 return new ResponseEntity<>("El producto ingresado no puede ser nulo", HttpStatus.NOT_ACCEPTABLE);
             }
-            return new ResponseEntity<>("response entityu", HttpStatus.ACCEPTED);
+            productsService.insertNewProduct(product);
+            
+            return new ResponseEntity<>("Producto creado", HttpStatus.ACCEPTED);
         } catch (Exception e) {
             throw e;
         }
     }
 
-    @PutMapping("/products/update")
+    @PutMapping("/products")
     public ResponseEntity<?> productsUpdate(@RequestBody Products product) {
 
-        try {
+        try {   
             if (product == null || product.getId() == null) {
                 return new ResponseEntity<>("El Id ingresado no existe o faltan datos para realizar el update", HttpStatus.UNPROCESSABLE_ENTITY);
             }

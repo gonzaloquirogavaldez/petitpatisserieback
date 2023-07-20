@@ -2,7 +2,6 @@ package com.Petit.Petitpatisserie.Dispatcher;
 
 import com.Petit.Petitpatisserie.Entity.Category;
 import com.Petit.Petitpatisserie.Services.CategoryService;
-import jakarta.websocket.server.PathParam;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -65,38 +64,6 @@ public class CategoryController {
         return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
     }
     
-     @GetMapping("/category/{name}")
-    public ResponseEntity<?> viewCategoryByName(@PathVariable("name") String name){
-        if(categoryService.findByName(name).isPresent()){
-            HashMap<String,Category> dataResponse = new HashMap<>();
-            dataResponse.put(name, categoryService.findByName(name).get());
-            return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED); 
-        }
-        return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
-    }
-    
-    @GetMapping("/category/children/{name}")
-    public ResponseEntity<?> viewAllChildren(@PathVariable("name") String name){
-        Optional<Category> responseCategory = categoryService.findByName(name);
-        if(responseCategory.isPresent()){
-            HashMap<Category,List<UUID>> dataResponse = new HashMap<>();
-            dataResponse.put(responseCategory.get(), responseCategory.get().getChildrenNodes());
-            return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
-        }
-        return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
-    }
-    
-    @GetMapping("/category/parent/{name}")
-    public ResponseEntity<?> viewParent(@PathVariable("name") String name){
-        Optional<Category> responseCategory = categoryService.findByName(name);
-        if (responseCategory.isPresent()){
-            HashMap<Category,Category> dataResponse = new HashMap<>();
-            dataResponse.put(responseCategory.get(), categoryService.findById(responseCategory.get().getParentNode()).get());
-            return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
-        }
-        return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
-    }
-    
     @PostMapping("/category")
     public ResponseEntity<?> newCategory(@RequestParam("category") String newCategory){
         try {
@@ -107,6 +74,7 @@ public class CategoryController {
         }
     }
     
+    //Cambiar problemas con la no unicidad de los nombres.
     @PostMapping("/category/type")
     public ResponseEntity<?> newType(@RequestParam("type") String newType, @RequestParam("category") String category){
         try {
@@ -153,18 +121,4 @@ public class CategoryController {
             throw e;
         }
     }
-    /*
-    @DeleteMapping("/category/{name}")
-    public ResponseEntity<?> deleteCategoryByName(@PathVariable("name") String name){
-        try {
-            if (name == null){
-                return new ResponseEntity<>("El id no puede ser nulo", HttpStatus.BAD_REQUEST);
-            }
-            categoryService.deleteCategoryByName(name);
-            return new ResponseEntity<>("Categoria eliminada con exito", HttpStatus.ACCEPTED);
-        } catch (Exception e){
-            throw e;
-        }
-    }
-    */
 }
