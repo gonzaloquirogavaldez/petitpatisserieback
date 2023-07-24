@@ -74,11 +74,12 @@ public class CategoryController {
         }
     }
     
-    //Cambiar problemas con la no unicidad de los nombres.
     @PostMapping("/category/type")
-    public ResponseEntity<?> newType(@RequestParam("type") String newType, @RequestParam("category") String category){
+    public ResponseEntity<?> newType(@RequestParam("type") String newType, @RequestParam("category") UUID category){
         try {
-            categoryService.saveByTypeOrSubType(newType, category);
+            if (categoryService.saveByTypeOrSubType(newType, category) == null){
+                return new ResponseEntity<>("Categoria padre no encontrada", HttpStatus.BAD_REQUEST);
+            }
             return new ResponseEntity<>("Nuevo tipo insertado correctamente", HttpStatus.ACCEPTED);
         } catch (Exception e){
             throw e;
@@ -86,7 +87,7 @@ public class CategoryController {
     }
     
     @PostMapping("/category/subtype")
-    public ResponseEntity<?> newSubType(@RequestParam("subtype") String subType, @RequestParam("type") String type){
+    public ResponseEntity<?> newSubType(@RequestParam("subtype") String subType, @RequestParam("type") UUID type){
         try {
             categoryService.saveByTypeOrSubType(subType, type);
             return new ResponseEntity<>("Nuevo subtipo insertado correctamente", HttpStatus.ACCEPTED);
@@ -95,8 +96,8 @@ public class CategoryController {
         }
     }
     
-    @PutMapping("/category")
-    public ResponseEntity<?> updateCategory(@RequestBody() Category categoryObject){
+    @PutMapping("/category/{id}")
+    public ResponseEntity<?> updateCategory(@RequestBody() Category categoryObject, @PathVariable("id") UUID id){
         try {
             Optional<Category> responseCategory = categoryService.findById(categoryObject.getId());
             if (responseCategory.isPresent()){
