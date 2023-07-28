@@ -14,7 +14,7 @@ export class HomeComponent implements OnInit {
   addCart: boolean = false;
 
   constructor(private productServ: ProductService, activaredRoute: ActivatedRoute) {
-    activaredRoute.params.subscribe((params) => {
+    /*activaredRoute.params.subscribe((params) => {
       if (params.searchTerm)
         this.products = this.productServ.getAllProductBySearchTerm(params.searchTerm);
       else if (params.tag)
@@ -22,7 +22,7 @@ export class HomeComponent implements OnInit {
         return;
       else
         this.products = this.productServ.getAll()
-    })
+    })*/
   }
 
   ngOnInit(): void {

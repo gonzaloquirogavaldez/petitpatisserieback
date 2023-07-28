@@ -2,7 +2,7 @@ import { Category, Type, subType } from "../models/Categories";
 import { Product } from "../models/Products";
 
 
-export const sample_products: Product[] = [
+/*export const sample_products: Product[] = [
   {
     id: 1,
     title: 'Brownie Dark',
@@ -215,3 +215,12 @@ export const sample_subType: subType[] = [
   { id: 48, subTypeName: 'Bordó' },
   { id: 49, subTypeName: 'Azul' },
 ]
+
+
+// enpoint
+
+// http://localhost:3000/category?category=Desayunos
+
+//http://localhost:3000/category/type?type=Completos&category=Desayunos
+
+//http://localhost:3000/category/subtype?subtype=Café Especial&type=Completos*/

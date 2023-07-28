@@ -1,7 +1,9 @@
 export interface Category {
-  id: number;
+  id: string;
   name: string;
-  type?: Type[];
+  parentNode?: string;
+  childrenNodes: string[];
+  childrenNodesString?: string;
 }
 
 export interface Type{

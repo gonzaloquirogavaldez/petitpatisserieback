@@ -13,6 +13,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
+import {MatTableModule} from '@angular/material/table';
 
 @NgModule({
   exports: [
@@ -27,7 +28,8 @@ import { MatRadioModule } from '@angular/material/radio';
     MatNativeDateModule,
     MatSelectModule,
     MatCheckboxModule,
-    MatRadioModule
+    MatRadioModule,
+    MatTableModule
   ],
   declarations: [],
   imports: [
@@ -42,7 +44,8 @@ import { MatRadioModule } from '@angular/material/radio';
     MatNativeDateModule,
     MatSelectModule,
     MatCheckboxModule,
-    MatRadioModule
+    MatRadioModule,
+    MatTableModule
   ]
 })
 

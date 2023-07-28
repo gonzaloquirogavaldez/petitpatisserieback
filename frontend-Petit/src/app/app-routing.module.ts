@@ -6,6 +6,7 @@ import { ConsumptionComponent } from './component/pages/consumption/consumption.
 import { GiftsComponent } from './component/pages/gifts/gifts.component';
 import { BookingsComponent } from './component/pages/bookings/bookings.component';
 import { ContactComponent } from './component/pages/contact/contact.component';
+import { AdminComponent } from './component/pages/admin/admin.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -17,7 +18,7 @@ const routes: Routes = [
   { path: 'bookings', component: BookingsComponent },
   { path: 'contact', component: ContactComponent },
   { path: 'account', component: HomeComponent },
-  { path: 'admin', component: HomeComponent },
+  { path: 'admin', component: AdminComponent },
   { path: 'cart-page', component: CartPageComponent },
 ];
 

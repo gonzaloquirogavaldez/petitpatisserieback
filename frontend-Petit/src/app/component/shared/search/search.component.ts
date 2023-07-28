@@ -18,7 +18,7 @@ export class SearchComponent implements OnInit {
     activatedRoute.params.subscribe((params) => {
       if (params.searchTerm) this.searchTerm = params.searchTerm;
     });
-    this.category=this.productService.getAllCategories();
+    //this.category=this.productService.getAllCategories();
   }
 
   ngOnInit(): void {

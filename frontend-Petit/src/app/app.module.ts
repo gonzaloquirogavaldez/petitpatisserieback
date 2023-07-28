@@ -29,6 +29,7 @@ import { PopAlertComponent } from './component/shared/pop-alert/pop-alert.compon
 import { NewsSectionComponent } from './component/shared/news-section/news-section.component';
 import { CartAnimationComponent } from './component/shared/cart-animation/cart-animation.component';
 import { LoadingPageComponent } from './component/shared/loading-page/loading-page.component';
+import { HttpClientModule } from '@angular/common/http';
 
 
 @NgModule({
@@ -63,7 +64,8 @@ import { LoadingPageComponent } from './component/shared/loading-page/loading-pa
     BrowserAnimationsModule,
     MaterialModule,
     FormsModule,
-    CarouselModule
+    CarouselModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]
