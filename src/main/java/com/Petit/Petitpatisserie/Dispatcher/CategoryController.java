@@ -79,7 +79,7 @@ public class CategoryController {
     }
     
     @PostMapping("/category/type")
-    public ResponseEntity<?> newType(@RequestParam("type") String newType, @RequestParam("category") UUID category){
+    public ResponseEntity<?> newType(@RequestParam("category") UUID category, @RequestParam("type") String newType){
         try {
             if (categoryService.saveByTypeOrSubType(newType, category) == null){
                 return new ResponseEntity<>("Categoria padre no encontrada", HttpStatus.BAD_REQUEST);
@@ -91,7 +91,7 @@ public class CategoryController {
     }
     
     @PostMapping("/category/subtype")
-    public ResponseEntity<?> newSubType(@RequestParam("subtype") String subType, @RequestParam("type") UUID type){
+    public ResponseEntity<?> newSubType(@RequestParam("type") UUID type, @RequestParam("subtype") String subType){
         try {
             categoryService.saveByTypeOrSubType(subType, type);
             return new ResponseEntity<>("Nuevo subtipo insertado correctamente", HttpStatus.ACCEPTED);
