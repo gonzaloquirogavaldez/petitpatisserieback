@@ -27,6 +27,8 @@ public class CategoryController {
 
     //Category endpoints
     
+    //GET MAPPING
+    
     @GetMapping("/category")
     public ArrayList<Category> viewAll(){
         return categoryService.viewAll();
@@ -64,6 +66,8 @@ public class CategoryController {
         return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
     }
     
+    //INSERT MAPPING
+    
     @PostMapping("/category")
     public ResponseEntity<?> newCategory(@RequestParam("category") String newCategory){
         try {
@@ -96,6 +100,8 @@ public class CategoryController {
         }
     }
     
+    //UPDATE MAPPING
+    
     @PutMapping("/category/{id}")
     public ResponseEntity<?> updateCategory(@RequestBody() Category categoryObject, @PathVariable("id") UUID id){
         try {
@@ -110,14 +116,18 @@ public class CategoryController {
         }
     }
     
+    //DELETE MAPPING
+    
     @DeleteMapping("/category/{id}")
     public ResponseEntity<?> deleteCategoryById(@PathVariable("id") UUID id){
         try {
             if (id == null){
                 return new ResponseEntity<>("El id no puede ser nulo", HttpStatus.BAD_REQUEST);
             }
-            categoryService.deleteCategory(id);
-            return new ResponseEntity<>("Categoria eliminada con exito", HttpStatus.ACCEPTED);
+            if (categoryService.deleteCategory(id)){
+                return new ResponseEntity<>("La categoria ha sido eliminada correctamente", HttpStatus.ACCEPTED);
+            }
+            return new ResponseEntity("Ocurrio un error inesperado", HttpStatus.BAD_REQUEST);
         } catch (Exception e){
             throw e;
         }

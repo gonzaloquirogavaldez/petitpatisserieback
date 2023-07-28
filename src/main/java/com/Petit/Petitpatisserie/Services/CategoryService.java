@@ -8,7 +8,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
 
 @Service
 public class CategoryService {
@@ -104,13 +106,26 @@ public class CategoryService {
     }
     
     @Transactional
-    public void deleteCategory(UUID id){
+    public Boolean deleteCategory(UUID id){
+        if (id == null || categoryRepo.findById(id).get().getName().equals("parent") ){
+            return false; 
+        }
         Optional<Category> responseCategory = categoryRepo.findById(id);
         
         if (responseCategory.isPresent()){
             Category parentNode = categoryRepo.findById(responseCategory.get().getParentNode()).get();
+            List<UUID> auxList = responseCategory.get().getChildrenNodes();
+            
+            if (!auxList.isEmpty()){
+                for (UUID auxId : auxList){
+                    deleteCategory(auxId);
+                }
+            }
             deleteChildren(parentNode, responseCategory.get().getId());
             categoryRepo.deleteById(id);
-        } 
+            return true;
+        } else {
+            return false;
+        }
     }
 }
