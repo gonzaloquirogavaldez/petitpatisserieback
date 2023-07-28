@@ -84,14 +84,14 @@ public class ProductsService {
     }
     
     @Transactional
-    public boolean updateProduct(Products updateProduct){
+    public boolean updateProduct(Products updateProduct,UUID id){
         try {
-            Optional<Products> responseProduct = productsPersistence.findById(updateProduct.getId());
+            Optional<Products> responseProduct = productsPersistence.findById(id);
             if (responseProduct.isEmpty()){
                 return false;
             }
-            Products auxProduct = productsPersistence.findById(updateProduct.getId()).get();
-            auxProduct.setId(updateProduct.getId());
+            Products auxProduct = productsPersistence.findById(id).get();
+            auxProduct.setId(id);
             if (updateProduct.getTitle() != null){
                 auxProduct.setTitle(updateProduct.getTitle());
             }
@@ -110,7 +110,6 @@ public class ProductsService {
             if (updateProduct.getPrize() != null){
                 auxProduct.setPrize(updateProduct.getPrize());
             }
-
             productsPersistence.save(auxProduct);
             return true;
         } catch (Exception e){

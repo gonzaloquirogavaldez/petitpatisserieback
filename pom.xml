@@ -11,7 +11,7 @@
 	<groupId>com.Petit</groupId>
 	<artifactId>Petitpatisserie</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Petitpatisserie</name>
+	<name>PetitpatisserieP</name>
 	<description>Demo project for Spring Boot</description>
 	<properties>
 		<java.version>17</java.version>

@@ -8,7 +8,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
 
 @Service
 public class CategoryService {
@@ -17,12 +19,21 @@ public class CategoryService {
     private CategoryRepo categoryRepo;
     private final Category INITIAL_NODE = new Category("parent");
     
-    
+    //Read
     public ArrayList<Category> viewAll(){
         ArrayList<Category> auxList= new ArrayList(categoryRepo.findAll());
         return auxList;
     }
     
+    public Optional<Category> findByName(String name){
+        return categoryRepo.findByName(name);
+    }
+    
+    public Optional<Category> findById(UUID id){
+        return categoryRepo.findById(id);
+    }
+    
+    //CUD
     @Transactional
     public Category saveByCategory(String newCategory){
         try {
@@ -36,6 +47,7 @@ public class CategoryService {
             Category auxCategory = new Category(newCategory, INITIAL_NODE.getId(), "");
             categoryRepo.save(auxCategory);
             addChildren(INITIAL_NODE, auxCategory);
+            categoryRepo.save(INITIAL_NODE);
             return auxCategory;
         } catch (Exception e){
             throw e;
@@ -43,12 +55,11 @@ public class CategoryService {
     }
     
     @Transactional
-    public Category saveByTypeOrSubType(String children, String patern){
+    public Category saveByTypeOrSubType(String children, UUID patern){
         try {
-            Optional<Category> responseCategoryPatern = categoryRepo.findByName(patern);
+            Optional<Category> responseCategoryPatern = categoryRepo.findById(patern);
             if (responseCategoryPatern.isEmpty()){
-                saveByCategory(patern);
-                responseCategoryPatern = categoryRepo.findByName(patern);
+                return null;
             }
             Category newType = new Category(children, responseCategoryPatern.get().getId(), "");
             categoryRepo.save(newType);
@@ -59,14 +70,7 @@ public class CategoryService {
         }
     }
     
-    public Optional<Category> findByName(String name){
-        return categoryRepo.findByName(name);
-    }
-    
-    public Optional<Category> findById(UUID id){
-        return categoryRepo.findById(id);
-    }
-    
+    @Transactional
     private void addChildren(Category parentNode,Category childrenNode){
         try{ 
             List<UUID> auxList = parentNode.getChildrenNodes();
@@ -78,6 +82,7 @@ public class CategoryService {
         }
     }
     
+    @Transactional
     private void deleteChildren(Category parentNode, UUID idChildren){
         List<UUID> auxList = parentNode.getChildrenNodes();
         auxList.remove(idChildren);
@@ -101,25 +106,26 @@ public class CategoryService {
     }
     
     @Transactional
-    public void deleteCategory(UUID id){
+    public Boolean deleteCategory(UUID id){
+        if (id == null || categoryRepo.findById(id).get().getName().equals("parent") ){
+            return false; 
+        }
         Optional<Category> responseCategory = categoryRepo.findById(id);
         
         if (responseCategory.isPresent()){
             Category parentNode = categoryRepo.findById(responseCategory.get().getParentNode()).get();
+            List<UUID> auxList = responseCategory.get().getChildrenNodes();
+            
+            if (!auxList.isEmpty()){
+                for (UUID auxId : auxList){
+                    deleteCategory(auxId);
+                }
+            }
             deleteChildren(parentNode, responseCategory.get().getId());
             categoryRepo.deleteById(id);
-        } 
+            return true;
+        } else {
+            return false;
+        }
     }
-    
-    /*
-    @Transactional
-    public void deleteCategory(String name){
-        Optional<Category> responseCategory = categoryRepo.findByName(name);
-        
-        if (responseCategory.isPresent()){
-            Category parentNode = categoryRepo.findById(responseCategory.get().getParentNode()).get();
-            deleteChildren(parentNode, responseCategory.get().getId());
-            categoryRepo.deleteByName(name);
-        } 
-    }*/
 }

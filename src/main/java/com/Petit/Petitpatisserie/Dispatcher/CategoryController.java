@@ -27,6 +27,8 @@ public class CategoryController {
 
     //Category endpoints
     
+    //GET MAPPING
+    
     @GetMapping("/category")
     public ArrayList<Category> viewAll(){
         return categoryService.viewAll();
@@ -64,6 +66,8 @@ public class CategoryController {
         return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
     }
     
+    //INSERT MAPPING
+    
     @PostMapping("/category")
     public ResponseEntity<?> newCategory(@RequestParam("category") String newCategory){
         try {
@@ -74,11 +78,12 @@ public class CategoryController {
         }
     }
     
-    //Cambiar problemas con la no unicidad de los nombres.
     @PostMapping("/category/type")
-    public ResponseEntity<?> newType(@RequestParam("type") String newType, @RequestParam("category") String category){
+    public ResponseEntity<?> newType(@RequestParam("category") UUID category, @RequestParam("type") String newType){
         try {
-            categoryService.saveByTypeOrSubType(newType, category);
+            if (categoryService.saveByTypeOrSubType(newType, category) == null){
+                return new ResponseEntity<>("Categoria padre no encontrada", HttpStatus.BAD_REQUEST);
+            }
             return new ResponseEntity<>("Nuevo tipo insertado correctamente", HttpStatus.ACCEPTED);
         } catch (Exception e){
             throw e;
@@ -86,7 +91,7 @@ public class CategoryController {
     }
     
     @PostMapping("/category/subtype")
-    public ResponseEntity<?> newSubType(@RequestParam("subtype") String subType, @RequestParam("type") String type){
+    public ResponseEntity<?> newSubType(@RequestParam("type") UUID type, @RequestParam("subtype") String subType){
         try {
             categoryService.saveByTypeOrSubType(subType, type);
             return new ResponseEntity<>("Nuevo subtipo insertado correctamente", HttpStatus.ACCEPTED);
@@ -95,8 +100,10 @@ public class CategoryController {
         }
     }
     
-    @PutMapping("/category")
-    public ResponseEntity<?> updateCategory(@RequestBody() Category categoryObject){
+    //UPDATE MAPPING
+    
+    @PutMapping("/category/{id}")
+    public ResponseEntity<?> updateCategory(@RequestBody() Category categoryObject, @PathVariable("id") UUID id){
         try {
             Optional<Category> responseCategory = categoryService.findById(categoryObject.getId());
             if (responseCategory.isPresent()){
@@ -109,14 +116,18 @@ public class CategoryController {
         }
     }
     
+    //DELETE MAPPING
+    
     @DeleteMapping("/category/{id}")
     public ResponseEntity<?> deleteCategoryById(@PathVariable("id") UUID id){
         try {
             if (id == null){
                 return new ResponseEntity<>("El id no puede ser nulo", HttpStatus.BAD_REQUEST);
             }
-            categoryService.deleteCategory(id);
-            return new ResponseEntity<>("Categoria eliminada con exito", HttpStatus.ACCEPTED);
+            if (categoryService.deleteCategory(id)){
+                return new ResponseEntity<>("La categoria ha sido eliminada correctamente", HttpStatus.ACCEPTED);
+            }
+            return new ResponseEntity("Ocurrio un error inesperado", HttpStatus.BAD_REQUEST);
         } catch (Exception e){
             throw e;
         }

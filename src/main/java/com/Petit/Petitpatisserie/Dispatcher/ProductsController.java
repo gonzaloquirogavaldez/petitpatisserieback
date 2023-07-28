@@ -1,15 +1,11 @@
 package com.Petit.Petitpatisserie.Dispatcher;
 
 import com.Petit.Petitpatisserie.DTO.ProductsDTO;
-import com.Petit.Petitpatisserie.Entity.Category;
 import com.Petit.Petitpatisserie.Entity.Products;
-import com.Petit.Petitpatisserie.Services.CategoryService;
 import com.Petit.Petitpatisserie.Services.ProductsService;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,6 +14,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,8 +34,8 @@ public class ProductsController {
         return responseProducts;
     }
 
-    @DeleteMapping("/products")
-    public ResponseEntity<Object> productsDelete(@RequestParam("id") UUID id) {
+    @DeleteMapping("/products/{id}")
+    public ResponseEntity<Object> productsDelete(@PathVariable("id") UUID id) {
         Map<String, Boolean> dataResponse = new HashMap<>();
         dataResponse.put("productDeleted", productsService.deleteProduct(id));
         return new ResponseEntity<>(dataResponse, HttpStatus.OK);
@@ -59,15 +56,15 @@ public class ProductsController {
         }
     }
 
-    @PutMapping("/products")
-    public ResponseEntity<?> productsUpdate(@RequestBody Products product) {
+    @PutMapping("/products/{id}")
+    public ResponseEntity<?> productsUpdate(@RequestBody Products product, @PathVariable("id") UUID id) {
 
         try {   
-            if (product == null || product.getId() == null) {
+            if (product == null || id == null) {
                 return new ResponseEntity<>("El Id ingresado no existe o faltan datos para realizar el update", HttpStatus.UNPROCESSABLE_ENTITY);
             }
             Map<String, Boolean> dataResponse = new HashMap<>();
-            dataResponse.put("productUpdate", productsService.updateProduct(product));
+            dataResponse.put("productUpdate", productsService.updateProduct(product, id));
 
             return new ResponseEntity<>(dataResponse, HttpStatus.OK);
         } catch (Exception e) {
