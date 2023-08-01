@@ -18,7 +18,7 @@ public class PetitpatisserieApplication {
 		return new WebMvcConfigurer() {
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
-				registry.addMapping("/greeting-javaconfig")
+				registry.addMapping("/**")
                                         .allowedOrigins("http://localhost:4200")
                                         .allowedHeaders("*")
                                         .allowedMethods("GET", "POST", "PUT", "DELETE");
