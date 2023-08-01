@@ -30,6 +30,7 @@ import { NewsSectionComponent } from './component/shared/news-section/news-secti
 import { CartAnimationComponent } from './component/shared/cart-animation/cart-animation.component';
 import { LoadingPageComponent } from './component/shared/loading-page/loading-page.component';
 import { HttpClientModule } from '@angular/common/http';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -65,7 +66,8 @@ import { HttpClientModule } from '@angular/common/http';
     MaterialModule,
     FormsModule,
     CarouselModule,
-    HttpClientModule
+    HttpClientModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

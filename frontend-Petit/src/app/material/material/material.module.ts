@@ -14,6 +14,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import {MatTableModule} from '@angular/material/table';
+import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import {MatTabsModule} from '@angular/material/tabs';
 
 @NgModule({
   exports: [
@@ -29,7 +31,9 @@ import {MatTableModule} from '@angular/material/table';
     MatSelectModule,
     MatCheckboxModule,
     MatRadioModule,
-    MatTableModule
+    MatTableModule,
+    MatSlideToggleModule,
+    MatTabsModule
   ],
   declarations: [],
   imports: [
@@ -45,7 +49,9 @@ import {MatTableModule} from '@angular/material/table';
     MatSelectModule,
     MatCheckboxModule,
     MatRadioModule,
-    MatTableModule
+    MatTableModule,
+    MatSlideToggleModule,
+    MatTabsModule
   ]
 })
 

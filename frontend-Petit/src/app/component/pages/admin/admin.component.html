@@ -43,30 +43,131 @@ Administrador
   </div>
 
   <div class="container-form">
-    <h2>Ingrese el producto</h2>
-    <form>
-      <div class="container-first-row">
-        <div class="col-left">
-          <mat-form-field appearance="outline">
-            <mat-label>Nombre y apellido del que reserva*</mat-label>
-            <input matInput placeholder="Nombre y apellido del que reserva">
-            <mat-hint>Hint</mat-hint>
-          </mat-form-field>
-          <mat-form-field appearance="outline">
-            <mat-label>Correo electrónico*</mat-label>
-            <input matInput placeholder="Correo electrónico">
-            <mat-hint>Hint</mat-hint>
-          </mat-form-field>
-          <mat-form-field appearance="outline">
-            <mat-label>Selecciona un día*</mat-label>
-            <input matInput [matDatepicker]="picker" placeholder="Selecciona un día">
-            <mat-datepicker-toggle matSuffix [for]="picker">
-              <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-            </mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
-          </mat-form-field>
-        </div>
-      </div>
-    </form>
+
+    <mat-tab-group animationDuration="0ms">
+      <mat-tab label="Nuevo Producto">
+        <form autocomplete="off" (ngSubmit)="guardarProduct()" [formGroup]="productoForm">
+          <div class="container-first-row">
+            <div class="col-left">
+
+              <mat-form-field appearance="outline">
+                <mat-label>Nombre producto*</mat-label>
+                <input type="text" matInput placeholder="Nombre producto" formControlName="title">
+                <mat-hint *ngIf="campoEsValido('title')">Hint</mat-hint>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Descrición* </mat-label>
+                <textarea matInput cdkTextareaAutosize #autosize="cdkTextareaAutosize" cdkAutosizeMinRows="4"
+                  cdkAutosizeMaxRows="20" formControlName="ephitet"></textarea>
+              </mat-form-field>
+              <mat-hint *ngIf="campoEsValido('ephitet')">Hint</mat-hint>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Seleccione una Imágen</mat-label>
+                <input matInput placeholder="Seleccione una Imágen" formControlName="imgDirectory">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label type="number">Precio*</mat-label>
+                <input matInput placeholder="Asigene un precio" formControlName="prize">
+                <mat-hint *ngIf="campoEsValido('prize')">Debe ser 0 o mayor</mat-hint>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label type="number">Stock*</mat-label>
+                <input matInput placeholder="Asigene una cantidad" formControlName="stock">
+                <mat-hint *ngIf="campoEsValido('stock')">Debe ser 0 o mayor</mat-hint>
+              </mat-form-field>
+
+              <div class="container-slide">
+                <mat-slide-toggle formControlName="isPromotion">Esta en Promoción</mat-slide-toggle>
+                <!--mat-slide-toggle formControlName="favorite">Favorito</!--mat-slide-toggle-->
+              </div>
+
+              <!--mat-form-field appearance="outline">
+                <mat-label type="number">Estrellas*</mat-label>
+                <input matInput placeholder="Asigene una cantidad" formControlName="stars">
+                <mat-hint>Hint</mat-hint>
+              </!--mat-form-field-->
+
+              <mat-form-field appearance="outline">
+                <mat-label>Selecciona un tamaño*</mat-label>
+                <select matNativeControl placeholder="Selecciona un tamaño" formControlName="size">
+                  <option value="volvo">Volvo</option>
+                  <option value="saab">Saab</option>
+                  <option value="mercedes">Mercedes</option>
+                  <option value="audi">Audi</option>
+                </select>
+                <mat-hint *ngIf="campoEsValido('size')">Debe seleccionar una opcion</mat-hint>
+              </mat-form-field>
+
+              <!--mat-form-field appearance="outline">
+                <mat-label>Tiempo de cocción*</mat-label>
+                <input type="text" matInput placeholder="Tiempo de cocción" formControlName="cookTime">
+                <mat-hint>Hint</mat-hint>
+              </!--mat-form-field-->
+
+              <mat-form-field appearance="outline">
+                <mat-label>Selecciona una categoria*</mat-label>
+                <select matNativeControl placeholder="Selecciona una categoria" formControlName="category">
+                  <option value="volvo">Volvo</option>
+                  <option value="saab">Saab</option>
+                  <option value="mercedes">Mercedes</option>
+                  <option value="audi">Audi</option>
+                </select>
+                <mat-hint *ngIf="campoEsValido('category')">Debe seleccionar una opcion</mat-hint>
+              </mat-form-field>
+
+              <!--mat-form-field appearance="outline">
+                <mat-label>Origen*</mat-label>
+                <input type="text" matInput placeholder="Nombre producto" formControlName="origins">
+                <mat-hint>Hint</mat-hint>
+              </!--mat-form-field-->
+            </div>
+          </div>
+
+          <button type="submit"> Aceptar </button>
+        </form>
+        <span>Valid</span>
+        <pre>{{productoForm.valid}}</pre>
+        <span>pristine</span>
+        <pre>{{productoForm.pristine}}</pre>
+        <span>touched</span>
+        <pre>{{productoForm.touched}}</pre>
+        <span>value | json</span>
+        <pre>{{productoForm.value | json}}</pre>
+        <span>CustomDirective</span>
+        <pre>{{productoForm.controls.existencias?.errors | json}}</pre>
+      </mat-tab>
+      <mat-tab label="Nueva Categorias">
+        <form autocomplete="off" (ngSubmit)="createCategory()" [formGroup]="categoryForm">
+          <div class="container-first-row">
+            <div class="col-left">
+
+              <mat-form-field appearance="outline" *ngIf="categoryForm.get('category')?.value === '' ">
+                <mat-label>Selecciona un tamaño*</mat-label>
+                <select matNativeControl placeholder="Selecciona un tamaño" formControlName="id">
+                  <option value="Nueva Categoria">Nueva categoria</option>
+                  <option value="saab">Saab</option>
+                  <option value="mercedes">Mercedes</option>
+                  <option value="audi">Audi</option>
+                </select>
+                <mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</mat-hint>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Nombre categoria*</mat-label>
+                <input type="text" matInput placeholder="Nombre categoria" formControlName="category">
+                <mat-hint *ngIf="campoEsValid('category')">Hint</mat-hint>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <button type="submit"> Aceptar </button>
+        </form>
+      </mat-tab>
+    </mat-tab-group>
+
   </div>
 </div>
