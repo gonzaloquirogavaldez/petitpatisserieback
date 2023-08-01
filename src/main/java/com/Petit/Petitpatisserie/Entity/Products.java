@@ -40,6 +40,8 @@ public class Products {
     private String size;
     @NotNull
     private String cookTime;
+    private String type;
+    private String subtype;
     @NotNull
     @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(
@@ -53,7 +55,7 @@ public class Products {
     public Products() {
     }
 
-    public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, 
+    public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock,
             Boolean isPromotion, Boolean favorite, Integer stars, String origins, String size,
             String cookTime, Collection<Category> category) {
         this.title = title;
@@ -68,6 +70,39 @@ public class Products {
         this.size = size;
         this.cookTime = cookTime;
         this.category = category;
+    }
+
+    public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, Integer stars, String origins, String size, String cookTime, String type, String subtype, Collection<Category> category) {
+        this.title = title;
+        this.ephitet = ephitet;
+        this.imgDirectory = imgDirectory;
+        this.prize = prize;
+        this.stock = stock;
+        this.isPromotion = isPromotion;
+        this.favorite = favorite;
+        this.stars = stars;
+        this.origins = origins;
+        this.size = size;
+        this.cookTime = cookTime;
+        this.type = type;
+        this.subtype = subtype;
+        this.category = category;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getSubtype() {
+        return subtype;
+    }
+
+    public void setSubtype(String subtype) {
+        this.subtype = subtype;
     }
 
     public Collection<Category> getCategory() {
@@ -125,7 +160,7 @@ public class Products {
     public void setCookTime(String cookTime) {
         this.cookTime = cookTime;
     }
-    
+
     public Integer getStock() {
         return stock;
     }
@@ -145,7 +180,7 @@ public class Products {
     public void setId(UUID id) {
         this.id = id;
     }
-    
+
     public UUID getId() {
         return id;
     }

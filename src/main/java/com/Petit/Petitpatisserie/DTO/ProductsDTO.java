@@ -17,10 +17,13 @@ public class ProductsDTO {
     private String size;
     private String cookTime;
     private Collection<UUID> category;
+    private String type; 
+    private String subType;
 
     public ProductsDTO(String title, String ephitet, String imgDirectory, 
             Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, 
-            Integer starts, String origins, String size, String cookTime, Collection<UUID> category) {
+            Integer starts, String origins, String size, String cookTime, Collection<UUID> category,
+            String type, String subType) {
         
         
         this.title = title;
@@ -35,6 +38,8 @@ public class ProductsDTO {
         this.size = size;
         this.cookTime = cookTime;
         this.category = category;
+        this.type = type;
+        this.subType = subType;
     }
 
     public Collection<UUID> getCategory() {
@@ -47,6 +52,24 @@ public class ProductsDTO {
 
     public ProductsDTO() {
     }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getSubType() {
+        return subType;
+    }
+
+    public void setSubType(String subType) {
+        this.subType = subType;
+    }
+
+    
 
     public String getTitle() {
         return title;

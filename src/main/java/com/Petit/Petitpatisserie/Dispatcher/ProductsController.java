@@ -3,9 +3,11 @@ package com.Petit.Petitpatisserie.Dispatcher;
 import com.Petit.Petitpatisserie.DTO.ProductsDTO;
 import com.Petit.Petitpatisserie.Entity.Products;
 import com.Petit.Petitpatisserie.Services.ProductsService;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -33,6 +35,12 @@ public class ProductsController {
         List<Products> responseProducts = productsService.viewAllProducts();
         return responseProducts;
     }
+    
+    @GetMapping("/products/filter/{id}")
+    public ArrayList<Products> viewAllFilter(@PathVariable("id") UUID id) throws Exception{
+        ArrayList<Products> auxList = productsService.viewByFilter(id);
+        return auxList;
+    }
 
     @DeleteMapping("/products/{id}")
     public ResponseEntity<Object> productsDelete(@PathVariable("id") UUID id) {
@@ -40,7 +48,7 @@ public class ProductsController {
         dataResponse.put("productDeleted", productsService.deleteProduct(id));
         return new ResponseEntity<>(dataResponse, HttpStatus.OK);
     }
-
+    
     @PostMapping("/products")
     public ResponseEntity<Object> productsInsert(@RequestBody ProductsDTO product) throws Exception {
 
@@ -54,8 +62,8 @@ public class ProductsController {
         } catch (Exception e) {
             throw e;
         }
-    }
-
+    }    
+    
     @PutMapping("/products/{id}")
     public ResponseEntity<?> productsUpdate(@RequestBody Products product, @PathVariable("id") UUID id) {
 
