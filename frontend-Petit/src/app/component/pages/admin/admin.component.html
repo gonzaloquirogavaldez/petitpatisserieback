@@ -1,51 +1,52 @@
 Administrador
-<div class="container-admin">
-  <div class="container-table">
-    <mat-form-field appearance="standard">
-      <mat-label>Filter</mat-label>
-      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
-    </mat-form-field>
 
-    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 
-      <!-- Position Column -->
-      <ng-container matColumnDef="position">
-        <th mat-header-cell *matHeaderCellDef> No. </th>
-        <td mat-cell *matCellDef="let element"> {{element.position}} </td>
-      </ng-container>
+<mat-tab-group animationDuration="0ms">
+  <mat-tab label="Nuevo Producto">
+    <div class="container-admin">
+      <div class="container-table">
+        <mat-form-field appearance="standard">
+          <mat-label>Filter</mat-label>
+          <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+        </mat-form-field>
 
-      <!-- Name Column -->
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef> Name </th>
-        <td mat-cell *matCellDef="let element"> {{element.name}} </td>
-      </ng-container>
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 
-      <!-- Weight Column -->
-      <ng-container matColumnDef="weight">
-        <th mat-header-cell *matHeaderCellDef> Weight </th>
-        <td mat-cell *matCellDef="let element"> {{element.weight}} </td>
-      </ng-container>
+          <!-- Position Column -->
+          <ng-container matColumnDef="position">
+            <th mat-header-cell *matHeaderCellDef> No. </th>
+            <td mat-cell *matCellDef="let element"> {{element.position}} </td>
+          </ng-container>
 
-      <!-- Symbol Column -->
-      <ng-container matColumnDef="symbol">
-        <th mat-header-cell *matHeaderCellDef> Symbol </th>
-        <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
-      </ng-container>
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+          </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          <!-- Weight Column -->
+          <ng-container matColumnDef="weight">
+            <th mat-header-cell *matHeaderCellDef> Weight </th>
+            <td mat-cell *matCellDef="let element"> {{element.weight}} </td>
+          </ng-container>
 
-      <!-- Row shown when there is no matching data. -->
-      <tr class="mat-row" *matNoDataRow>
-        <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
-      </tr>
-    </table>
-  </div>
+          <!-- Symbol Column -->
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef> Symbol </th>
+            <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
+          </ng-container>
 
-  <div class="container-form">
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
-    <mat-tab-group animationDuration="0ms">
-      <mat-tab label="Nuevo Producto">
+          <!-- Row shown when there is no matching data. -->
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="container-form">
         <form autocomplete="off" (ngSubmit)="guardarProduct()" [formGroup]="productoForm">
           <div class="container-first-row">
             <div class="col-left">
@@ -89,7 +90,7 @@ Administrador
                 <mat-label type="number">Estrellas*</mat-label>
                 <input matInput placeholder="Asigene una cantidad" formControlName="stars">
                 <mat-hint>Hint</mat-hint>
-              </!--mat-form-field-->
+                </!--mat-form-field-->
 
               <mat-form-field appearance="outline">
                 <mat-label>Selecciona un tamaño*</mat-label>
@@ -106,7 +107,7 @@ Administrador
                 <mat-label>Tiempo de cocción*</mat-label>
                 <input type="text" matInput placeholder="Tiempo de cocción" formControlName="cookTime">
                 <mat-hint>Hint</mat-hint>
-              </!--mat-form-field-->
+                </!--mat-form-field-->
 
               <mat-form-field appearance="outline">
                 <mat-label>Selecciona una categoria*</mat-label>
@@ -123,12 +124,13 @@ Administrador
                 <mat-label>Origen*</mat-label>
                 <input type="text" matInput placeholder="Nombre producto" formControlName="origins">
                 <mat-hint>Hint</mat-hint>
-              </!--mat-form-field-->
+                </!--mat-form-field-->
             </div>
           </div>
 
           <button type="submit"> Aceptar </button>
         </form>
+
         <span>Valid</span>
         <pre>{{productoForm.valid}}</pre>
         <span>pristine</span>
@@ -139,8 +141,55 @@ Administrador
         <pre>{{productoForm.value | json}}</pre>
         <span>CustomDirective</span>
         <pre>{{productoForm.controls.existencias?.errors | json}}</pre>
-      </mat-tab>
-      <mat-tab label="Nueva Categorias">
+      </div>
+
+    </div>
+  </mat-tab>
+  <mat-tab label="Nueva Categorias">
+    <div class="container-admin">
+      <div class="container-table">
+        <mat-form-field appearance="standard">
+          <mat-label>Filter</mat-label>
+          <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+        </mat-form-field>
+
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+          <!-- Position Column -->
+          <ng-container matColumnDef="position">
+            <th mat-header-cell *matHeaderCellDef> No. </th>
+            <td mat-cell *matCellDef="let element"> {{element.position}} </td>
+          </ng-container>
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+          </ng-container>
+
+          <!-- Weight Column -->
+          <ng-container matColumnDef="weight">
+            <th mat-header-cell *matHeaderCellDef> Weight </th>
+            <td mat-cell *matCellDef="let element"> {{element.weight}} </td>
+          </ng-container>
+
+          <!-- Symbol Column -->
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef> Symbol </th>
+            <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+          <!-- Row shown when there is no matching data. -->
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="container-form">
         <form autocomplete="off" (ngSubmit)="createCategory()" [formGroup]="categoryForm">
           <div class="container-first-row">
             <div class="col-left">
@@ -149,9 +198,7 @@ Administrador
                 <mat-label>Selecciona un tamaño*</mat-label>
                 <select matNativeControl placeholder="Selecciona un tamaño" formControlName="id">
                   <option value="Nueva Categoria">Nueva categoria</option>
-                  <option value="saab">Saab</option>
-                  <option value="mercedes">Mercedes</option>
-                  <option value="audi">Audi</option>
+                  <option *ngFor="let cat of allCategories" [value]="cat.id">{{cat.name}}</option>
                 </select>
                 <mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</mat-hint>
               </mat-form-field>
@@ -166,8 +213,7 @@ Administrador
 
           <button type="submit"> Aceptar </button>
         </form>
-      </mat-tab>
-    </mat-tab-group>
-
-  </div>
-</div>
+      </div>
+    </div>
+  </mat-tab>
+</mat-tab-group>

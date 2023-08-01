@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
+import { Category } from 'src/app/models/Categories';
+import { CategoriesService } from 'src/app/services/categories.service';
 
 export interface PeriodicElement {
   name: string;
@@ -27,6 +29,10 @@ const ELEMENT_DATA: PeriodicElement[] = [
   styleUrls: ['./admin.component.css']
 })
 export class AdminComponent implements OnInit {
+
+  allCategories: Category[] = [];
+
+
   displayedColumns: string[] = ['position', 'name', 'weight', 'symbol'];
   dataSource = new MatTableDataSource(ELEMENT_DATA);
 
@@ -63,10 +69,10 @@ export class AdminComponent implements OnInit {
 
 
   categoryForm: FormGroup = this.fb.group({
-    id:['',[Validators.required]],
+    id: ['', [Validators.required]],
     category: ['', [Validators.required, Validators.minLength(3)]],
   })
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder, private catSev: CategoriesService) { }
 
   campoEsValido(campo: string) {
     return this.productoForm.controls[campo].errors && this.productoForm.controls[campo].touched
@@ -78,7 +84,7 @@ export class AdminComponent implements OnInit {
 
 
   ngOnInit(): void {
-
+    this.getAllCategories();
   }
 
   guardarProduct() {
@@ -91,7 +97,14 @@ export class AdminComponent implements OnInit {
   }
 
 
-  createCategory(){
+  createCategory() {
 
+  }
+
+  getAllCategories() {
+    this.catSev.getAllCategories().subscribe(resp => {
+      this.allCategories = resp;
+      console.log(this.allCategories);
+    })
   }
 }
