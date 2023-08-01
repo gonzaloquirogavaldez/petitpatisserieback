@@ -47,6 +47,7 @@ Administrador
       </div>
 
       <div class="container-form">
+        <h2>Nuevo producto</h2>
         <form autocomplete="off" (ngSubmit)="guardarProduct()" [formGroup]="productoForm">
           <div class="container-first-row">
             <div class="col-left">
@@ -146,7 +147,7 @@ Administrador
     </div>
   </mat-tab>
   <mat-tab label="Nueva Categorias">
-    <div class="container-admin">
+    <div class="container-admin container-category">
       <div class="container-table">
         <mat-form-field appearance="standard">
           <mat-label>Filter</mat-label>
@@ -189,30 +190,88 @@ Administrador
         </table>
       </div>
 
-      <div class="container-form">
-        <form autocomplete="off" (ngSubmit)="createCategory()" [formGroup]="categoryForm">
-          <div class="container-first-row">
-            <div class="col-left">
+      <div class="container-form category">
+        <div class="form-box">
+          <h2>Nueva Categoria</h2>
+          <form autocomplete="off" (ngSubmit)="guardarCategories()" [formGroup]="categoryForm">
+            <div class="container-first-row">
+              <div class="col-left">
 
-              <mat-form-field appearance="outline" *ngIf="categoryForm.get('category')?.value === '' ">
-                <mat-label>Selecciona un tamaño*</mat-label>
-                <select matNativeControl placeholder="Selecciona un tamaño" formControlName="id">
-                  <option value="Nueva Categoria">Nueva categoria</option>
-                  <option *ngFor="let cat of allCategories" [value]="cat.id">{{cat.name}}</option>
-                </select>
-                <mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</mat-hint>
-              </mat-form-field>
+                <mat-form-field appearance="outline" *ngIf="categoryForm.get('category')?.value === '' "
+                  (change)="onSelectChange($event)">
+                  <mat-label>Selecciona una categoria*</mat-label>
+                  <select matNativeControl placeholder="Selecciona un tamaño" formControlName="id">
+                    <option value="">Nueva categoria</option>
+                    <option *ngFor="let cat of allCategories" [value]="[cat.id,cat.name]">{{cat.name}}</option>
+                  </select>
+                  <mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</mat-hint>
+                </mat-form-field>
 
-              <mat-form-field appearance="outline">
-                <mat-label>Nombre categoria*</mat-label>
-                <input type="text" matInput placeholder="Nombre categoria" formControlName="category">
-                <mat-hint *ngIf="campoEsValid('category')">Hint</mat-hint>
-              </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Nombre categoria*</mat-label>
+                  <input type="text" matInput placeholder="Nombre categoria" formControlName="category">
+                  <mat-hint *ngIf="campoEsValid('category')">Hint</mat-hint>
+                </mat-form-field>
+              </div>
             </div>
-          </div>
 
-          <button type="submit"> Aceptar </button>
-        </form>
+            <button type="submit"> Aceptar </button>
+          </form>
+        </div>
+        <div class="form-box">
+          <h2>Nueva Tipo</h2>
+          <form autocomplete="off" (ngSubmit)="guardarCategories()" [formGroup]="categoryForm">
+            <div class="container-first-row">
+              <div class="col-left">
+
+                <mat-form-field appearance="outline" *ngIf="categoryForm.get('category')?.value === '' "
+                  (change)="onSelectChange($event)">
+                  <mat-label>Selecciona una categoria*</mat-label>
+                  <select matNativeControl placeholder="Selecciona un tamaño" formControlName="id">
+                    <option value="">Nueva categoria</option>
+                    <option *ngFor="let cat of allCategories" [value]="[cat.id,cat.name]">{{cat.name}}</option>
+                  </select>
+                  <mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</mat-hint>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Nombre categoria*</mat-label>
+                  <input type="text" matInput placeholder="Nombre categoria" formControlName="category">
+                  <mat-hint *ngIf="campoEsValid('category')">Hint</mat-hint>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <button type="submit"> Aceptar </button>
+          </form>
+        </div>
+        <div class="form-box">
+          <h2>Nueva Subtipo</h2>
+          <form autocomplete="off" (ngSubmit)="guardarCategories()" [formGroup]="categoryForm">
+            <div class="container-first-row">
+              <div class="col-left">
+
+                <mat-form-field appearance="outline" *ngIf="categoryForm.get('category')?.value === '' "
+                  (change)="onSelectChange($event)">
+                  <mat-label>Selecciona una categoria*</mat-label>
+                  <select matNativeControl placeholder="Selecciona un tamaño" formControlName="id">
+                    <option value="">Nueva categoria</option>
+                    <option *ngFor="let cat of allCategories" [value]="[cat.id,cat.name]">{{cat.name}}</option>
+                  </select>
+                  <mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</mat-hint>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Nombre categoria*</mat-label>
+                  <input type="text" matInput placeholder="Nombre categoria" formControlName="category">
+                  <mat-hint *ngIf="campoEsValid('category')">Hint</mat-hint>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <button type="submit"> Aceptar </button>
+          </form>
+        </div>
       </div>
     </div>
   </mat-tab>
