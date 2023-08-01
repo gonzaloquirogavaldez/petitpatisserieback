@@ -48,8 +48,9 @@ public class CategoryController {
     public ResponseEntity<?> viewAllChildren(@PathVariable("id") UUID id){
         Optional<Category> responseCategory = categoryService.findById(id);
         if(responseCategory.isPresent()){
-            HashMap<Category,List<UUID>> dataResponse = new HashMap<>();
-            dataResponse.put(responseCategory.get(), responseCategory.get().getChildrenNodes());
+            HashMap<Category,List<Category>> dataResponse = new HashMap<>();
+            ArrayList<Category> auxList = categoryService.convertList(responseCategory.get().getChildrenNodes()); 
+            dataResponse.put(responseCategory.get(), auxList);
             return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         }
         return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
