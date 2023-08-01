@@ -28,6 +28,14 @@ public class CategoryService {
         return auxList;
     }
     
+    public ArrayList<Category> convertList(List<UUID> childrenList){
+        ArrayList<Category> auxList = new ArrayList<>();
+        for (UUID auxId : childrenList){
+            auxList.add(categoryRepo.findById(auxId).get());
+        }
+        return auxList;
+    }
+    
     public Optional<Category> findByName(String name){
         return categoryRepo.findByName(name);
     }
