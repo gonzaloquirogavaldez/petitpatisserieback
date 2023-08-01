@@ -22,6 +22,9 @@ public class CategoryService {
     //Read
     public ArrayList<Category> viewAll(){
         ArrayList<Category> auxList= new ArrayList(categoryRepo.findAll());
+        if (auxList.contains(INITIAL_NODE)){
+            auxList.remove(INITIAL_NODE);
+        }
         return auxList;
     }
     
