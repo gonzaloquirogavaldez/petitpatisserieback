@@ -62,9 +62,8 @@ public class ProductsService {
             newProducts.getTitle(), newProducts.getEphitet(), newProducts.getImgDirectory(), 
             newProducts.getPrize(), newProducts.getStock(), newProducts.getIsPromotion(), 
             newProducts.getFavorite(), newProducts.getStars(), newProducts.getOrigins(), newProducts.getSize(),
-            newProducts.getCookTime(), categoryList
+            newProducts.getCookTime(), newProducts.getType(), newProducts.getSubType(), categoryList
         );
-        System.out.println(auxProduct.getStars());
         productsPersistence.save(auxProduct);
     }
     
@@ -117,5 +116,19 @@ public class ProductsService {
         }
     }
     
-    
+    public ArrayList<Products> viewByFilter(UUID id) throws Exception{
+        try {
+            Optional<Category> categoryResponse = categoryService.findById(id);
+            if (categoryResponse.isEmpty()){
+                throw new Exception("No existe esa categoria");
+            }
+            ArrayList<Products> auxList = productsPersistence.findByCategory(categoryResponse.get());
+            if (!auxList.isEmpty()){
+                return auxList;
+            }
+            throw new Exception("No existen productos con esa categoria");
+        } catch (Exception e){
+            throw e;
+        }
+    }
 }
