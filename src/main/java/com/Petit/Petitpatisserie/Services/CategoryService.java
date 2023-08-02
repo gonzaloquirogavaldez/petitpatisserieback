@@ -2,6 +2,7 @@ package com.Petit.Petitpatisserie.Services;
 
 import com.Petit.Petitpatisserie.Entity.Category;
 import com.Petit.Petitpatisserie.Repositories.CategoryRepo;
+import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,11 @@ public class CategoryService {
     @Autowired
     private CategoryRepo categoryRepo;
     private final Category INITIAL_NODE = new Category("parent");
+    
+    @PostConstruct
+    private void initializateNodeParent(){
+        categoryRepo.save(INITIAL_NODE);
+    }
     
     //Read
     public ArrayList<Category> viewAll(){
