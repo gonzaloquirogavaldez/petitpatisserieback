@@ -1,47 +1,43 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Category } from 'src/app/models/Categories';
+import { Category, SubType, Type } from 'src/app/models/Categories';
 import { CategoriesService } from 'src/app/services/categories.service';
 
-export interface PeriodicElement {
-  name: string;
-  position: number;
-  weight: number;
-  symbol: string;
-}
-
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, name: 'Hydrogen', weight: 1.0079, symbol: 'H' },
-  { position: 2, name: 'Helium', weight: 4.0026, symbol: 'He' },
-  { position: 3, name: 'Lithium', weight: 6.941, symbol: 'Li' },
-  { position: 4, name: 'Beryllium', weight: 9.0122, symbol: 'Be' },
-  { position: 5, name: 'Boron', weight: 10.811, symbol: 'B' },
-  { position: 6, name: 'Carbon', weight: 12.0107, symbol: 'C' },
-  { position: 7, name: 'Nitrogen', weight: 14.0067, symbol: 'N' },
-  { position: 8, name: 'Oxygen', weight: 15.9994, symbol: 'O' },
-  { position: 9, name: 'Fluorine', weight: 18.9984, symbol: 'F' },
-  { position: 10, name: 'Neon', weight: 20.1797, symbol: 'Ne' },
-];
 @Component({
   selector: 'app-admin',
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css']
 })
-export class AdminComponent implements OnInit {
+export class AdminComponent implements OnInit, AfterViewInit {
 
-  allCategories: Category[] = [];
-  dataCategory:any;
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
 
-  displayedColumns: string[] = ['position', 'name', 'weight', 'symbol'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  displayedColumns: string[] = ['name', 'actions'];
+  clickedRows = new Set<Category>();
 
-  displayedCategoryColumns: string[] = ['id', 'name', 'childrenNodes'];
+  dataCategory: any;
+  dataType: any;
+  dataSubType: any;
 
+  //displayedCategoryColumns: string[] = ['id', 'name', 'childrenNodes'];
 
-  applyFilter(event: Event) {
+  applyFilter(event: Event, tabla: string) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    switch (tabla) {
+      case 'category':
+        this.dataCategory.filter = filterValue.trim().toLowerCase();
+        break;
+      case 'type':
+        this.dataType.filter = filterValue.trim().toLowerCase();
+        break;
+      case 'subtype':
+        this.dataSubType.filter = filterValue.trim().toLowerCase();
+        break;
+    }
   }
 
   // Formularios iniciales
@@ -71,24 +67,22 @@ export class AdminComponent implements OnInit {
     origins: ["Cocina"]
   })
 
+  //variable category
+  allCategories: Category[] = [];
+  allType: Type[] = [];
+  allSubtype: SubType[] = [];
+
+  categorySelected: Category | null = null;
+  typeSelected: Type | null = null;
+  subTypeSelected: SubType | null = null;
+  //type: any;
+  //subType: any;
 
   categoryForm: FormGroup = this.fb.group({
-    id: ['', [Validators.required]],
-    category: ['', [Validators.required, Validators.minLength(3)]],
-    typos: this.fb.array([
-      ['Metal Gear', Validators.required],
-      ['Death Stranding', Validators.required],
-    ], Validators.required),
-    subTypos: this.fb.array([
-      ['Metal Gear', Validators.required],
-      ['Death Stranding', Validators.required],
-    ], Validators.required)
+    category: ['', [Validators.required]],
+    type: ['', [Validators.required]],
+    subtype: ['', [Validators.required]],
   })
-
-  nuevoTypo: FormControl = this.fb.control('', Validators.required);
-  nuevoSubTypo: FormControl = this.fb.control('', Validators.required);
-
-
 
 
   constructor(private fb: FormBuilder, private catSev: CategoriesService) { }
@@ -98,15 +92,11 @@ export class AdminComponent implements OnInit {
     this.getAllCategories();
   }
 
-  getAllCategories() {
-    this.catSev.getAllCategories().subscribe(resp => {
-      this.allCategories = resp;
-      this.dataCategory = resp;
-      console.log(this.allCategories);
-    })
+  ngAfterViewInit() {
+    this.dataCategory.paginator = this.paginator;
   }
 
-  //Submint ------------------------------------------------------------
+  /*--------------------Productos-----------------*/
   guardarProduct() {
     if (this.productoForm.invalid) {
       this.productoForm.markAllAsTouched();
@@ -115,6 +105,12 @@ export class AdminComponent implements OnInit {
     console.log(this.productoForm.value)
     this.productoForm.reset();
   }
+
+  campoEsValido(campo: string) {
+    return this.productoForm.controls[campo].errors && this.productoForm.controls[campo].touched
+  }
+
+  /*-------------------Category-----------------*/
   guardarCategories() {
     if (this.categoryForm.invalid) {
       this.categoryForm.markAllAsTouched();
@@ -124,35 +120,72 @@ export class AdminComponent implements OnInit {
     this.categoryForm.reset();
   }
 
-  agregarTypo() {
-    if (this.nuevoTypo.invalid) { return; }
-    this.typosArr.push(this.fb.control(this.nuevoTypo.value, Validators.required));
-
-    this.nuevoTypo.reset();
+  getAllCategories() {
+    this.catSev.getAllCategories().subscribe(resp => {
+      let data = resp;
+      this.allCategories = data.filter(c => c.name !== 'parent');
+      //console.log(this.allCategories);
+      this.printCategories();
+    })
   }
 
-  get typosArr() {
-    return this.categoryForm.get('typos') as FormArray;
-  }
-  get subTypeArr() {
-    return this.categoryForm.get('typos') as FormArray;
-  }
-
-  //Detecta cambios ------------------------------------------------------
-  onSelectChange(event: Event) {
-    let data = this.categoryForm.get('id')?.value.split(',')
-    this.categoryForm.reset({
-      id: data[0],
-      category: data[1]
-    });
+  printCategories() {
+    this.dataCategory = new MatTableDataSource<Category>(this.allCategories);
+    this.dataCategory.paginator = this.paginator;
+    this.dataCategory.sort = this.sort;
+    console.log(this.allCategories)
   }
 
-  //Validadores---------------------------------------------
-  campoEsValido(campo: string) {
-    return this.productoForm.controls[campo].errors && this.productoForm.controls[campo].touched
-  }
 
   campoEsValid(campo: string) {
     return this.categoryForm.controls[campo].errors && this.categoryForm.controls[campo].touched
   }
+  onSelectChange(event: Event) {
+    /*/console.log(this.category)
+    let data = this.categoryForm.get('id')?.value.split(',')
+    this.categoryForm.reset({
+      id: data[0],
+      category: data[1]
+    });*/
+  }
+
+  onFirstLevelChange(value: Category) {
+    this.categorySelected = value;
+    this.getAllTypeOfCategory(this.categorySelected.id, 'category');
+    /*
+    this.selectedSecondLevelOption = null;
+    this.selectedThirdLevelOption = null;
+    if (value?.id !== -1) {
+      this.getSecondLevelOptions(value?.id);
+    }*/
+  }
+
+  onSecondLevelChange(value:Type){
+    this.typeSelected=value;
+    this.getAllTypeOfCategory(this.typeSelected.id, 'type');
+  }
+
+  getAllTypeOfCategory(value: string, tipo: string) {
+    console.log(value);
+    this.catSev.getChildOfNodo(value).subscribe((resp: any) => {
+      for (const key in resp) {
+        if (resp.hasOwnProperty(key)) {
+          const categories = resp[key];
+          this.allType = categories;
+          break;
+        }
+      }
+      this.printTypes();
+    })
+  }
+
+  printTypes() {
+    this.dataType = new MatTableDataSource<Category>(this.allType);
+    this.dataType.paginator = this.paginator;
+    this.dataType.sort = this.sort;
+    console.log(this.allType)
+  }
+
+
+
 }

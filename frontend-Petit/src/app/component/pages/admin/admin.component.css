@@ -47,7 +47,17 @@ form{
   width: 100%;
 }
 .container-category{
-  flex-direction:column-reverse ;
+  justify-content: center;
+}
+
+.container-table-category{
+  width: calc(100% / 3);
+  min-width: 250px;
+  margin: 0.2em;
+}
+
+.container-table-category table{
+  width: 100%;
 }
 
 .category{
@@ -68,6 +78,19 @@ form{
     width: 133.33333%;
 }
 
+.mat-row .mat-cell {
+  border-bottom: 1px solid transparent;
+  border-top: 1px solid transparent;
+  cursor: pointer;
+}
+
+.mat-row:hover .mat-cell {
+  border-color: currentColor;
+}
+
+.demo-row-is-clicked {
+  font-weight: bold;
+}
 
 @media only screen and (max-width: 768px) {
   form{

@@ -16,6 +16,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import {MatTableModule} from '@angular/material/table';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import {MatTabsModule} from '@angular/material/tabs';
+import {MatPaginatorModule} from '@angular/material/paginator';
 
 @NgModule({
   exports: [
@@ -33,7 +34,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     MatRadioModule,
     MatTableModule,
     MatSlideToggleModule,
-    MatTabsModule
+    MatTabsModule,
+    MatPaginatorModule
   ],
   declarations: [],
   imports: [
@@ -51,7 +53,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     MatRadioModule,
     MatTableModule,
     MatSlideToggleModule,
-    MatTabsModule
+    MatTabsModule,
+    MatPaginatorModule
   ]
 })
 

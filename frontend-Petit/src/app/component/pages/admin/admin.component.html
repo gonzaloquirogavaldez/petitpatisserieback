@@ -7,16 +7,10 @@ Administrador
       <div class="container-table">
         <mat-form-field appearance="standard">
           <mat-label>Filter</mat-label>
-          <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+          <input matInput (keyup)="applyFilter($event,'product')" placeholder="Ex. ium" #input>
         </mat-form-field>
 
-        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-
-          <!-- Position Column -->
-          <ng-container matColumnDef="position">
-            <th mat-header-cell *matHeaderCellDef> No. </th>
-            <td mat-cell *matCellDef="let element"> {{element.position}} </td>
-          </ng-container>
+        <table mat-table [dataSource]="dataCategory" class="mat-elevation-z8">
 
           <!-- Name Column -->
           <ng-container matColumnDef="name">
@@ -24,16 +18,21 @@ Administrador
             <td mat-cell *matCellDef="let element"> {{element.name}} </td>
           </ng-container>
 
-          <!-- Weight Column -->
-          <ng-container matColumnDef="weight">
-            <th mat-header-cell *matHeaderCellDef> Weight </th>
-            <td mat-cell *matCellDef="let element"> {{element.weight}} </td>
-          </ng-container>
-
-          <!-- Symbol Column -->
-          <ng-container matColumnDef="symbol">
-            <th mat-header-cell *matHeaderCellDef> Symbol </th>
-            <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let element">
+              <a [routerLink]="['/admin/carga-luminaria',element?.id]" mat-button class="edit-button"
+                style="background:#FFCA2C;">
+                <mat-icon>edit</mat-icon>
+              </a>
+              <button mat-button class="delete-button" style="background: #bb2d3b;">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button [routerLink]="['/admin/ver-luminaria',element?.id]" mat-button class="view-button"
+                style="background:#157347;">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
           </ng-container>
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -146,39 +145,134 @@ Administrador
 
     </div>
   </mat-tab>
+
+
   <mat-tab label="Nueva Categorias">
+
     <div class="container-admin container-category">
-      <div class="container-table">
+
+      <div class="container-table-category">
+        <h2>Categoria</h2>
         <mat-form-field appearance="standard">
           <mat-label>Filter</mat-label>
-          <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+          <input matInput (keyup)="applyFilter($event,'category')" placeholder="Busca Categoria" #input>
         </mat-form-field>
 
-        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-
-          <!-- Position Column -->
-          <ng-container matColumnDef="position">
-            <th mat-header-cell *matHeaderCellDef> No. </th>
-            <td mat-cell *matCellDef="let element"> {{element.position}} </td>
-          </ng-container>
+        <table mat-table [dataSource]="dataCategory" class="mat-elevation-z8">
 
           <!-- Name Column -->
           <ng-container matColumnDef="name">
-            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <th mat-header-cell *matHeaderCellDef> Categoria </th>
             <td mat-cell *matCellDef="let element"> {{element.name}} </td>
           </ng-container>
 
-          <!-- Weight Column -->
-          <ng-container matColumnDef="weight">
-            <th mat-header-cell *matHeaderCellDef> Weight </th>
-            <td mat-cell *matCellDef="let element"> {{element.weight}} </td>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Acción</th>
+            <td mat-cell *matCellDef="let element">
+              <a [routerLink]="['/admin/carga-luminaria',element?.id]" mat-button class="edit-button"
+                style="background:#FFCA2C;">
+                <mat-icon>edit</mat-icon>
+              </a>
+              <button mat-button class="delete-button" style="background: #bb2d3b;">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button [routerLink]="['/admin/ver-luminaria',element?.id]" mat-button class="view-button"
+                style="background:#157347;">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
           </ng-container>
 
-          <!-- Symbol Column -->
-          <ng-container matColumnDef="symbol">
-            <th mat-header-cell *matHeaderCellDef> Symbol </th>
-            <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row (click)="onFirstLevelChange(row)" [class.demo-row-is-clicked]="clickedRows.has(row)"
+            *matRowDef="let row; columns: displayedColumns;"></tr>
+
+          <!-- Row shown when there is no matching data. -->
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+          </tr>
+        </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+      </div>
+
+      <div class="container-table-category">
+        <h2>Tipo</h2>
+        <mat-form-field appearance="standard">
+          <mat-label>Filter</mat-label>
+          <input matInput (keyup)="applyFilter($event,'type')" placeholder="Busca Tipo" #input>
+        </mat-form-field>
+
+        <table mat-table [dataSource]="dataType" class="mat-elevation-z8">
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Tipo </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
           </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Acción </th>
+            <td mat-cell *matCellDef="let element">
+              <a [routerLink]="['/admin/carga-luminaria',element?.id]" mat-button class="edit-button"
+                style="background:#FFCA2C;">
+                <mat-icon>edit</mat-icon>
+              </a>
+              <button mat-button class="delete-button" style="background: #bb2d3b;">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button [routerLink]="['/admin/ver-luminaria',element?.id]" mat-button class="view-button"
+                style="background:#157347;">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row (click)="onSecondLevelChange(row)" [class.demo-row-is-clicked]="clickedRows.has(row)"
+            *matRowDef="let row; columns: displayedColumns;"></tr>
+
+          <!-- Row shown when there is no matching data. -->
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+          </tr>
+        </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+      </div>
+
+      <div class="container-table-category">
+        <h2>Subtipo</h2>
+        <mat-form-field appearance="standard">
+          <mat-label>Filter</mat-label>
+          <input matInput (keyup)="applyFilter($event,'subtype')" placeholder="Busca Subtipo" #input>
+        </mat-form-field>
+
+        <table mat-table [dataSource]="dataCategory" class="mat-elevation-z8">
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Subtipo </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Acción </th>
+            <td mat-cell *matCellDef="let element">
+              <a [routerLink]="['/admin/carga-luminaria',element?.id]" mat-button class="edit-button"
+                style="background:#FFCA2C;">
+                <mat-icon>edit</mat-icon>
+              </a>
+              <button mat-button class="delete-button" style="background: #bb2d3b;">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button [routerLink]="['/admin/ver-luminaria',element?.id]" mat-button class="view-button"
+                style="background:#157347;">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
@@ -188,39 +282,48 @@ Administrador
             <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
           </tr>
         </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+      </div>
+      <div>
+        <h3>
+          Click Log
+        </h3>
       </div>
 
-      <div class="container-form category">
+      <div *ngIf="!clickedRows.size">
+        Clicked rows will be logged here
+      </div>
+
+      <ul>
+        <li *ngFor="let clickedRow of clickedRows">
+          Clicked on {{clickedRow.name}}
+        </li>
+      </ul>
+      <!--div class="container-form category">
         <div class="form-box">
           <h2>Nueva Categoria</h2>
           <form autocomplete="off" (ngSubmit)="guardarCategories()" [formGroup]="categoryForm">
             <div class="container-first-row">
               <div class="col-left">
 
-                <mat-form-field appearance="outline" *ngIf="categoryForm.get('category')?.value === '' "
-                  (change)="onSelectChange($event)">
+                <mat-form-field appearance="outline" formControlName="category" (change)="onSelectChange($event)">
                   <mat-label>Selecciona una categoria*</mat-label>
-                  <select matNativeControl placeholder="Selecciona un tamaño" formControlName="id">
+                  <select matNativeControl placeholder="Selecciona un tamaño">
                     <option value="">Nueva categoria</option>
-                    <option *ngFor="let cat of allCategories" [value]="[cat.id,cat.name]">{{cat.name}}</option>
+                    <option *ngFor="let cat of allCategories" [value]="cat.id">{{cat.name}}</option>
                   </select>
-                  <mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</mat-hint>
+                  <!--mat-hint *ngIf="campoEsValid('id')">Debe seleccionar una opcion</!--mat-hint>
                 </mat-form-field>
 
-                <mat-form-field appearance="outline">
-                  <mat-label>Nombre categoria*</mat-label>
-                  <input type="text" matInput placeholder="Nombre categoria" formControlName="category">
-                  <mat-hint *ngIf="campoEsValid('category')">Hint</mat-hint>
-                </mat-form-field>
               </div>
             </div>
 
-            <button type="submit"> Aceptar </button>
+            <button type="submit" [disabled]="categoryForm.get('id')?.value !== '' "> Aceptar </button>
           </form>
         </div>
-        <div class="form-box">
+        <!--div-- class="form-box">
           <h2>Nueva Tipo</h2>
-          <form autocomplete="off" (ngSubmit)="guardarCategories()" [formGroup]="categoryForm">
+          <form autocomplete="off" (ngSubmit)="guardarTipo()" [formGroup]="typeForm">
             <div class="container-first-row">
               <div class="col-left">
 
@@ -244,8 +347,8 @@ Administrador
 
             <button type="submit"> Aceptar </button>
           </form>
-        </div>
-        <div class="form-box">
+        </div-->
+      <!--div-- class="form-box">
           <h2>Nueva Subtipo</h2>
           <form autocomplete="off" (ngSubmit)="guardarCategories()" [formGroup]="categoryForm">
             <div class="container-first-row">
@@ -271,8 +374,8 @@ Administrador
 
             <button type="submit"> Aceptar </button>
           </form>
-        </div>
-      </div>
+        </!--div>
+      </!--div-->
     </div>
   </mat-tab>
 </mat-tab-group>

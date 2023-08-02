@@ -7,14 +7,19 @@ export interface Category {
 }
 
 export interface Type{
-  id: number;
-  typeName: string;
-  subType?:subType[];
+  id: string;
+  name: string;
+  parentNode?: string;
+  childrenNodes: string[];
+  childrenNodesString?: string;
 }
 
-export interface subType{
-  id: number;
-  subTypeName?: string;
+export interface SubType{
+  id: string;
+  name: string;
+  parentNode?: string;
+  childrenNodes: string[];
+  childrenNodesString?: string;
 }
 
 
