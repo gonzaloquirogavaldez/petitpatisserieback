@@ -160,32 +160,43 @@ export class AdminComponent implements OnInit, AfterViewInit {
     }*/
   }
 
-  onSecondLevelChange(value:Type){
-    this.typeSelected=value;
+  onSecondLevelChange(value: Type) {
+    this.typeSelected = value;
     this.getAllTypeOfCategory(this.typeSelected.id, 'type');
   }
 
   getAllTypeOfCategory(value: string, tipo: string) {
-    console.log(value);
+    console.log(value, tipo);
     this.catSev.getChildOfNodo(value).subscribe((resp: any) => {
       for (const key in resp) {
         if (resp.hasOwnProperty(key)) {
           const categories = resp[key];
-          this.allType = categories;
+          if (tipo === 'category') {
+            this.allType = categories;
+          } else if (tipo === 'type') {
+            this.allSubtype = categories;
+          }
           break;
         }
       }
-      this.printTypes();
+
+      (tipo=='category')?this.printTypes():this.printSubtype();
     })
   }
 
   printTypes() {
-    this.dataType = new MatTableDataSource<Category>(this.allType);
+    this.dataType = new MatTableDataSource<Type>(this.allType);
     this.dataType.paginator = this.paginator;
     this.dataType.sort = this.sort;
     console.log(this.allType)
   }
 
+  printSubtype(){
+    this.dataSubType = new MatTableDataSource<SubType>(this.allSubtype);
+    this.dataSubType.paginator = this.paginator;
+    this.dataSubType.sort = this.sort;
+    console.log(this.allType)
+  }
 
 
 }
