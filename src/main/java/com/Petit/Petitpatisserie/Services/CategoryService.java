@@ -138,12 +138,16 @@ public class CategoryService {
         }
     }
     
-    public ArrayList<Category> viewCategoryParents(){
-        List<UUID> auxListId = INITIAL_NODE.getChildrenNodes();
-        ArrayList<Category> auxList = new ArrayList<>();
-        for (UUID auxId : auxListId){
-            auxList.add(categoryRepo.findById(auxId).get());
+    public ArrayList<Category> viewCategoryParents() {
+        try {
+            List<UUID> auxListId = categoryRepo.findById(INITIAL_NODE.getId()).get().getChildrenNodes();
+            ArrayList<Category> auxList = new ArrayList<>();
+            for (UUID auxId : auxListId) {
+                auxList.add(categoryRepo.findById(auxId).get());
+            }
+            return auxList;
         }
-        return auxList;
-    }
+        catch (Exception e){
+            throw e;}
+        }
 }
