@@ -34,6 +34,11 @@ public class CategoryController {
         return categoryService.viewAll();
     }
     
+    @GetMapping("/category/viewCategories")
+    public ArrayList<Category> viewCategory(){
+        return categoryService.viewCategoryParents();
+    }
+    
     @GetMapping("/category/{id}")
     public ResponseEntity<?> viewCategoryById(@PathVariable("id") UUID id){
         if(categoryService.findById(id).isPresent()){

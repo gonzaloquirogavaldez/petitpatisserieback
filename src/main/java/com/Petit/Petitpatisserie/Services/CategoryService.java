@@ -8,9 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.http.HttpStatus;
 
 @Service
 public class CategoryService {
@@ -138,5 +136,14 @@ public class CategoryService {
         } else {
             return false;
         }
+    }
+    
+    public ArrayList<Category> viewCategoryParents(){
+        List<UUID> auxListId = INITIAL_NODE.getChildrenNodes();
+        ArrayList<Category> auxList = new ArrayList<>();
+        for (UUID auxId : auxListId){
+            auxList.add(categoryRepo.findById(auxId).get());
+        }
+        return auxList;
     }
 }
