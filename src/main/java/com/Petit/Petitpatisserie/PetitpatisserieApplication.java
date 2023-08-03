@@ -8,9 +8,11 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @SpringBootApplication
 public class PetitpatisserieApplication {
-
+    
 	public static void main(String[] args) {
 		SpringApplication.run(PetitpatisserieApplication.class, args);
+                
+                
 	}
            
         @Bean
