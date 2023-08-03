@@ -1,5 +1,6 @@
 package com.Petit.Petitpatisserie.Entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -17,6 +18,7 @@ public class Category {
     @NotNull
     private String name;
     private UUID parentNode;
+    @Column(columnDefinition = "LONGTEXT")
     private String childrenNodes;
 
     public Category() {

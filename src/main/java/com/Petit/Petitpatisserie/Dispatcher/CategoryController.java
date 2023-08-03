@@ -83,6 +83,11 @@ public class CategoryController {
     @PostMapping("/category")
     public ResponseEntity<?> newCategory(@RequestParam("category") String newCategory){
         try {
+            if(newCategory.equals("PARENT")){
+                HashMap<String, String> dataResponse = new HashMap<>();
+                dataResponse.put(newCategory, "El nombre no es valido");
+                return new ResponseEntity(dataResponse, HttpStatus.BAD_REQUEST);
+            }
             Optional<Category> responseCategory = categoryService.findByName(newCategory);
             if (responseCategory.isPresent() && !responseCategory.isEmpty()){
                 HashMap<String, String> dataResponse = new HashMap<>();
