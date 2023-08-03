@@ -83,6 +83,13 @@ public class CategoryController {
     @PostMapping("/category")
     public ResponseEntity<?> newCategory(@RequestParam("category") String newCategory){
         try {
+            Optional<Category> responseCategory = categoryService.findByName(newCategory);
+            if (responseCategory.isPresent() && !responseCategory.isEmpty()){
+                HashMap<String, String> dataResponse = new HashMap<>();
+                dataResponse.put(newCategory, "La categoria ya existe");
+                return new ResponseEntity(dataResponse, HttpStatus.BAD_REQUEST);
+            }
+            
             categoryService.saveByCategory(newCategory);
             HashMap<String, String> dataResponse = new HashMap<>();
             dataResponse.put("Categoria creada ", newCategory);

@@ -60,10 +60,6 @@ public class CategoryService {
             if (categoryRepo.findAll().isEmpty()){
                 categoryRepo.save(INITIAL_NODE);
             }
-            Optional<Category> responseCategory = categoryRepo.findByName(newCategory);
-            if (responseCategory.isPresent()){
-                return responseCategory.get();
-            }
             Category auxCategory = new Category(newCategory, INITIAL_NODE.getId(), "");
             categoryRepo.save(auxCategory);
             addChildren(INITIAL_NODE, auxCategory);
