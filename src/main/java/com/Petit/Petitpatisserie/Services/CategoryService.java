@@ -16,23 +16,21 @@ public class CategoryService {
     
     @Autowired
     private CategoryRepo categoryRepo;
-    private Category INITIAL_NODE = new Category("parent");
     
     @PostConstruct
     private void initializateNodeParent(){
         List<Category> auxList = categoryRepo.findAll();
         if (auxList.isEmpty()){
-            categoryRepo.save(INITIAL_NODE);
-        } else {
-            INITIAL_NODE = categoryRepo.findByName("parent").get();
-        }
+            categoryRepo.save(new Category("PARENT"));
+        } 
     }
     
     //Read
     public ArrayList<Category> viewAll(){
         ArrayList<Category> auxList= new ArrayList(categoryRepo.findAll());
-        if (auxList.contains(INITIAL_NODE)){
-            auxList.remove(INITIAL_NODE);
+        Category parentNode = categoryRepo.findByName("PARENT").get();
+        if (auxList.contains(parentNode)){
+            auxList.remove(parentNode);
         }
         return auxList;
     }
@@ -58,12 +56,13 @@ public class CategoryService {
     public Category saveByCategory(String newCategory){
         try {
             if (categoryRepo.findAll().isEmpty()){
-                categoryRepo.save(INITIAL_NODE);
+                categoryRepo.save(new Category("PARENT"));
             }
-            Category auxCategory = new Category(newCategory, INITIAL_NODE.getId(), "");
+            Category parentNode = categoryRepo.findByName("PARENT").get();
+            Category auxCategory = new Category(newCategory, parentNode.getId(), "");
             categoryRepo.save(auxCategory);
-            addChildren(INITIAL_NODE, auxCategory);
-            categoryRepo.save(INITIAL_NODE);
+            addChildren(parentNode, auxCategory);
+            categoryRepo.save(parentNode);
             return auxCategory;
         } catch (Exception e){
             throw e;
@@ -147,7 +146,8 @@ public class CategoryService {
     
     public ArrayList<Category> viewCategoryParents() {
         try {
-            List<UUID> auxListId = categoryRepo.findById(INITIAL_NODE.getId()).get().getChildrenNodes();
+            Category parentNode = categoryRepo.findByName("PARENT").get();
+            List<UUID> auxListId = categoryRepo.findById(parentNode.getId()).get().getChildrenNodes();
             ArrayList<Category> auxList = new ArrayList<>();
             for (UUID auxId : auxListId) {
                 auxList.add(categoryRepo.findById(auxId).get());
