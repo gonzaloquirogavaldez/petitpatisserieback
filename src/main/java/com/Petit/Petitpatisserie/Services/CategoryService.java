@@ -16,11 +16,16 @@ public class CategoryService {
     
     @Autowired
     private CategoryRepo categoryRepo;
-    private final Category INITIAL_NODE = new Category("parent");
+    private Category INITIAL_NODE = new Category("parent");
     
     @PostConstruct
     private void initializateNodeParent(){
-        categoryRepo.save(INITIAL_NODE);
+        List<Category> auxList = categoryRepo.findAll();
+        if (auxList.isEmpty()){
+            categoryRepo.save(INITIAL_NODE);
+        } else {
+            INITIAL_NODE = categoryRepo.findByName("parent").get();
+        }
     }
     
     //Read

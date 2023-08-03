@@ -46,7 +46,9 @@ public class CategoryController {
             dataResponse.put(id, categoryService.findById(id).get());
             return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED); 
         }
-        return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
+        HashMap<UUID, String> dataResponse = new HashMap<>();
+        dataResponse.put(id, "La categoria buscada no existe");
+        return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
     }
     
     @GetMapping("/category/children/{id}")
@@ -58,7 +60,9 @@ public class CategoryController {
             dataResponse.put(responseCategory.get(), auxList);
             return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         }
-        return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
+        HashMap<UUID, String> dataResponse = new HashMap<>();
+        dataResponse.put(id, "La categoria buscada no existe");
+        return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
     }
     
     @GetMapping("/category/parent/{id}")
@@ -69,7 +73,9 @@ public class CategoryController {
             dataResponse.put(responseCategory.get(), categoryService.findById(responseCategory.get().getParentNode()).get());
             return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         }
-        return new ResponseEntity<>("La categoria buscada no existe", HttpStatus.BAD_REQUEST);
+        HashMap<UUID, String> dataResponse = new HashMap<>();
+        dataResponse.put(id, "La categoria buscada no existe");
+        return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
     }
     
     //INSERT MAPPING
@@ -78,7 +84,9 @@ public class CategoryController {
     public ResponseEntity<?> newCategory(@RequestParam("category") String newCategory){
         try {
             categoryService.saveByCategory(newCategory);
-            return new ResponseEntity<>("Se ha creado una nueva categoria con exito", HttpStatus.ACCEPTED);
+            HashMap<String, String> dataResponse = new HashMap<>();
+            dataResponse.put("Categoria creada ", newCategory);
+            return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         } catch(Exception e) {
             throw e;
         }
@@ -88,9 +96,13 @@ public class CategoryController {
     public ResponseEntity<?> newType(@RequestParam("category") UUID category, @RequestParam("type") String newType){
         try {
             if (categoryService.saveByTypeOrSubType(newType, category) == null){
-                return new ResponseEntity<>("Categoria padre no encontrada", HttpStatus.BAD_REQUEST);
+                HashMap<UUID, String> dataResponse = new HashMap<>();
+                dataResponse.put(category, "No existe");
+                return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
             }
-            return new ResponseEntity<>("Nuevo tipo insertado correctamente", HttpStatus.ACCEPTED);
+            HashMap<String, String> dataResponse = new HashMap<>();
+            dataResponse.put(newType, "insertado correctamente");
+            return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         } catch (Exception e){
             throw e;
         }
@@ -99,8 +111,16 @@ public class CategoryController {
     @PostMapping("/category/subtype")
     public ResponseEntity<?> newSubType(@RequestParam("type") UUID type, @RequestParam("subtype") String subType){
         try {
+            if (categoryService.findById(type).isEmpty()){
+                HashMap<UUID, String> dataResponse = new HashMap<>();
+                dataResponse.put(type, "No existe");
+                return new ResponseEntity<>(dataResponse, HttpStatus.NOT_FOUND);
+            }
+            
             categoryService.saveByTypeOrSubType(subType, type);
-            return new ResponseEntity<>("Nuevo subtipo insertado correctamente", HttpStatus.ACCEPTED);
+            HashMap<String, String> dataResponse = new HashMap<>();
+            dataResponse.put(subType, "insertado correctamente");
+            return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         } catch (Exception e){
             throw e;
         }
@@ -112,11 +132,14 @@ public class CategoryController {
     public ResponseEntity<?> updateCategory(@RequestBody() Category categoryObject, @PathVariable("id") UUID id){
         try {
             Optional<Category> responseCategory = categoryService.findById(categoryObject.getId());
+            HashMap<UUID, String> dataResponse = new HashMap<>();
             if (responseCategory.isPresent()){
                 categoryService.updateCategory(responseCategory.get(), categoryObject);
-                return new ResponseEntity("Categoria actualizada", HttpStatus.ACCEPTED);
+                dataResponse.put(id, "Actualizado correctamente");
+                return new ResponseEntity(dataResponse, HttpStatus.ACCEPTED);
             }
-            return new ResponseEntity("La categoria buscada no se encuentra", HttpStatus.BAD_REQUEST);
+            dataResponse.put(id, "No se encontro");
+            return new ResponseEntity(dataResponse, HttpStatus.BAD_REQUEST);
         } catch (Exception e){
             throw e;
         }
@@ -127,13 +150,17 @@ public class CategoryController {
     @DeleteMapping("/category/{id}")
     public ResponseEntity<?> deleteCategoryById(@PathVariable("id") UUID id){
         try {
+            HashMap<UUID, String> dataResponse = new HashMap<>();
             if (id == null){
-                return new ResponseEntity<>("El id no puede ser nulo", HttpStatus.BAD_REQUEST);
+                dataResponse.put(id, "El id contiene valor nulo");
+                return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
             }
             if (categoryService.deleteCategory(id)){
-                return new ResponseEntity<>("La categoria ha sido eliminada correctamente", HttpStatus.ACCEPTED);
+                dataResponse.put(id, "Eliminado correctamente");
+                return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
             }
-            return new ResponseEntity("Ocurrio un error inesperado", HttpStatus.BAD_REQUEST);
+            dataResponse.put(id, "Ocurrio un error inesperado");
+            return new ResponseEntity(dataResponse, HttpStatus.BAD_REQUEST);
         } catch (Exception e){
             throw e;
         }
