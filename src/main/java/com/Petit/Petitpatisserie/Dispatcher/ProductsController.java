@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,7 +17,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -32,14 +30,15 @@ public class ProductsController {
     
     @GetMapping("/products")
     public List<Products> index() {
-        List<Products> responseProducts = productsService.viewAllProducts();
-        return responseProducts;
+        return productsService.viewAllProducts();
     }
     
     @GetMapping("/products/filter/{id}")
     public ArrayList<Products> viewAllFilter(@PathVariable("id") UUID id) throws Exception{
-        ArrayList<Products> auxList = productsService.viewByFilter(id);
-        return auxList;
+        if (id == null){
+            return new ArrayList<>();
+        }
+        return productsService.viewByFilter(id);
     }
 
     @DeleteMapping("/products/{id}")
@@ -53,12 +52,14 @@ public class ProductsController {
     public ResponseEntity<Object> productsInsert(@RequestBody ProductsDTO product) throws Exception {
 
         try {
+            Map<ProductsDTO, String> dataResponse = new HashMap<>();
             if (product == null) {
-                return new ResponseEntity<>("El producto ingresado no puede ser nulo", HttpStatus.NOT_ACCEPTABLE);
+                dataResponse.put(product,"El producto ingresado no puede ser nulo");
+                return new ResponseEntity<>(dataResponse, HttpStatus.NOT_ACCEPTABLE);
             }
             productsService.insertNewProduct(product);
-            
-            return new ResponseEntity<>("Producto creado", HttpStatus.ACCEPTED);
+            dataResponse.put(product, "Producto creado con exito");
+            return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         } catch (Exception e) {
             throw e;
         }
@@ -68,10 +69,12 @@ public class ProductsController {
     public ResponseEntity<?> productsUpdate(@RequestBody Products product, @PathVariable("id") UUID id) {
 
         try {   
-            if (product == null || id == null) {
-                return new ResponseEntity<>("El Id ingresado no existe o faltan datos para realizar el update", HttpStatus.UNPROCESSABLE_ENTITY);
-            }
             Map<String, Boolean> dataResponse = new HashMap<>();
+            if (product == null || id == null) {
+                dataResponse.put("El Id ingresado no existe o faltan datos para realizar el update", Boolean.FALSE);
+                return new ResponseEntity<>(dataResponse, HttpStatus.UNPROCESSABLE_ENTITY);
+            }
+            
             dataResponse.put("productUpdate", productsService.updateProduct(product, id));
 
             return new ResponseEntity<>(dataResponse, HttpStatus.OK);
