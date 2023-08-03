@@ -167,7 +167,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
       id: value.id
     });
     this.getAllTypeOfCategory(this.categorySelected.id, 'category');
-    this.selectedRow=value;
+    this.selectedRow = value;
   }
 
   onSecondLevelChange(value: Type) {
@@ -178,7 +178,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
     });
     this.allSubtype = []
     this.getAllTypeOfCategory(this.typeSelected.id, 'type');
-    this.selectedRow2=value;
+    this.selectedRow2 = value;
   }
 
   getAllTypeOfCategory(value: string, tipo: string) {
@@ -194,8 +194,9 @@ export class AdminComponent implements OnInit, AfterViewInit {
           break;
         }
       }
-
       (tipo == 'category') ? this.printTypes() : this.printSubtype();
+      this.selectedRow = null;
+      this.selectedRow2 = null;
     })
   }
 
@@ -238,6 +239,8 @@ export class AdminComponent implements OnInit, AfterViewInit {
     this.categorySelected = null;
     this.typeSelected = null;
     this.subTypeSelected = null;
+    this.selectedRow = null;
+    this.selectedRow2 = null;
   }
 
 }
