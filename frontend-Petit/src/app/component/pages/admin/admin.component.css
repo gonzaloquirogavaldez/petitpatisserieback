@@ -48,10 +48,15 @@ form{
 }
 .container-category{
   justify-content: center;
+  flex-direction: column-reverse;
 }
+
+.container-category .container-form{
+  width: 100%;
+}
+
 .container-tables{
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-around;
 }
 
@@ -84,22 +89,22 @@ form{
 }
 
 .mat-row .mat-cell {
-  border-bottom: 1px solid transparent;
-  border-top: 1px solid transparent;
   cursor: pointer;
 }
 
 
-.mat-row:hover .mat-cell {
-  border-color: currentColor;
+.mat-row:nth-child(odd){
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
-.demo-row-is-clicked .mat-cell{
-  background: red;
+.demo-row-is-clicked {
+  background-color: yellow !important; /* Cambia el color según tus necesidades */
 }
-
 @media only screen and (max-width: 768px) {
   form{
     width: 90%;
+  }
+  .container-tables{
+    flex-wrap: wrap;
   }
 }

@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Category } from '../models/Categories';
-import { HttpClient } from '@angular/common/http';
-
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -23,15 +24,17 @@ export class CategoriesService {
     return this.http.delete<string>(`http://localhost:3000/category/${id}`);
   }
 
-  addCategories(body:any): Observable<string> {
-    const {title}= body;
-    return this.http.post<string>(`http://localhost:3000/category?category=${title}`, {});
+  addCategories(body: any): Observable<string | null> {
+    const { title } = body;
+    return this.http.post<string>(`http://localhost:3000/category?category=${title}`, {})
   }
 
-  addType(body:Category): Observable<string> {
-    return this.http.post<string>(`http://localhost:3000//category?category=${body}`, {});
+  addType(body: any): Observable<string> {
+    const { id, title } = body;
+    return this.http.post<string>(`http://localhost:3000/category/type?category=${id}&type=${title}`, {});
   }
-  addSubtype(body:Category): Observable<string> {
-    return this.http.post<string>(`http://localhost:3000//category?category=${body}`, {});
+  addSubtype(body: any): Observable<string> {
+    const { id, title } = body;
+    return this.http.post<string>(`http://localhost:3000/category/subtype?type=${id}&subtype=${title}`, {});
   }
 }

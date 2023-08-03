@@ -72,6 +72,8 @@ export class AdminComponent implements OnInit, AfterViewInit {
   allCategories: Category[] = [];
   allType: Type[] = [];
   allSubtype: SubType[] = [];
+  selectedRow: any = null;
+  selectedRow2: any = null;
 
   categorySelected: Category | null = null;
   typeSelected: Type | null = null;
@@ -122,20 +124,32 @@ export class AdminComponent implements OnInit, AfterViewInit {
       this.printCategories();
     })
   }
-
   guardarCategories() {
+    console.log(this.categoryForm.value);
     if (this.categoryForm.invalid) {
       this.categoryForm.markAllAsTouched();
       return;
     }
     if (this.categoryForm.controls.tipo.value === null) {
-      console.log(this.categoryForm.value)
-      this.catSev.addCategories(this.categoryForm.value).subscribe()
+      this.catSev.addCategories(this.categoryForm.value).subscribe(
+        resp => {
+          this.getAllCategories()
+        }
+      )
     } else if (this.categoryForm.controls.tipo.value === 'tipo') {
-      this.catSev.addType(this.categoryForm.value).subscribe()
+      console.log('soy la nueva', this.categorySelected?.id)
+      let id = (this.categorySelected?.id != undefined) ? this.categorySelected?.id : '';
+      this.catSev.addType(this.categoryForm.value).subscribe(
+        resp => this.getAllTypeOfCategory(id, 'category')
+      )
     } else if (this.categoryForm.controls.tipo.value === 'subtipo') {
-      this.catSev.addSubtype(this.categoryForm.value).subscribe()
+      let id = (this.typeSelected?.id != undefined) ? this.typeSelected?.id : '';
+      this.catSev.addSubtype(this.categoryForm.value).subscribe(
+        resp => { this.getAllTypeOfCategory(id, 'type') }
+      )
+
     }
+
     this.categoryForm.reset();
   }
 
@@ -153,6 +167,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
       id: value.id
     });
     this.getAllTypeOfCategory(this.categorySelected.id, 'category');
+    this.selectedRow=value;
   }
 
   onSecondLevelChange(value: Type) {
@@ -163,6 +178,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
     });
     this.allSubtype = []
     this.getAllTypeOfCategory(this.typeSelected.id, 'type');
+    this.selectedRow2=value;
   }
 
   getAllTypeOfCategory(value: string, tipo: string) {
