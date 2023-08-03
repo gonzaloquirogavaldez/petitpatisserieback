@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -75,13 +76,12 @@ export class AdminComponent implements OnInit, AfterViewInit {
   categorySelected: Category | null = null;
   typeSelected: Type | null = null;
   subTypeSelected: SubType | null = null;
-  //type: any;
-  //subType: any;
+  newOption: any = null;
 
   categoryForm: FormGroup = this.fb.group({
-    category: ['', [Validators.required]],
-    type: ['', [Validators.required]],
-    subtype: ['', [Validators.required]],
+    tipo: [null],
+    id: [null],
+    title: ['', [Validators.required]]
   })
 
 
@@ -90,6 +90,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.getAllCategories();
+    console.log(this.categorySelected)
   }
 
   ngAfterViewInit() {
@@ -110,63 +111,61 @@ export class AdminComponent implements OnInit, AfterViewInit {
     return this.productoForm.controls[campo].errors && this.productoForm.controls[campo].touched
   }
 
+
+
   /*-------------------Category-----------------*/
-  guardarCategories() {
-    if (this.categoryForm.invalid) {
-      this.categoryForm.markAllAsTouched();
-      return;
-    }
-    console.log(this.categoryForm.value)
-    this.categoryForm.reset();
-  }
 
   getAllCategories() {
     this.catSev.getAllCategories().subscribe(resp => {
       let data = resp;
       this.allCategories = data.filter(c => c.name !== 'parent');
-      //console.log(this.allCategories);
       this.printCategories();
     })
   }
 
-  printCategories() {
-    this.dataCategory = new MatTableDataSource<Category>(this.allCategories);
-    this.dataCategory.paginator = this.paginator;
-    this.dataCategory.sort = this.sort;
-    console.log(this.allCategories)
+  guardarCategories() {
+    if (this.categoryForm.invalid) {
+      this.categoryForm.markAllAsTouched();
+      return;
+    }
+    if (this.categoryForm.controls.tipo.value === null) {
+      console.log(this.categoryForm.value)
+      this.catSev.addCategories(this.categoryForm.value).subscribe()
+    } else if (this.categoryForm.controls.tipo.value === 'tipo') {
+      this.catSev.addType(this.categoryForm.value).subscribe()
+    } else if (this.categoryForm.controls.tipo.value === 'subtipo') {
+      this.catSev.addSubtype(this.categoryForm.value).subscribe()
+    }
+    this.categoryForm.reset();
   }
-
 
   campoEsValid(campo: string) {
     return this.categoryForm.controls[campo].errors && this.categoryForm.controls[campo].touched
   }
-  onSelectChange(event: Event) {
-    /*/console.log(this.category)
-    let data = this.categoryForm.get('id')?.value.split(',')
-    this.categoryForm.reset({
-      id: data[0],
-      category: data[1]
-    });*/
-  }
+
 
   onFirstLevelChange(value: Category) {
     this.categorySelected = value;
+    this.typeSelected = null;
+    this.allType = []
+    this.categoryForm.reset({
+      tipo: 'tipo',
+      id: value.id
+    });
     this.getAllTypeOfCategory(this.categorySelected.id, 'category');
-    /*
-    this.selectedSecondLevelOption = null;
-    this.selectedThirdLevelOption = null;
-    if (value?.id !== -1) {
-      this.getSecondLevelOptions(value?.id);
-    }*/
   }
 
   onSecondLevelChange(value: Type) {
     this.typeSelected = value;
+    this.categoryForm.reset({
+      tipo: 'subtipo',
+      id: value.id
+    });
+    this.allSubtype = []
     this.getAllTypeOfCategory(this.typeSelected.id, 'type');
   }
 
   getAllTypeOfCategory(value: string, tipo: string) {
-    console.log(value, tipo);
     this.catSev.getChildOfNodo(value).subscribe((resp: any) => {
       for (const key in resp) {
         if (resp.hasOwnProperty(key)) {
@@ -180,23 +179,49 @@ export class AdminComponent implements OnInit, AfterViewInit {
         }
       }
 
-      (tipo=='category')?this.printTypes():this.printSubtype();
+      (tipo == 'category') ? this.printTypes() : this.printSubtype();
     })
+  }
+
+  // impresion tablas
+
+  printCategories() {
+    this.dataCategory = new MatTableDataSource<Category>(this.allCategories);
+    this.dataCategory.paginator = this.paginator;
+    this.dataCategory.sort = this.sort;
   }
 
   printTypes() {
     this.dataType = new MatTableDataSource<Type>(this.allType);
     this.dataType.paginator = this.paginator;
     this.dataType.sort = this.sort;
-    console.log(this.allType)
   }
 
-  printSubtype(){
+  printSubtype() {
     this.dataSubType = new MatTableDataSource<SubType>(this.allSubtype);
     this.dataSubType.paginator = this.paginator;
     this.dataSubType.sort = this.sort;
-    console.log(this.allType)
   }
 
+  //Crud methods
+  deleteNode(id: string) {
+    console.log(id)
+    this.catSev.deleteNodo(id).subscribe((resp: any) => {
+      console.log(resp)
+    })
+  }
+
+  actualizaNodo(element: any) {
+    console.log(element)
+    /*this.catSev.updateNodo(element.id, element).subscribe((resp: any) => {
+      console.log(resp)
+    })*/
+  }
+
+  addNew() {
+    this.categorySelected = null;
+    this.typeSelected = null;
+    this.subTypeSelected = null;
+  }
 
 }

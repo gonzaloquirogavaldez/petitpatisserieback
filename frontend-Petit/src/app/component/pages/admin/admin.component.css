@@ -49,6 +49,11 @@ form{
 .container-category{
   justify-content: center;
 }
+.container-tables{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
 
 .container-table-category{
   width: calc(100% / 3);
@@ -84,12 +89,13 @@ form{
   cursor: pointer;
 }
 
+
 .mat-row:hover .mat-cell {
   border-color: currentColor;
 }
 
-.demo-row-is-clicked {
-  font-weight: bold;
+.demo-row-is-clicked .mat-cell{
+  background: red;
 }
 
 @media only screen and (max-width: 768px) {
