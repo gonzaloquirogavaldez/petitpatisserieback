@@ -18,13 +18,16 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.Petit.Petitpatisserie.Services.ProductsService;
+
 
 @RestController
 public class CategoryController {
     
     @Autowired
     private CategoryService categoryService;
-
+    @Autowired
+    private ProductsService productsService;
     //Category endpoints
     
     //GET MAPPING
@@ -160,11 +163,16 @@ public class CategoryController {
     //DELETE MAPPING
     
     @DeleteMapping("/category/{id}")
-    public ResponseEntity<?> deleteCategoryById(@PathVariable("id") UUID id){
+    public ResponseEntity<?> deleteCategoryById(@PathVariable("id") UUID id) throws Exception{
         try {
             HashMap<UUID, String> dataResponse = new HashMap<>();
             if (id == null){
                 dataResponse.put(id, "El id contiene valor nulo");
+                return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
+            }
+             
+            if (categoryService.productDependence(id)){
+                dataResponse.put(id, "No se puede borrar la categoria|tipo|subtipo ya que se encuentra asociada a un producto. Debe borrar primero los productos y luego la categoria.");
                 return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
             }
             if (categoryService.deleteCategory(id)){
