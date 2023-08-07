@@ -2,6 +2,7 @@ package com.Petit.Petitpatisserie.Services;
 
 import com.Petit.Petitpatisserie.Entity.Category;
 import com.Petit.Petitpatisserie.Repositories.CategoryRepo;
+import com.Petit.Petitpatisserie.Repositories.ProductsRepo;
 import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
 import java.util.ArrayList;
@@ -16,6 +17,8 @@ public class CategoryService {
     
     @Autowired
     private CategoryRepo categoryRepo;
+    @Autowired
+    private ProductsRepo productsRepo;
     
     @PostConstruct
     private void initializateNodeParent(){
@@ -142,6 +145,33 @@ public class CategoryService {
         } else {
             return false;
         }
+    }
+    
+    public boolean productDependence(UUID id) throws Exception{
+        Optional<Category> responseCategory = categoryRepo.findById(id);
+        if (!responseCategory.isPresent()){
+            throw new Exception("La categoria no existe");
+        }
+        Category auxCategory = responseCategory.get();
+        if (!auxCategory.getChildrenNodes().isEmpty()){
+            for (UUID auxId : auxCategory.getChildrenNodes()){
+                Category auxCategory2 = categoryRepo.findById(auxId).get();
+                if (!auxCategory2.getChildrenNodes().isEmpty()){
+                    for (UUID auxId2 : auxCategory2.getChildrenNodes()){
+                        if (!productsRepo.findByCategory(categoryRepo.findById(auxId2).get()).isEmpty()){
+                            return true;
+                        }
+                    }
+                }
+                if (!productsRepo.findByCategory(categoryRepo.findById(auxId).get()).isEmpty()){
+                    return true;
+                }
+            }
+        }
+        if (!productsRepo.findByCategory(categoryRepo.findById(id).get()).isEmpty()){
+            return true;
+        }
+        return false;
     }
     
     public ArrayList<Category> viewCategoryParents() {

@@ -33,6 +33,11 @@ public class ProductsController {
         return productsService.viewAllProducts();
     }
     
+    @GetMapping("/products/{id}")
+    public Products viewProductById(@PathVariable("id") UUID id){
+        return productsService.viewById(id);
+    }
+    
     @GetMapping("/products/filter/{id}")
     public ArrayList<Products> viewAllFilter(@PathVariable("id") UUID id) throws Exception{
         if (id == null){
@@ -63,7 +68,7 @@ public class ProductsController {
         } catch (Exception e) {
             throw e;
         }
-    }    
+    }
     
     @PutMapping("/products/{id}")
     public ResponseEntity<?> productsUpdate(@RequestBody Products product, @PathVariable("id") UUID id) {

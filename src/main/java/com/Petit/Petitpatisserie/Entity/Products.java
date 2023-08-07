@@ -9,6 +9,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.validation.constraints.NotNull;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.UUID;
 
@@ -40,12 +41,18 @@ public class Products {
     private String size;
     @NotNull
     private String cookTime;
-    private String type;
-    private String subtype;
+    private ArrayList<String> type;
+    private ArrayList<String> subtype;
     @NotNull
-    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToMany(fetch = FetchType.EAGER, cascade = {
+                CascadeType.PERSIST,
+                CascadeType.MERGE,
+                CascadeType.REFRESH,
+                CascadeType.DETACH
+            })
     @JoinTable(
             name = "products_category",
+            
             //Link between two tables
             joinColumns = @JoinColumn(name = "product_id", referencedColumnName = "id"),
             inverseJoinColumns = @JoinColumn(name = "category_id", referencedColumnName = "id")
@@ -53,6 +60,20 @@ public class Products {
     private Collection<Category> category;
 
     public Products() {
+    }
+
+    public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, Integer stars, String origins, String size, String cookTime) {
+        this.title = title;
+        this.ephitet = ephitet;
+        this.imgDirectory = imgDirectory;
+        this.prize = prize;
+        this.stock = stock;
+        this.isPromotion = isPromotion;
+        this.favorite = favorite;
+        this.stars = stars;
+        this.origins = origins;
+        this.size = size;
+        this.cookTime = cookTime;
     }
 
     public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock,
@@ -72,7 +93,7 @@ public class Products {
         this.category = category;
     }
 
-    public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, Integer stars, String origins, String size, String cookTime, String type, String subtype, Collection<Category> category) {
+    public Products(String title, String ephitet, String imgDirectory, Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, Integer stars, String origins, String size, String cookTime, ArrayList<String> type, ArrayList<String> subtype, Collection<Category> category) {
         this.title = title;
         this.ephitet = ephitet;
         this.imgDirectory = imgDirectory;
@@ -89,19 +110,19 @@ public class Products {
         this.category = category;
     }
 
-    public String getType() {
+    public ArrayList<String> getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(ArrayList<String> type) {
         this.type = type;
     }
 
-    public String getSubtype() {
+    public ArrayList<String> getSubtype() {
         return subtype;
     }
 
-    public void setSubtype(String subtype) {
+    public void setSubtype(ArrayList<String> subtype) {
         this.subtype = subtype;
     }
 

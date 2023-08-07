@@ -24,6 +24,19 @@ public class ProductsService {
     public List<Products> viewAllProducts() {
         return productsPersistence.findAll();
     }
+    
+    public Products viewById(UUID id){
+        Optional<Products> responseProducts = productsPersistence.findById(id);
+        
+        if (responseProducts.isPresent()){
+            return responseProducts.get();
+        }
+        return null;
+    }
+    
+    public ArrayList<Products> findByCategory(Category category){
+        return productsPersistence.findByCategory(category);
+    }
 
     @Transactional
     public void insertNewProduct(Products newProduct) {
@@ -31,10 +44,10 @@ public class ProductsService {
     }
     
     @Transactional
-    public void insertNewProduct(ProductsDTO newProducts) throws Exception{
+    public String insertNewProduct(ProductsDTO newProducts) throws Exception{
         //Validate inputs
         if (newProducts == null){
-            throw new Exception("El producto no puede ser nulo");
+            return ("El producto no puede ser nulo");
         }
         if (newProducts.getTitle() == null || newProducts.getEphitet() == null || newProducts.getImgDirectory() == null ||
                 newProducts.getPrize() == null || newProducts.getStock() == null || newProducts.getIsPromotion() == null ||
@@ -42,17 +55,15 @@ public class ProductsService {
                 newProducts.getSize() == null || newProducts.getCookTime() == null || newProducts.getCategory() == null ||
                 newProducts.getCategory().isEmpty())
         {
-            throw new Exception("Todos los campos son obligatorios y deben contener sus respectivo datos.");
+            return("Todos los campos son obligatorios y deben contener sus respectivo datos.");
         }
-        
-        
         
         ArrayList<UUID> auxList = new ArrayList<>(newProducts.getCategory());
         ArrayList<Category> categoryList = new ArrayList<>();
         for (UUID auxCategory : auxList){
             Optional<Category> responseCategory = categoryService.findById(auxCategory);
             if (responseCategory.isEmpty()){
-                throw new Exception("El Id de categoria no corresponde a una categoria ya creada.");
+                return("El Id de categoria no corresponde a una categoria creada.");
             } else {
                 categoryList.add(responseCategory.get());
             }
@@ -65,6 +76,7 @@ public class ProductsService {
             newProducts.getCookTime(), newProducts.getType(), newProducts.getSubType(), categoryList
         );
         productsPersistence.save(auxProduct);
+        return ("Producto creado correctamente");
     }
     
     @Transactional

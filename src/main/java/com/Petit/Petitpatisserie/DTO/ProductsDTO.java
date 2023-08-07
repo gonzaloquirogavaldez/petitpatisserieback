@@ -1,5 +1,6 @@
 package com.Petit.Petitpatisserie.DTO;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.UUID;
 
@@ -16,14 +17,14 @@ public class ProductsDTO {
     private String origins;
     private String size;
     private String cookTime;
-    private Collection<UUID> category;
-    private String type; 
-    private String subType;
+    private ArrayList<UUID> category;
+    private ArrayList<String> type; 
+    private ArrayList<String> subType;
 
     public ProductsDTO(String title, String ephitet, String imgDirectory, 
             Integer prize, Integer stock, Boolean isPromotion, Boolean favorite, 
-            Integer starts, String origins, String size, String cookTime, Collection<UUID> category,
-            String type, String subType) {
+            Integer starts, String origins, String size, String cookTime, ArrayList<UUID> category,
+            ArrayList<String> type, ArrayList<String> subType) {
         
         
         this.title = title;
@@ -42,34 +43,32 @@ public class ProductsDTO {
         this.subType = subType;
     }
 
-    public Collection<UUID> getCategory() {
+    public ArrayList<UUID> getCategory() {
         return category;
     }
 
-    public void setCategory(Collection<UUID> category) {
+    public void setCategory(ArrayList<UUID> category) {
         this.category = category;
     }
 
     public ProductsDTO() {
     }
 
-    public String getType() {
+    public ArrayList<String> getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(ArrayList<String> type) {
         this.type = type;
     }
 
-    public String getSubType() {
+    public ArrayList<String> getSubType() {
         return subType;
     }
 
-    public void setSubType(String subType) {
+    public void setSubType(ArrayList<String> subType) {
         this.subType = subType;
-    }
-
-    
+    } 
 
     public String getTitle() {
         return title;
