@@ -37,4 +37,8 @@ export class CategoriesService {
     const { id, title } = body;
     return this.http.post<string>(`http://localhost:3000/category/subtype?type=${id}&subtype=${title}`, {});
   }
+
+  updateCategory(body: any):Observable<string> {
+    return this.http.put<string>(`http://localhost:3000/category/${body.id}`,body);
+  }
 }

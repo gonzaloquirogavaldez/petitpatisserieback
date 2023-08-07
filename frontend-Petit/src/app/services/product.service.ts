@@ -12,11 +12,16 @@ export class ProductService {
 
   constructor(private http:HttpClient) { }
 
-/*
-  getAll(): Product[] {
-    return sample_products;
+
+  getAll(): Observable <Product[]> {
+    return this.http.get<Product[]>('http://localhost:3000/products');
   }
 
+  deleteProduct(id: string): Observable<string> {
+    console.log(id)
+    return this.http.delete<string>(`http://localhost:3000/category/${id}`);
+  }
+/*
   getAllProductBySearchTerm(searchTerm: string) {
     return this.getAll().filter(f => f.title.toLowerCase().includes(searchTerm.toLowerCase()))
   }*/

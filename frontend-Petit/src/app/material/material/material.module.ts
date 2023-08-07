@@ -13,10 +13,13 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
-import {MatTableModule} from '@angular/material/table';
-import {MatSlideToggleModule} from '@angular/material/slide-toggle';
-import {MatTabsModule} from '@angular/material/tabs';
-import {MatPaginatorModule} from '@angular/material/paginator';
+import { MatTableModule } from '@angular/material/table';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import {MatExpansionModule} from '@angular/material/expansion';
+
 
 @NgModule({
   exports: [
@@ -35,7 +38,9 @@ import {MatPaginatorModule} from '@angular/material/paginator';
     MatTableModule,
     MatSlideToggleModule,
     MatTabsModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    MatAutocompleteModule,
+    MatExpansionModule
   ],
   declarations: [],
   imports: [
@@ -54,7 +59,9 @@ import {MatPaginatorModule} from '@angular/material/paginator';
     MatTableModule,
     MatSlideToggleModule,
     MatTabsModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    MatAutocompleteModule,
+    MatExpansionModule
   ]
 })
 
