@@ -62,8 +62,8 @@ public class ProductsController {
                 dataResponse.put(product,"El producto ingresado no puede ser nulo");
                 return new ResponseEntity<>(dataResponse, HttpStatus.NOT_ACCEPTABLE);
             }
-            productsService.insertNewProduct(product);
-            dataResponse.put(product, "Producto creado con exito");
+            String message = productsService.insertNewProduct(product);
+            dataResponse.put(product, message);
             return new ResponseEntity<>(dataResponse, HttpStatus.ACCEPTED);
         } catch (Exception e) {
             throw e;

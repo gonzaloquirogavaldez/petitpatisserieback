@@ -57,7 +57,6 @@ public class ProductsService {
         {
             return("Todos los campos son obligatorios y deben contener sus respectivo datos.");
         }
-        
         ArrayList<UUID> auxList = new ArrayList<>(newProducts.getCategory());
         ArrayList<Category> categoryList = new ArrayList<>();
         for (UUID auxCategory : auxList){
@@ -75,6 +74,7 @@ public class ProductsService {
             newProducts.getFavorite(), newProducts.getStars(), newProducts.getOrigins(), newProducts.getSize(),
             newProducts.getCookTime(), newProducts.getType(), newProducts.getSubType(), categoryList
         );
+        System.out.println("SUBTIPO: "+auxProduct.getSubtype());
         productsPersistence.save(auxProduct);
         return ("Producto creado correctamente");
     }
