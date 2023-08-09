@@ -3,7 +3,7 @@
 }
 
 .container-table {
-  width: 60%;
+  width: 70%;
 }
 
 .container-table table {
@@ -11,7 +11,7 @@
 }
 
 .container-form {
-  width: 40%;
+  width: 30%;
 }
 
 .container-form h2 {
@@ -21,7 +21,6 @@
 form {
   width: 80%;
   margin: 0 auto;
-  padding: 1.5rem;
 }
 .container-first-row {
   display: flex;
@@ -135,7 +134,7 @@ form {
 
 .mat-expansion-panel {
   background: transparent;
-  width: 157px;
+  width: 120px;
   box-shadow: none !important;
 }
 
@@ -144,11 +143,32 @@ form {
   justify-content: flex-start;
   height: 30px;
 }
-.mat-expansion-panel-body {
-  padding: 0 2px;
+::ng-deep .mat-expansion-panel-body {
+  padding: 0 2px !important;
 }
 .mat-list-base .mat-list-item {
   height: 30px;
+  margin-bottom: 0.5rem;
+}
+::ng-deep .mat-list-item .mat-list-item-content {
+  padding: 0.5rem !important;
+}
+
+::ng-deep td{
+  padding: 0.5rem !important;
+}
+
+@media only screen and (max-width: 900px) {
+  .container-admin{
+    flex-direction: column;
+  }
+
+  .container-table {
+    width: 100%;
+  }
+  .container-form {
+    width: 100%;
+  }
 }
 @media only screen and (max-width: 768px) {
   form {

@@ -10,23 +10,32 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ProductService {
 
-  constructor(private http:HttpClient) { }
+  constructor(private http: HttpClient) { }
 
 
-  getAll(): Observable <Product[]> {
+  getAll(): Observable<Product[]> {
     return this.http.get<Product[]>('http://localhost:3000/products');
   }
 
   deleteProduct(id: string): Observable<string> {
     console.log(id)
-    return this.http.delete<string>(`http://localhost:3000/category/${id}`);
+    return this.http.delete<string>(`http://localhost:3000/products/${id}`);
   }
-/*
-  getAllProductBySearchTerm(searchTerm: string) {
-    return this.getAll().filter(f => f.title.toLowerCase().includes(searchTerm.toLowerCase()))
-  }*/
 
-  getAllCategories(): Observable <Category[]> {
+  postProduct(body: Product): Observable<string> {
+    return this.http.post<string>(`http://localhost:3000/products`, body);
+  }
+
+  putProduct(body: Product): Observable<string> {
+    return this.http.put<string>(`http://localhost:3000/products/${body.id}`, body);
+  }
+
+  /*
+    getAllProductBySearchTerm(searchTerm: string) {
+      return this.getAll().filter(f => f.title.toLowerCase().includes(searchTerm.toLowerCase()))
+    }*/
+
+  getAllCategories(): Observable<Category[]> {
     return this.http.get<Category[]>('http://localhost:3000/category');
   }
 

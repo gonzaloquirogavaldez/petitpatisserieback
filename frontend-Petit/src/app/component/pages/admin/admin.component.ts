@@ -10,11 +10,6 @@ import { Product } from 'src/app/models/Products';
 import { CategoriesService } from 'src/app/services/categories.service';
 import { ProductService } from 'src/app/services/product.service';
 
-export interface State {
-  flag: string;
-  name: string;
-  population: string;
-}
 @Component({
   selector: 'app-admin',
   templateUrl: './admin.component.html',
@@ -34,6 +29,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
   dataType: any;
   dataSubType: any;
   edit = false;
+  editProduct!: string;
   bodyToEdited!: Category;
   filteredCategories!: Observable<Category[]>;
   filteredTypes!: Observable<Category[]>;
@@ -80,6 +76,29 @@ export class AdminComponent implements OnInit, AfterViewInit {
   })
 
 
+  productForm: FormGroup = this.fb.group({
+    title: ['', [Validators.required, Validators.minLength(3)]],
+    ephitet: ['', [Validators.required, Validators.minLength(3)]],
+    imgDirectory: [''],
+    prize: [0, [Validators.required, Validators.min(0)]],
+    stock: [0, [Validators.required, Validators.min(0)]],
+    isPromotion: [false],
+    favorite: [false],
+    stars: [0],
+    size: ['', [Validators.required]],
+    cookTime: [''],
+    category: this.fb.array([], Validators.required),
+    origins: [''],
+    type: this.fb.array([], Validators.required),
+    subtype: this.fb.array([], Validators.required)
+  });
+
+
+  nuevoCategoria: FormControl = this.fb.control('');
+  nuevoTipo: FormControl = this.fb.control('');
+  nuevoSubtipo: FormControl = this.fb.control('');
+
+
   constructor(
     private fb: FormBuilder,
     private catSev: CategoriesService,
@@ -99,10 +118,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    /*this.dataProducts.paginator = this.paginator;
-    this.dataProducts.sort = this.sort;
-    this.dataCategory.paginator = this.paginator;
-    this.dataCategory.sort = this.sort;*/
   }
 
   /*--------------------Productos-----------------*/
@@ -121,27 +136,6 @@ export class AdminComponent implements OnInit, AfterViewInit {
       typeof subtipo?.name === 'string' && subtipo.name.toLowerCase().includes(value.toLowerCase())
     );
   }
-
-  productForm: FormGroup = this.fb.group({
-    title: ['', [Validators.required, Validators.minLength(3)]],
-    ephitet: ['', [Validators.required, Validators.minLength(3)]],
-    imgDirectory: [''],
-    prize: ['', [Validators.required, Validators.min(0)]],
-    stock: ['', [Validators.required, Validators.min(0)]],
-    isPromotion: [false],
-    favorite: [false],
-    stars: ['', [Validators.min(0), Validators.max(5)]],
-    size: ['', [Validators.required]],
-    cookTime: [''],
-    category: this.fb.array([], Validators.required),
-    origins: [''],
-    type: this.fb.array([], Validators.required),
-    subtype: this.fb.array([], Validators.required)
-  });
-
-  nuevoCategoria: FormControl = this.fb.control('', Validators.required);
-  nuevoTipo: FormControl = this.fb.control('', Validators.required);
-  nuevoSubtipo: FormControl = this.fb.control('', Validators.required);
 
   get categoryArr() {
     return this.productForm.get('category') as FormArray;
@@ -167,16 +161,91 @@ export class AdminComponent implements OnInit, AfterViewInit {
     });
   }
 
-  actualizaProducto(prod: Product) {
+  actualizaProducto(prod: any) {
+    this.editProduct = prod.id;
+    console.log(this.editProduct);
+    this.productForm.patchValue({
+      title: prod.title,
+      ephitet: prod.ephitet,
+      imgDirectory: prod.imgDirectory,
+      prize: prod.prize,
+      stock: prod.stock,
+      isPromotion: prod.isPromotion,
+      favorite: prod.favorite,
+      stars: prod.stars,
+      size: prod.size,
+      cookTime: prod.cookTime,
+      origins: prod.origins,
+    });
 
+    // Limpiar los controles existentes antes de agregar nuevos
+    this.categoryArr.clear();
+    this.typeArr.clear();
+    this.subtypeArr.clear();
+
+    const childrenCategory: any[] = [];
+    const childrenType: any[] = [];
+
+    // Llenar la categoría y obtener los childrenType
+    prod.category.forEach((cat: any) => {
+      childrenCategory.push(cat.id);
+      this.categoryArr.push(this.fb.group({
+        id: [cat.id],
+        name: [cat.name, Validators.required],
+        parentNode: [cat.parentNode, Validators.required],
+        childrenNodes: [cat.childrenNodes, Validators.required],
+      }));
+    });
+
+    // Llenar los tipos
+    childrenCategory.forEach((element: any) => {
+      this.catSev.getChildOfNodo(element).subscribe((resp: any) => {
+        const type = resp[Object.keys(resp)[0]];
+        const array = type.filter((i: any) => prod.type.some((j: string) => j === i.name));
+        array.forEach((cat: any) => {
+          childrenType.push(cat.id);
+          this.typeArr.push(this.fb.group({
+            id: [cat.id],
+            name: [cat.name, Validators.required],
+            parentNode: [cat.parentNode, Validators.required],
+            childrenNodes: [cat.childrenNodes, Validators.required],
+          }));
+        });
+
+        // Llenar los subtipos
+        childrenType.forEach((element: any) => {
+          this.catSev.getChildOfNodo(element).subscribe((resp: any) => {
+            const subtype = resp[Object.keys(resp)[0]];
+            const subtypeArray = subtype.filter((i: any) => prod.subtype.some((j: string) => j === i.name));
+            subtypeArray.forEach((cat: any) => {
+              this.subtypeArr.push(this.fb.group({
+                id: [cat.id],
+                name: [cat.name, Validators.required],
+                parentNode: [cat.parentNode, Validators.required],
+                childrenNodes: [cat.childrenNodes, Validators.required],
+              }));
+            });
+          });
+        });
+      });
+    });
   }
-  deleteProduct(id: string) {
 
+
+  deleteProduct(element: Product) {
+    const confirmDelete = window.confirm(`Estas Seguro de eliminar ${element.title}?`);
+
+    if (confirmDelete) {
+      this.proSev.deleteProduct(element.id.toString()).subscribe((resp: any) => {
+        this.getAllProducts();
+      });
+    } else {
+      return
+    }
   }
 
   agregarCategoria() {
     if (this.nuevoCategoria.invalid) { return; }
-
     const newFavorito = {
       id: this.nuevoCategoria.value.id, // Genera un ID único, puedes ajustar esta lógica según tus necesidades
       name: this.nuevoCategoria.value.name,
@@ -200,10 +269,10 @@ export class AdminComponent implements OnInit, AfterViewInit {
         for (const key in resp) {
           if (resp.hasOwnProperty(key)) {
             const categories = resp[key];
-            this.parenTypesCategoris.push(...categories.filter((category:any)=> !this.parenTypesCategoris.some(existingType => existingType.id === category.id)));
+            this.parenTypesCategoris.push(...categories.filter((category: any) => !this.parenTypesCategoris.some(existingType => existingType.id === category.id)));
           }
         }
-         this.updateFilteredTypes();
+        this.updateFilteredTypes();
         console.log(this.parenTypesCategoris);
       });
     }
@@ -213,12 +282,11 @@ export class AdminComponent implements OnInit, AfterViewInit {
 
   borrar(id: string) {
     const deletedChildrenIds = this.eliminarHijosRelacionados(id);
-    this.categoryArr.controls = this.categoryArr.controls.filter(control => {
-      return control.value.id !== id;
-    });
 
-    this.categoryArr.controls = this.categoryArr.controls.filter(control => {
-      return !deletedChildrenIds.includes(control.value.id);
+    this.categoryArr.controls.forEach((control, index) => {
+      if (control.value.id === id || deletedChildrenIds.includes(control.value.id)) {
+        this.categoryArr.removeAt(index);
+      }
     });
 
     this.typeArr.controls = this.typeArr.controls.filter(control => {
@@ -232,15 +300,43 @@ export class AdminComponent implements OnInit, AfterViewInit {
     this.updateFilteredTypes();
     this.updateFilteredSubtypes();
   }
-
-
   guardar() {
-    if (this.productForm.invalid) {
-      this.productForm.markAllAsTouched();
+    const prod = this.productForm.value;
+    const { category, subtype, type } = prod;
+
+    if (category.length == 0) {
       return;
     }
+    if (this.editProduct === '') {
+      const objGuardar = {
+        ...prod,
+        category: category.map((c: any) => c.id),
+        type: (type != null) ? type.map((c: any) => c.name) : [],
+        subType: (subtype != null) ? subtype.map((c: any) => c.name) : [],
+      }
+      delete objGuardar.subtype;
+      this.proSev.postProduct(objGuardar).subscribe(resp => {
+        this.getAllProducts();
+      });
+    } else {
+      const objGuardar = {
+        ...prod,
+        id: this.editProduct,
+        category: category.map((c: any) => c.id),
+        type: (type != null) ? type.map((c: any) => c.name) : [],
+        subType: (subtype != null) ? subtype.map((c: any) => c.name) : [],
+      }
+      delete objGuardar.subtype;
+      this.proSev.putProduct(objGuardar).subscribe(resp => {
+        this.getAllProducts();
+      });
+    }
+    this.editProduct = '';
+    this.productForm.reset()
+    this.categoryArr.clear();
+    this.typeArr.clear();
+    this.subtypeArr.clear();
 
-    console.log(this.productForm.value);
   }
 
   agregarTipo() {
@@ -272,7 +368,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
         for (const key in resp) {
           if (resp.hasOwnProperty(key)) {
             const subtipos = resp[key];
-            this.parenSubTypesCategoris.push(...subtipos.filter((subtipo:any) => !this.parenSubTypesCategoris.some(existingSubtype => existingSubtype.id === subtipo.id)));
+            this.parenSubTypesCategoris.push(...subtipos.filter((subtipo: any) => !this.parenSubTypesCategoris.some(existingSubtype => existingSubtype.id === subtipo.id)));
           }
         }
         this.updateFilteredSubtypes();
@@ -283,17 +379,23 @@ export class AdminComponent implements OnInit, AfterViewInit {
   }
 
   borrarTipo(id: string) {
-    this.eliminarHijosRelacionados(id);
-    this.typeArr.controls = this.typeArr.controls.filter(control => {
-      return control.value.id !== id;
+    const deletedChildrenIds = this.eliminarHijosRelacionados(id);
+
+    this.typeArr.controls.forEach((control, index) => {
+      if (control.value.id === id) {
+        this.typeArr.removeAt(index);
+      }
     });
+
     this.parenSubTypesCategoris = this.parenSubTypesCategoris.filter(type => type.id !== id);
+
     this.filteredTypes = this.nuevoTipo.valueChanges.pipe(
       startWith(''),
       map(category =>
         typeof category === 'string' ? this._filteredTipos(category) : this.parenTypesCategoris.slice()
       )
     );
+
     this.updateFilteredTypes();
   }
 
@@ -325,11 +427,14 @@ export class AdminComponent implements OnInit, AfterViewInit {
   }
 
   borrarSubtipo(id: string) {
-    this.subtypeArr.controls = this.subtypeArr.controls.filter(control => {
-      return control.value.id !== id;
+    this.subtypeArr.controls.forEach((control, index) => {
+      if (control.value.id === id) {
+        this.subtypeArr.removeAt(index);
+      }
     });
     this.updateFilteredSubtypes();
   }
+
 
   private eliminarHijosRelacionados(id: string): string[] {
     const childrenIdsToDelete: string[] = [];
@@ -499,6 +604,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
   // impresion tablas
 
   printProductos() {
+    console.log(this.allProducts)
     this.dataProducts = new MatTableDataSource<Product>(this.allProducts);
     this.dataProducts.paginator = this.paginator;
     this.dataProducts.sort = this.sort;
@@ -524,39 +630,45 @@ export class AdminComponent implements OnInit, AfterViewInit {
 
   //Crud methods
   deleteNode(id: string, tipo: string, event: Event) {
+    const confirmDelete = window.confirm(`Seguro que quieres eliminar...`);
 
-    if (tipo == 'category') {
-      console.log(tipo);
-      this.catSev.deleteNodo(id).subscribe((resp: any) => {
-        this.getAllCategories();
-        this.categorySelected = null;
-        this.typeSelected = null;
-        this.subTypeSelected = null;
-      });
+    if (confirmDelete) {
+      if (tipo == 'category') {
+        console.log(tipo);
+        this.catSev.deleteNodo(id).subscribe((resp: any) => {
+          this.getAllCategories();
+          this.categorySelected = null;
+          this.typeSelected = null;
+          this.subTypeSelected = null;
+        });
+      }
+      else if (tipo == 'type') {
+        console.log(tipo);
+        let idSelected = (this.categorySelected?.id != undefined) ? this.categorySelected?.id : '';
+        this.catSev.deleteNodo(id).subscribe((resp: any) => {
+          this.getAllTypeOfCategory(idSelected, 'category'),
+            this.selectedRow = null
+          this.categorySelected = null;
+          this.typeSelected = null;
+          this.subTypeSelected = null;
+        });
+      }
+      else if (tipo == 'subType') {
+        console.log(tipo);
+        let idSelected = (this.typeSelected?.id != undefined) ? this.typeSelected?.id : '';
+        this.catSev.deleteNodo(id).subscribe((resp: any) => {
+          this.getAllTypeOfCategory(idSelected, 'type')
+          this.selectedRow = null;
+          this.selectedRow2 = null;
+          this.categorySelected = null;
+          this.typeSelected = null;
+          this.subTypeSelected = null;
+        });
+      }
+    } else {
+      return
     }
-    else if (tipo == 'type') {
-      console.log(tipo);
-      let idSelected = (this.categorySelected?.id != undefined) ? this.categorySelected?.id : '';
-      this.catSev.deleteNodo(id).subscribe((resp: any) => {
-        this.getAllTypeOfCategory(idSelected, 'category'),
-          this.selectedRow = null
-        this.categorySelected = null;
-        this.typeSelected = null;
-        this.subTypeSelected = null;
-      });
-    }
-    else if (tipo == 'subType') {
-      console.log(tipo);
-      let idSelected = (this.typeSelected?.id != undefined) ? this.typeSelected?.id : '';
-      this.catSev.deleteNodo(id).subscribe((resp: any) => {
-        this.getAllTypeOfCategory(idSelected, 'type')
-        this.selectedRow = null;
-        this.selectedRow2 = null;
-        this.categorySelected = null;
-        this.typeSelected = null;
-        this.subTypeSelected = null;
-      });
-    }
+
     this.categoryForm.reset();
   }
 
