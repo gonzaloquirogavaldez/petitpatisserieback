@@ -1,4 +1,6 @@
-FROM openjdk:8-jdk-alpine
-COPY "./target/SBServicesRest-01.jar" "app.jar"
+FROM openjdk:17-alpine
+VOLUME /tmp
 EXPOSE 8080
-ENTRYPOINT ["java","-jar","app.jar"]
+ARG JAR_FILE=target/Petitpatisserie-0.0.1-SNAPSHOT.jar
+ADD ${JAR_FILE} app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]

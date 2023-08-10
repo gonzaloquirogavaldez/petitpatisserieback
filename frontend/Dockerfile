@@ -16,4 +16,5 @@ RUN npm run build --prod
 
 FROM nginx:1.23.4-alpine
 
-COPY --from=build-step /app/dist /usr/share/nginx/html
+COPY --from=build-step /app/dist/frontend-Petit /usr/share/nginx/html
+
