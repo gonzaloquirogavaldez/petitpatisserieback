@@ -71,7 +71,7 @@ public class ProductsController {
     }
     
     @PutMapping("/products/{id}")
-    public ResponseEntity<?> productsUpdate(@RequestBody Products product, @PathVariable("id") UUID id) {
+    public ResponseEntity<?> productsUpdate(@RequestBody ProductsDTO product, @PathVariable("id") UUID id) {
 
         try {   
             Map<String, Boolean> dataResponse = new HashMap<>();
@@ -79,9 +79,13 @@ public class ProductsController {
                 dataResponse.put("El Id ingresado no existe o faltan datos para realizar el update", Boolean.FALSE);
                 return new ResponseEntity<>(dataResponse, HttpStatus.UNPROCESSABLE_ENTITY);
             }
+            boolean key = productsService.updateProduct(product, id);
             
-            dataResponse.put("productUpdate", productsService.updateProduct(product, id));
-
+            if (!key){
+                dataResponse.put("Error al actualizar el producto (Posible error, la categoria no existe o no fue ingresada correctamente", key);
+                return new ResponseEntity<>(dataResponse, HttpStatus.BAD_REQUEST);
+            }
+            dataResponse.put("producto actualizado correctamente", key);
             return new ResponseEntity<>(dataResponse, HttpStatus.OK);
         } catch (Exception e) {
             throw e;

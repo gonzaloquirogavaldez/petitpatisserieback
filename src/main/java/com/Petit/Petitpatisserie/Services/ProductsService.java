@@ -74,7 +74,6 @@ public class ProductsService {
             newProducts.getFavorite(), newProducts.getStars(), newProducts.getOrigins(), newProducts.getSize(),
             newProducts.getCookTime(), newProducts.getType(), newProducts.getSubType(), categoryList
         );
-        System.out.println("SUBTIPO: "+auxProduct.getSubtype());
         productsPersistence.save(auxProduct);
         return ("Producto creado correctamente");
     }
@@ -95,7 +94,7 @@ public class ProductsService {
     }
     
     @Transactional
-    public boolean updateProduct(Products updateProduct,UUID id){
+    public boolean updateProduct(ProductsDTO updateProduct,UUID id){
         try {
             Optional<Products> responseProduct = productsPersistence.findById(id);
             if (responseProduct.isEmpty()){
@@ -110,7 +109,17 @@ public class ProductsService {
                 auxProduct.setStock(updateProduct.getStock());
             }
             if (updateProduct.getCategory() != null){
-                auxProduct.setCategory(updateProduct.getCategory());
+                ArrayList<UUID> auxList = new ArrayList<>(updateProduct.getCategory());
+                ArrayList<Category> categoryList = new ArrayList<>();
+                for (UUID auxCategory : auxList){
+                    Optional<Category> responseCategory = categoryService.findById(auxCategory);
+                    if (responseCategory.isEmpty()){
+                        return(false);
+                    } else {
+                        categoryList.add(responseCategory.get());
+                    }
+        }
+                auxProduct.setCategory(categoryList);
             }
             if (updateProduct.getEphitet() != null){
                 auxProduct.setEphitet(updateProduct.getEphitet());
