@@ -4,11 +4,11 @@ FROM mysql:8.0.33
 # Variables de entorno para configurar la base de datos
 ENV MYSQL_ROOT_PASSWORD=Cabezon1245!
 
-# Copia los archivos de configuración personalizados, si los tienes
-#COPY my.cnf /etc/mysql/my.cnf
+# Copiar el archivo bash.sh al contenedor
+COPY bash.sh /bash.sh
 
-# Establece el directorio de trabajo dentro del contenedor
-WORKDIR /var/lib/mysql
+# Dar permisos de ejecución al script
+RUN chmod +x /bash.sh
 
-# Expone el puerto 3306
-EXPOSE 3306
+# Ejecutar el script al iniciar el contenedor
+CMD ["/bash.sh"]
