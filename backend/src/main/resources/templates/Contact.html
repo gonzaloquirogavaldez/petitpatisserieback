@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petitpatisserie - Contacto</title>
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Ysabeau:wght@1;200;400;700&display=swap" rel="stylesheet">
+    <title>Petit Patisserie - Reservas</title>
+</head>
+<body>
+    <div th:insert="~{header :: header}">
+    </div>
+    <main>
+        <section id="textFormContainer">
+            <h2>
+                ¿Tienes alguna duda?<br>
+            </h2>
+            <h2>
+                Estaremos felices de ayudarte
+            </h2>
+        </section>
+        <section id="contactFormContainer">
+            <form th:action="@{/contact}" class="container">
+                <div class="contactTextContainer">   
+                    <label class="row" for="fullnameContact">
+                        Nombre y apellido*
+                    </label>
+                    <input class="row inputFieldContact" type="text" id="fullnameContact">
+                </div>
+                <div class="row">
+                    <div class="col offset-2">
+                        <label class="row" for="emailContact">
+                            Correo electrónico*
+                        </label>
+                        <input class="row inputFieldBooking " type="email" id="emailContact">
+                    </div>
+                    <div class="col offset-2">
+                        <label class="row" for="cellphoneContact">
+                            Teléfono*
+                        </label>
+                        <input class="row inputFieldBooking " type="tel" id="cellphoneContact">
+                    </div>
+                </div>
+                <div class="contactTextContainer">
+                    <label class="row "for="messageContact">Mensaje*</label>
+                    <textarea class="row inputFieldContact" name="messageContact" id="messageContact" cols="105" rows="10"></textarea>
+                </div>
+                <div id="buttonSendContactContainer">
+                    <img th:src="@{/img/icon/check.svg}" alt="check icon" class="icon">
+                    <input type="submit" value="Enviar" id="buttonSendBooking">
+                </div>
+            </form>
+        </section>
+    </main>
+    <div th:insert="~{footer :: footer}">
+    </div>
+</body>
+</html>
