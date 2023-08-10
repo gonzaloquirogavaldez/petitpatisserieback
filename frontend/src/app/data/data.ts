@@ -1,4 +1,4 @@
-import { Category, Type, subType } from "../models/Categories";
+import { Category, Type } from "../models/Categories";
 import { Product } from "../models/Products";
 
 

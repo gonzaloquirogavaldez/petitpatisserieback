@@ -115,10 +115,16 @@ Administrador
             <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
           </tr>
         </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
       </div>
 
       <div class="container-form" style="background: white; z-index: 1000;">
-        <h2>Nuevo producto</h2>
+        <h2>{{(editProduct!='')? 'Editar' : 'Nuevo'}} producto
+          <button *ngIf="editProduct != ''" style="background: #3f51b5; margin:0 0.5em;" (click)="newProdct()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </h2>
+
         <form autocomplete="off" [formGroup]="productForm" (ngSubmit)="guardar()">
           <div class="container-first-row">
             <div class="col-left">

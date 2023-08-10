@@ -23,6 +23,7 @@ export class ProductService {
   }
 
   postProduct(body: Product): Observable<string> {
+    console.log(body)
     return this.http.post<string>(`http://localhost:3000/products`, body);
   }
 

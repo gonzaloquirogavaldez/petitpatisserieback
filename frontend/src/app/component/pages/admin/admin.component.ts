@@ -29,7 +29,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
   dataType: any;
   dataSubType: any;
   edit = false;
-  editProduct!: string;
+  editProduct: string = '';
   bodyToEdited!: Category;
   filteredCategories!: Observable<Category[]>;
   filteredTypes!: Observable<Category[]>;
@@ -157,8 +157,22 @@ export class AdminComponent implements OnInit, AfterViewInit {
   getAllProducts() {
     this.proSev.getAll().subscribe(resp => {
       this.allProducts = resp;
-      this.printProductos();
+      this.printProductos()
     });
+  }
+  newProdct() {
+    this.editProduct = '';
+    this.editProduct = '';
+    this.productForm.reset({
+      cookTime: '',
+      favorite: false,
+      isPromotion: false,
+      origin: '',
+      start: 0
+    });
+    this.categoryArr.clear();
+    this.typeArr.clear();
+    this.subtypeArr.clear();
   }
 
   actualizaProducto(prod: any) {
@@ -313,6 +327,11 @@ export class AdminComponent implements OnInit, AfterViewInit {
         category: category.map((c: any) => c.id),
         type: (type != null) ? type.map((c: any) => c.name) : [],
         subType: (subtype != null) ? subtype.map((c: any) => c.name) : [],
+        cookTime: '',
+        favorite: false,
+        isPromotion: (prod.isPromotion == null) ? false : prod.isPromotion,
+        origins: '',
+        stars: 0
       }
       delete objGuardar.subtype;
       this.proSev.postProduct(objGuardar).subscribe(resp => {
@@ -325,6 +344,11 @@ export class AdminComponent implements OnInit, AfterViewInit {
         category: category.map((c: any) => c.id),
         type: (type != null) ? type.map((c: any) => c.name) : [],
         subType: (subtype != null) ? subtype.map((c: any) => c.name) : [],
+        cookTime: '',
+        favorite: false,
+        isPromotion: (prod.isPromotion == null) ? false : prod.isPromotion,
+        origin: '',
+        start: 0
       }
       delete objGuardar.subtype;
       this.proSev.putProduct(objGuardar).subscribe(resp => {
@@ -332,7 +356,7 @@ export class AdminComponent implements OnInit, AfterViewInit {
       });
     }
     this.editProduct = '';
-    this.productForm.reset()
+    this.productForm.reset();
     this.categoryArr.clear();
     this.typeArr.clear();
     this.subtypeArr.clear();
