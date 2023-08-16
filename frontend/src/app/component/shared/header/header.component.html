@@ -25,7 +25,7 @@
     <li>
       <a class="cart" routerLink="/cart-page">
         <img src="assets/img/icon/shoppingCart.svg" alt="">Mi Carrito
-        <div class="count-cart">3</div>
+        <div *ngIf="cartQuantity != 0" class="count-cart">{{cartQuantity}}</div>
       </a>
     </li>
   </ul>

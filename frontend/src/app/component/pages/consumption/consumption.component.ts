@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-consumption',
@@ -7,7 +8,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ConsumptionComponent implements OnInit {
 
-  constructor() { }
+  constructor(activaredRoute: ActivatedRoute) {
+    activaredRoute.params.subscribe((params) => {
+      console.log(params);
+    })
+  }
 
   ngOnInit(): void {
   }

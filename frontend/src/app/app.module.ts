@@ -31,6 +31,8 @@ import { CartAnimationComponent } from './component/shared/cart-animation/cart-a
 import { LoadingPageComponent } from './component/shared/loading-page/loading-page.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TabsComponent } from './component/shared/tabs/tabs.component';
+import { ListCheckComponent } from './component/shared/list-check/list-check.component';
 
 
 @NgModule({
@@ -57,7 +59,9 @@ import { ReactiveFormsModule } from '@angular/forms';
     PopAlertComponent,
     NewsSectionComponent,
     CartAnimationComponent,
-    LoadingPageComponent
+    LoadingPageComponent,
+    TabsComponent,
+    ListCheckComponent
   ],
   imports: [
     BrowserModule,

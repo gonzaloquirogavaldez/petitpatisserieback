@@ -1,0 +1,58 @@
+.cards-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 20px;
+  justify-items: center;
+  align-items: center;
+  margin: 1rem auto;
+}
+
+.container-button{
+  width: 100%;
+  padding: 4rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.container-button button{
+  padding: 0.6rem 1rem 0.6rem 1rem;
+  min-width: 9.62rem;
+  height: 2.2rem;
+  white-space: nowrap;
+  margin: 0 0.6rem;
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.container-button .button-left{
+  border: 1px solid #9c3e65;
+  color: #9c3e65;
+}
+
+.container-button .button-rigth{
+  border: 1px solid #5D523B;
+  background: #5D523B;
+  color: #ffffff;
+  justify-content: space-evenly;
+}
+
+@media (max-width: 1043px) {
+  .cards-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+}

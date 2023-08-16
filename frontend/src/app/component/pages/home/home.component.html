@@ -1,14 +1,6 @@
 <app-search></app-search>
-<div class="cards-container">
-  <app-card *ngFor="let product of products" [product]="product" (add)="handleData($event)"></app-card>
-  <app-cart-animation *ngIf="addCart"></app-cart-animation>
-  <!--app-loading-page></!--app-loading-page-->
-</div>
 
-<div class="container-button">
-  <button class="button-left"> Ver más productos </button>
-  <button class="button-rigth"> <img class="download" src="assets/img/icon/download.svg" alt="footer-img.svg">
-    Catátalogo </button>
-</div>
+<app-tabs></app-tabs>
+
 <app-news-section></app-news-section>
 <!--app-promotion></!--app-promotion-->

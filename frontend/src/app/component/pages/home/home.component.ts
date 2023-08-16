@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Product } from 'src/app/models/Products';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from 'src/app/services/product.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -14,23 +15,30 @@ export class HomeComponent implements OnInit {
   addCart: boolean = false;
 
   constructor(private productServ: ProductService, activaredRoute: ActivatedRoute) {
-    /*activaredRoute.params.subscribe((params) => {
+    activaredRoute.params.subscribe((params) => {
+      console.log(params);
       if (params.searchTerm)
-        this.products = this.productServ.getAllProductBySearchTerm(params.searchTerm);
+        this.productServ.getAllProductBySearchTerm(params.searchTerm).subscribe(filteredProducts => {
+          this.products = filteredProducts;
+        });
       else if (params.tag)
-        //this.products = this.productServ.getAllProductByCategory(params.tag)
-        return;
+        this.getAll()
       else
-        this.products = this.productServ.getAll()
-    })*/
+        this.getAll()
+    })
   }
 
   ngOnInit(): void {
   }
 
-  handleData(data:boolean) {
-    this.addCart=data;
+  handleData(data: boolean) {
+    this.addCart = data;
     console.log(data);
   }
 
+  getAll() {
+    this.productServ.getAll().subscribe(resp => {
+      this.products = resp;
+    });
+  }
 }
