@@ -33,6 +33,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TabsComponent } from './component/shared/tabs/tabs.component';
 import { ListCheckComponent } from './component/shared/list-check/list-check.component';
+import { AccountComponent } from './component/pages/account/account.component';
 
 
 @NgModule({
@@ -61,7 +62,8 @@ import { ListCheckComponent } from './component/shared/list-check/list-check.com
     CartAnimationComponent,
     LoadingPageComponent,
     TabsComponent,
-    ListCheckComponent
+    ListCheckComponent,
+    AccountComponent
   ],
   imports: [
     BrowserModule,
