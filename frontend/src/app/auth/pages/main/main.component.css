@@ -1,0 +1,70 @@
+form{
+  width: 60%;
+  margin: 0 auto;
+  padding: 0rem 0 2em;
+}
+
+h2,h3 {
+  width: 50%;
+  text-align: left;
+  font-size:0.95rem;
+  color: gray;
+  font-weight: 600;
+  text-align: center;
+  margin: 0.25rem auto;
+}
+
+.container-first-row{
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.mat-form-field {
+  width: 100%;
+}
+
+button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  width:70%;
+  height: 1.95rem;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #9c3e65;
+  border-radius: 8px;
+  border: 1px solid #9c3e65;
+  cursor: pointer;
+}
+.cancel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  width:70%;
+  height: 1.95rem;
+  margin: 0.5rem auto;
+  color: #9c3e65;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #9c3e65;
+  cursor: pointer;
+}
+
+::ng-deep .mat-form-field-flex > .mat-form-field-infix {
+  padding: 0.4em 0px !important;
+}
+
+::ng-deep .mat-form-field-label-wrapper {
+  top: -1.5em;
+}
+
+::ng-deep .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+  transform: translateY(-1.1em) scale(0.75);
+  width: 133.33333%;
+}

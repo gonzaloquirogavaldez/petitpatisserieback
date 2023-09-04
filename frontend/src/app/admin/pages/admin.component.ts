@@ -3,8 +3,10 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map, startWith, tap } from 'rxjs/operators';
+import { AuthService } from 'src/app/auth/services/auth.service';
 import { Category, SubType, Type } from 'src/app/models/Categories';
 import { Product } from 'src/app/models/Products';
 import { CategoriesService } from 'src/app/services/categories.service';
@@ -98,11 +100,16 @@ export class AdminComponent implements OnInit, AfterViewInit {
   nuevoTipo: FormControl = this.fb.control('');
   nuevoSubtipo: FormControl = this.fb.control('');
 
+  get usuario(){
+    return this.authServ.usuario;
+  }
 
   constructor(
     private fb: FormBuilder,
     private catSev: CategoriesService,
-    private proSev: ProductService) { }
+    private proSev: ProductService,
+    private router : Router,
+    private authServ:AuthService ) { }
 
 
   ngOnInit(): void {
@@ -119,6 +126,11 @@ export class AdminComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
   }
+
+logout(){
+this.router.navigateByUrl('/account/login');
+};
+
 
   /*--------------------Productos-----------------*/
   private _filteredCategories(value: string): Category[] {

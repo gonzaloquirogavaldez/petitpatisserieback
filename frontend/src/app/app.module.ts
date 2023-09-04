@@ -17,7 +17,6 @@ import { BookingsComponent } from './component/pages/bookings/bookings.component
 import { ContactComponent } from './component/pages/contact/contact.component';
 import { CartPageComponent } from './component/pages/cart-page/cart-page.component';
 import { NonFoundComponent } from './component/shared/non-found/non-found.component';
-import { AdminComponent } from './component/pages/admin/admin.component';
 import { SingleCardComponent } from './component/shared/single-card/single-card.component';
 import { PromotionComponent } from './component/shared/promotion/promotion.component';
 import { SelectFilterComponent } from './component/shared/select-filter/select-filter.component';
@@ -33,7 +32,6 @@ import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TabsComponent } from './component/shared/tabs/tabs.component';
 import { ListCheckComponent } from './component/shared/list-check/list-check.component';
-import { AccountComponent } from './component/pages/account/account.component';
 
 
 @NgModule({
@@ -51,7 +49,6 @@ import { AccountComponent } from './component/pages/account/account.component';
     ContactComponent,
     CartPageComponent,
     NonFoundComponent,
-    AdminComponent,
     SingleCardComponent,
     PromotionComponent,
     SelectFilterComponent,
@@ -63,7 +60,6 @@ import { AccountComponent } from './component/pages/account/account.component';
     LoadingPageComponent,
     TabsComponent,
     ListCheckComponent,
-    AccountComponent
   ],
   imports: [
     BrowserModule,

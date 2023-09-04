@@ -1,0 +1,13 @@
+<h2>Si ha olvidado su contraseña, ingrese su correo electrónico y se le enviará un mensaje para poder recuperarla</h2>
+
+<form autocomplete="off"  [formGroup]="myForm" (ngSubmit)="restorePass()">
+  <div class="container-first-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Correo electrónico</mat-label>
+      <input matInput placeholder="ejemplo@ejemplo.com" type="email" formControlName="email">
+      <mat-hint>Hint</mat-hint>
+    </mat-form-field>
+  </div>
+  <button type="submit" [disabled]="myForm.invalid">Enviar</button>
+  <a class="cancel" routerLink="/account/login">Cancelar</a>
+</form>

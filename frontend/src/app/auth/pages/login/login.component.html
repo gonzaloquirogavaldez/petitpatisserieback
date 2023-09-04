@@ -1,0 +1,24 @@
+<form autocomplete="off" [formGroup]="myForm" (ngSubmit)="login()">
+  <div class="container-center">
+    <div class="col-left">
+      <mat-form-field appearance="outline">
+        <mat-label>Correo electrónico*</mat-label>
+        <input matInput placeholder="Correo electrónico" type="email" formControlName="email">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="col-rigth">
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña*</mat-label>
+        <input [type]="showPassword ? 'text' : 'password'" matInput placeholder="Contraseña"  formControlName="password" >
+        <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </div>
+  </div>
+  <button type="submit" [disabled]="myForm.invalid">Iniciar Sesión</button>
+</form>
+
+<h3><a routerLink="/account/restore" >Olvidé mi contraseña</a></h3>
+
+<h2>¿No tienes cuenta? <a routerLink="/account/register" >Registrate aquí</a></h2>

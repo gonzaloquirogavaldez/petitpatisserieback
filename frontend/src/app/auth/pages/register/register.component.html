@@ -1,0 +1,35 @@
+<form autocomplete="off"  [formGroup]="myForm" (ngSubmit)="register()">
+  <div class="container-first-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre y apellido</mat-label>
+      <input matInput placeholder="Nombre y apellido del que reserva"  type="text" formControlName="name">
+      <mat-hint>Hint</mat-hint>
+    </mat-form-field>
+  </div>
+  <div class="container-center">
+    <div class="col-left">
+      <mat-form-field appearance="outline">
+        <mat-label>Correo electrónico*</mat-label>
+        <input matInput placeholder="Correo electrónico"  type="email" formControlName="email">
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="col-rigth">
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña*</mat-label>
+        <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Contraseña"  formControlName="password">
+        <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Repita Contraseña*</mat-label>
+        <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Repita Contraseña"  formControlName="password2">
+        <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </div>
+  </div>
+  <button type="submit" [disabled]="myForm.invalid">Registrarme</button>
+</form>
+
+<h2> <a routerLink="/account/register" >¿Ya tienes cuenta?</a></h2>
