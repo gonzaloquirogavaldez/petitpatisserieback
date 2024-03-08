@@ -1,34 +1,35 @@
 <div class="cabecera">
   {{data.title}}
   <button class="close" (click)="closeDialog()">
-    <img src="assets/img/icon/cancel.svg" alt="cancel">
+    <img loading="lazy" src="assets/img/icon/cancel.svg" alt="cancel">
   </button>
 </div>
 <div class="container-img">
-  <img [src]="data.imgDirectory" alt="product-img">
+  <img loading="lazy" [src]="data.imgDirectory" alt="product-img">
+  <span class="stock" *ngIf="data.stock == 0"> Sin Stock</span>
 </div>
 <div class="body-single-card">
   <div class="pricie">$ {{data.prize}}</div>
   <H5 class="title">{{data.title}}</H5>
-  <p class="description">{{data.ephitet}}</p>
-  <div class="container-select">
+  <p class="description">{{(data.ephitet == 'null') ? '' : data.ephitet}}</p>
+  <!--div class="container-select">
     Tamaño
     <select></select>
-  </div>
+  </!--div-->
   <div class="quantity-input">
     <button class="button-quantity" (click)="opertionValue(-1)">
-      <img src="assets/img/icon/rest.svg" alt="rest">
+      <img loading="lazy" src="assets/img/icon/rest.svg" alt="rest">
     </button>
     <input type="number" id="quantity" min=0 [(ngModel)]="quantity">
     <button class="button-quantity" (click)="opertionValue(1)">
-      <img src="assets/img/icon/add.png" alt="add">
+      <img loading="lazy" src="assets/img/icon/add.png" alt="add">
     </button>
   </div>
 
   <div class="container-button">
     <button class="button-left" (click)="closeDialog()"> Cancelar </button>
-    <button class="button-rigth" (click)="addToCart(data)">
-      <div class="add"><img src="assets/img/icon/plus.svg" alt="add"></div>
+    <button class="button-rigth" (click)="addToCart(data)" [disabled]="data.stock == 0">
+      <div class="add"><img loading="lazy" src="assets/img/icon/plus.svg" alt="add"></div>
       Añadir al carrito </button>
   </div>
 

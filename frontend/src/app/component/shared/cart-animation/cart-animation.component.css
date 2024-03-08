@@ -1,5 +1,5 @@
 .container-animation {
-  position: absolute;
+  position: fixed;
   background-color: rgba(255, 255, 255, 0.7);
   width: 100%;
   height: 100%;
@@ -19,7 +19,7 @@
   position: absolute;
   width: 160px;
   height: 160px;
-  top: 35%;
+  top: 45%;
   left: -45%;
   animation: cart 2.5s ease-in-out forwards;
 }
@@ -71,4 +71,53 @@
     left: 118%;
   }
 }
+
+@media only screen and (max-width: 768px) {
+  .container-animation .cart-box {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: 45%;
+    left: -30%;
+    animation: cart 2.5s ease-in-out forwards;
+  }
+
+  .container-animation .card-example {
+    position: absolute;
+    top: -40%;
+    left: 37.5%;
+    transform: scale(0.25) rotate(21deg);
+    animation: card-example 2.5s ease-in-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes card-example {
+    0%,
+    20% {
+      opacity: 0;
+      left: 17.5%;
+    }
+    40% {
+      opacity: 1;
+      top: 5%;
+      left: 17.5%;
+    }
+
+    60% {
+      opacity: 1;
+      top: 5%;
+      left: 17.5%;
+    }
+
+    100% {
+      opacity: 1;
+      top: 5%;
+      left: 100%;
+    }
+  }
+
+}
+
+
+
 

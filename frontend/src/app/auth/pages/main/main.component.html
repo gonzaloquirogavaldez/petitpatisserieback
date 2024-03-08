@@ -1,13 +1,13 @@
 <h2>Si ha olvidado su contraseña, ingrese su correo electrónico y se le enviará un mensaje para poder recuperarla</h2>
 
-<form autocomplete="off"  [formGroup]="myForm" (ngSubmit)="restorePass()">
+<form autocomplete="off"  [formGroup]="myForm" #commentNgForm="ngForm" (ngSubmit)="restorePass()">
   <div class="container-first-row">
     <mat-form-field appearance="outline">
       <mat-label>Correo electrónico</mat-label>
-      <input matInput placeholder="ejemplo@ejemplo.com" type="email" formControlName="email">
-      <mat-hint>Hint</mat-hint>
+      <input matInput placeholder="ejemplo@ejemplo.com" type="email" formControlName="email" [class.is-invalid]="emailNoValido">
+      <mat-hint *ngIf="emailNoValido">Email es obligatorio</mat-hint>
     </mat-form-field>
   </div>
-  <button type="submit" [disabled]="myForm.invalid">Enviar</button>
+  <button type="submit" [disabled]="myForm.invalid" style="margin-top: 0.7em;">Enviar</button>
   <a class="cancel" routerLink="/account/login">Cancelar</a>
 </form>

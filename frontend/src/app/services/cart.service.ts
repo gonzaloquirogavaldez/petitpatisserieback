@@ -3,6 +3,8 @@ import { Cart } from '../data/Cart';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Product } from '../models/Products';
 import { CartItem } from '../data/CartItem';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +13,9 @@ export class CartService {
 
   private cart: Cart = this.getCartToLocalStorage();
   private cartSubject: BehaviorSubject<Cart> = new BehaviorSubject(this.cart);
+  private url:string=environment.apiUrl
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
   addToCart(product: Product, quantity: number): void {
     const cartItem = this.cart.items.find(item => item.product.id === product.id);
@@ -71,5 +74,9 @@ export class CartService {
   private getCartToLocalStorage(): Cart {
     const cartJson = localStorage.getItem('Cart');
     return cartJson ? JSON.parse(cartJson) : new Cart();
+  }
+
+  payCard(cart:any): Observable<any>{
+    return this.http.post(`${this.url}/pay/create-order`, cart);
   }
 }

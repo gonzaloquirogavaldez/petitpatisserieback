@@ -1,10 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AdminComponent } from './pages/admin.component';
+import { SutypesComponent } from "./pages/sutypes/sutypes.component";
+import { CategoriesComponent } from './pages/categories/categories.component';
+import { TypesComponent } from './pages/types/types.component';
+import { ProductComponent } from './pages/product/product.component';
 
 const routes: Routes = [
-    { path: '', component: AdminComponent },
-    { path: '**', redirectTo: '' }
+    { path: 'subtypes', component: SutypesComponent },
+    { path: 'categories', component: CategoriesComponent },
+    { path: 'types', component: TypesComponent },
+    { path: 'product', component: ProductComponent },
+    { path: '**', redirectTo: 'product' }
 ];
 
 @NgModule({

@@ -1,0 +1,19 @@
+<!-- views/reset-password.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restablecimiento de Contraseña</title>
+</head>
+<body>
+  <h1>Restablecimiento de Contraseña</h1>
+  <form action="/reset-password" method="post">
+    <label for="password">Nueva Contraseña:</label>
+    <input type="password" id="password" name="password" required>
+    <label for="confirmPassword">Confirmar Contraseña:</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" required>
+    <button type="submit">Restablecer Contraseña</button>
+  </form>
+</body>
+</html>

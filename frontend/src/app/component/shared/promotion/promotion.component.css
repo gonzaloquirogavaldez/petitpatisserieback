@@ -4,6 +4,7 @@
   height: 250px;
   justify-content: center;
   align-items: center;
+  padding: 0rem 2.5rem;
 }
 
 .carousel__bullet {
@@ -21,3 +22,4 @@
   opacity: 1;
   background: #6366F1;
 }
+

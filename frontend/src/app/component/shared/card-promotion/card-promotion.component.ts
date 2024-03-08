@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Product } from 'src/app/models/Products';
 import { SingleCardComponent } from '../single-card/single-card.component';
@@ -12,7 +12,9 @@ import { Router } from '@angular/router';
 })
 export class CardPromotionComponent implements OnInit {
 
+  @Output() add = new EventEmitter<boolean>();
   @Input() product!: Product;
+  addCart:boolean=false;
   quantity: number = 0;
   constructor(public dialog: MatDialog, private cartService:CartService,private router: Router) { }
 
@@ -24,17 +26,24 @@ export class CardPromotionComponent implements OnInit {
     });
   }
 
-  addToCart(prod: Product ) {
-    if (prod != undefined)
-      this.cartService.addToCart(this.product, this.quantity);
-    this.router.navigateByUrl('/cart-page');
+  addToCart(prod: any) {
+    this.addCart=true;
+    this.add.emit(this.addCart);
+    let objTem={
+      id:prod._id, ...prod
+    }
+    delete objTem._id
+    setTimeout(() => {
+      if (prod != undefined)
+        this.cartService.addToCart(objTem, this.quantity);
+      this.router.navigateByUrl('/cart-page');
+    }, 1000)
   }
 
   opertionValue(value: number): void {
-    console.log(this.quantity);
     if (this.quantity <= 0 && value < 0)
       return;
     this.quantity += value;
-    console.log(this.quantity);
   }
+
 }

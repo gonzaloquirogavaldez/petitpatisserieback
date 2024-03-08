@@ -1,28 +1,12 @@
-<h2>¿Tienes alguna duda? </h2>
-<h3>Estaremos felices de ayudarte</h3>
-<form>
-  <div class="container-first-row">
-    <mat-form-field appearance="outline">
-      <mat-label>Nombre y apellido</mat-label>
-      <input matInput placeholder="Nombre y apellido del que reserva">
-      <mat-hint>Hint</mat-hint>
-    </mat-form-field>
-  </div>
-  <div class="container-center">
-    <div class="col-left">
-      <mat-form-field appearance="outline">
-        <mat-label>Correo electrónico*</mat-label>
-        <input matInput placeholder="Correo electrónico">
-        <mat-hint>Hint</mat-hint>
-      </mat-form-field>
-    </div>
-    <div class="col-rigth">
-      <mat-form-field appearance="outline">
-        <mat-label>Contraseña*</mat-label>
-        <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Contraseña" >
-        <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
-        <mat-hint>Hint</mat-hint>
-      </mat-form-field>
+<div class="container">
+  <div class="box-text">
+    <h1>Upps..! Ha ocurrido un error.</h1>
+    <p>Por favor intentalo nuevamente. Si el problema persiste, <a class="cart" routerLink="/contact"> contáctanos.</a></p>
+    <div class="components-loading">
+      <div class="loading-box">
+        <img loading="lazy" src="assets/img/icon/loading.gif" alt="loading">
+      </div>
     </div>
   </div>
-</form>
+</div>
+<app-promotion></app-promotion>

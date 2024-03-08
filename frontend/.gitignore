@@ -1,7 +1,11 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
 # compiled output
-/dist
+/dist/
+*.js
+*.map
+*.css
+
 /tmp
 /out-tsc
 # Only exists if Bazel was run
@@ -43,3 +47,4 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+src/environments/*.ts

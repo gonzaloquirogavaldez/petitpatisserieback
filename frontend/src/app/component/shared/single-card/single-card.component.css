@@ -168,6 +168,12 @@
   background: #9c3e65;
   color: #ffffff;
   justify-content: space-evenly;
+
+  &[disabled] {
+    background-color: rgba(0, 0, 0, 0.25);
+    border: rgba(0, 0, 0, 0.25);
+    cursor: not-allowed;
+  }
 }
 
 .container-button .button-rigth .add {
@@ -180,6 +186,18 @@
   height: 1rem;
   margin-right: 0.3rem;
 }
+
+.stock{
+  position: absolute;
+  bottom: 8%;
+  left: 2%;
+  z-index: 100;
+  padding: 6px 10px;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 0.5em;
+  color: #ffffff;
+}
+
 
 @media only screen and (max-width: 768px) {
   ::ng-deep .mat-dialog-container {

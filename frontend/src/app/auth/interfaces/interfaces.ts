@@ -5,10 +5,12 @@ export interface AuthResponse {
   email?: string;
   token?: string;
   msg?: string;
+  rol?:boolean;
 }
 
 export interface Usuario {
   uid: string;
   name: string;
   email: string;
+  rol:boolean;
 }

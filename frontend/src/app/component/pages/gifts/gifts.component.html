@@ -1,4 +1,13 @@
-<app-search></app-search>
-<div class="cards-container">
-  <!--app-card *ngFor="let product of products" [product]="product"></!--app-card-->
-</div>
+<app-search (searchChange)="onSearchChange($event)"></app-search>
+<mat-tab-group mat-align-tabs="center" (selectedIndexChange)="onTabChanged($event)">
+  <mat-tab label="Desayunos">
+    <app-tabs [titleFilter]="selectedTab" *ngIf="selectedTab == 'Desayunos'"></app-tabs>
+  </mat-tab>
+  <mat-tab label="Picadas">
+    <app-tabs [titleFilter]="selectedTab" *ngIf="selectedTab == 'Picadas'"></app-tabs>
+  </mat-tab>
+  <mat-tab label="Merchandising">
+    <app-tabs [titleFilter]="selectedTab" *ngIf="selectedTab == 'Merchandising'"></app-tabs>
+  </mat-tab>
+</mat-tab-group>
+<app-news-section></app-news-section>

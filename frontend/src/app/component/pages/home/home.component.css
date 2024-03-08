@@ -38,6 +38,11 @@
   justify-content: space-evenly;
 }
 
+:host ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar {
+  background-color: #9c3e65 !important;
+  height: 4px;
+}
+
 @media (max-width: 1043px) {
   .cards-container {
     grid-template-columns: repeat(3, 1fr);

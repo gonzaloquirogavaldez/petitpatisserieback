@@ -7,13 +7,12 @@ import { GiftsComponent } from './component/pages/gifts/gifts.component';
 import { BookingsComponent } from './component/pages/bookings/bookings.component';
 import { ContactComponent } from './component/pages/contact/contact.component';
 import { ValidarTokenGuard } from './guards/validar-token.guard';
+import { AccountComponent } from './component/pages/account/account.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'search/:searchTerm', component: HomeComponent },
-  { path: 'category/:tag', component: HomeComponent },
-  { path: 'food/:id', component: HomeComponent },
-  { path: 'consumption', component: ConsumptionComponent },
+  { path: 'pay-page', component: ConsumptionComponent },
   { path: 'gifts', component: GiftsComponent },
   { path: 'bookings', component: BookingsComponent },
   { path: 'contact', component: ContactComponent },
@@ -25,6 +24,7 @@ const routes: Routes = [
     canLoad: [ValidarTokenGuard]
   },
   { path: 'cart-page', component: CartPageComponent },
+  { path: 'error', component: AccountComponent },
   { path: '**', redirectTo: '' }
 ];
 

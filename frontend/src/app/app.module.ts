@@ -16,22 +16,19 @@ import { GiftsComponent } from './component/pages/gifts/gifts.component';
 import { BookingsComponent } from './component/pages/bookings/bookings.component';
 import { ContactComponent } from './component/pages/contact/contact.component';
 import { CartPageComponent } from './component/pages/cart-page/cart-page.component';
-import { NonFoundComponent } from './component/shared/non-found/non-found.component';
 import { SingleCardComponent } from './component/shared/single-card/single-card.component';
 import { PromotionComponent } from './component/shared/promotion/promotion.component';
-import { SelectFilterComponent } from './component/shared/select-filter/select-filter.component';
 import { TitleComponent } from './component/shared/title/title.component';
 import { MaterialModule } from './material/material/material.module';
 import { CarouselModule } from '@marcreichel/angular-carousel';
 import { CardPromotionComponent } from './component/shared/card-promotion/card-promotion.component';
-import { PopAlertComponent } from './component/shared/pop-alert/pop-alert.component';
 import { NewsSectionComponent } from './component/shared/news-section/news-section.component';
 import { CartAnimationComponent } from './component/shared/cart-animation/cart-animation.component';
 import { LoadingPageComponent } from './component/shared/loading-page/loading-page.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TabsComponent } from './component/shared/tabs/tabs.component';
-import { ListCheckComponent } from './component/shared/list-check/list-check.component';
+import { AccountComponent } from './component/pages/account/account.component';
 
 
 @NgModule({
@@ -48,18 +45,15 @@ import { ListCheckComponent } from './component/shared/list-check/list-check.com
     BookingsComponent,
     ContactComponent,
     CartPageComponent,
-    NonFoundComponent,
     SingleCardComponent,
     PromotionComponent,
-    SelectFilterComponent,
     TitleComponent,
     CardPromotionComponent,
-    PopAlertComponent,
     NewsSectionComponent,
     CartAnimationComponent,
     LoadingPageComponent,
     TabsComponent,
-    ListCheckComponent,
+    AccountComponent
   ],
   imports: [
     BrowserModule,
@@ -70,6 +64,9 @@ import { ListCheckComponent } from './component/shared/list-check/list-check.com
     CarouselModule,
     HttpClientModule,
     ReactiveFormsModule
+  ],
+  exports:[
+    FooterComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

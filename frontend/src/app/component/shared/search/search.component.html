@@ -1,14 +1,7 @@
 <div class="container-search">
 
   <div class="search-bar">
-    <img src="assets/img/icon/lens.svg" alt="lens"/>
+    <img loading="lazy" src="assets/img/icon/lens.svg" alt="lens"/>
     <input type="text" id="search-input" #s type="text" placeholder="Buscar productos" (keyup.enter)="search(s.value)">
-  </div>
-
-  <div *ngIf="category" class="filter-categories">
-      <label *ngFor="let category of category" class="category-item">
-        <input type="radio" [value]="category.name" [(ngModel)]="selectedCategory" (change)="redirectToCategory()" style="cursor: pointer;">
-        {{category.name}}
-      </label>
   </div>
 </div>

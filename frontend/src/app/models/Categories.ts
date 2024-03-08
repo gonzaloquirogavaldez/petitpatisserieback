@@ -1,25 +1,18 @@
 export interface Category {
-  id: string;
+  _id?: string;
   name: string;
-  parentNode?: string;
-  childrenNodes: string[];
-  childrenNodesString?: string;
+  types:Type[];
 }
 
 export interface Type{
-  id: string;
-  name: string;
-  parentNode?: string;
-  childrenNodes: string[];
-  childrenNodesString?: string;
+  _id?: string;
+  typeName: string;
+  subtypes:SubType[];
 }
 
 export interface SubType{
-  id: string;
-  name: string;
-  parentNode?: string;
-  childrenNodes: string[];
-  childrenNodesString?: string;
+  _id?: string;
+  subTypeName: string;
 }
 
 

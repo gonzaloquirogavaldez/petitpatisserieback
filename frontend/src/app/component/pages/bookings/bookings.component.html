@@ -1,76 +1,74 @@
-<form>
+<form [formGroup]="myForm"  #commentNgForm="ngForm" (ngSubmit)="reservar()">
   <div class="container-first-row">
     <div class="col-left">
       <mat-form-field appearance="outline">
         <mat-label>Nombre y apellido del que reserva*</mat-label>
-        <input matInput placeholder="Nombre y apellido del que reserva">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="Nombre y apellido del que reserva" type="text" formControlName="nombreApellido"
+          [class.is-invalid]="nombreApellidoNovalido">
+        <mat-hint *ngIf="nombreApellidoNovalido">Nombre es obligatorio</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Correo electrónico*</mat-label>
-        <input matInput placeholder="Correo electrónico">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="Correo electrónico" type="email" formControlName="correo"
+          [class.is-invalid]="correoNovalido">
+        <mat-hint  *ngIf="correoNovalido">Email es obligatorio</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Selecciona un día*</mat-label>
-        <input matInput [matDatepicker]="picker" placeholder="Selecciona un día">
-        <mat-datepicker-toggle matSuffix [for]="picker">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
+        <input matInput [matDatepicker]="picker" placeholder="dd/mm/yyyy" formControlName="diaSeleccionado"
+               [matDatepickerFilter]="filtroFecha" [class.is-invalid]="diaSeleccionadoNovalido">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
+        <mat-hint *ngIf="diaSeleccionadoNovalido">Fecha es obligatorio</mat-hint>
       </mat-form-field>
       <h4>Cantidad de comensales que asistirán*</h4>
       <div class="quantity-input">
-        <button class="button-quantity">
-          <img src="assets/img/icon/rest.svg" alt="rest">
+        <button class="button-quantity" type="button" (click)="decreaseQuantity()">
+          <img loading="lazy" src="assets/img/icon/rest.svg" alt="rest">
         </button>
-        <input type="number" id="quantity" min=0>
-        <button class="button-quantity">
-          <img src="assets/img/icon/add.png" alt="add">
+        <input type="number" id="quantity" min=0 formControlName="cantidadComensales"
+          [class.is-invalid]="cantidadComensalesNovalido">
+        <button class="button-quantity" type="button" (click)="increaseQuantity()">
+          <img loading="lazy" src="assets/img/icon/add.png" alt="add">
         </button>
       </div>
+      <mat-hint *ngIf="cantidadComensalesNovalido">Cantidad es obligatorio</mat-hint>
     </div>
     <div class="col-rigth">
       <mat-form-field appearance="outline">
         <mat-label>D.N.I*</mat-label>
-        <input matInput placeholder="DNI">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="DNI" formControlName="dni" [class.is-invalid]="dniNovalido">
+        <mat-hint *ngIf="dniNovalido">DNI es obligatorio</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Teléfono*</mat-label>
-        <input matInput placeholder="Teléfono">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="Teléfono" formControlName="telefono" [class.is-invalid]="telefonoNovalido">
+        <mat-hint *ngIf="telefonoNovalido">Telefono es obligatorio</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Selecciona la hora*</mat-label>
-        <mat-select>
-          <mat-option>
-            option 1
-          </mat-option>
-          <mat-option>
-            option 2
-          </mat-option>
+        <mat-select formControlName="horaSeleccionada" [class.is-invalid]="horaSeleccionadaNovalido">
+          <mat-option *ngFor="let hora of horas" [value]="hora">{{ hora }}</mat-option>
         </mat-select>
+        <mat-hint *ngIf="horaSeleccionadaNovalido">Hora es obligatoria</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Selecciona lugar*</mat-label>
-        <mat-select>
-          <mat-option>
-            option 1
-          </mat-option>
-          <mat-option>
-            option 2
-          </mat-option>
+        <mat-select formControlName="lugarSeleccionado" [class.is-invalid]="lugarSeleccionadoNovalido">
+          <mat-option value="barra">Barra</mat-option>
+          <mat-option value="afuera">Afuera</mat-option>
+          <mat-option value="dentro">Dentro</mat-option>
         </mat-select>
+        <mat-hint *ngIf="lugarSeleccionadoNovalido">Lugar es obligatorio</mat-hint>
       </mat-form-field>
     </div>
   </div>
   <div class="container-center">
     <h4>¿Nos visita algún celíaco, intolerante a la lactosa, vegano o vegetariano?</h4>
     <section class="section-selection">
-      <mat-radio-group>
-        <mat-radio-button class="check" value="after">Si</mat-radio-button>
-        <mat-radio-button class="check" value="before">No</mat-radio-button>
+      <mat-radio-group formControlName="visitaEspecifica">
+        <mat-radio-button class="check" value="Si">Sí</mat-radio-button>
+        <mat-radio-button class="check" value="No">No</mat-radio-button>
       </mat-radio-group>
     </section>
   </div>
@@ -78,30 +76,31 @@
     <div class="col-left">
       <h4>¿Nos visita algún niño/a?</h4>
       <section class="section-selection">
-        <mat-radio-group>
-          <mat-radio-button class="check" value="after">Si</mat-radio-button>
-          <mat-radio-button class="check" value="before">No</mat-radio-button>
+        <mat-radio-group formControlName="visitaNinos">
+          <mat-radio-button class="check" value="Si">Si</mat-radio-button>
+          <mat-radio-button class="check" value="No">No</mat-radio-button>
         </mat-radio-group>
       </section>
       <h4>¿Es un festejo?</h4>
       <section class="section-selection">
-        <mat-radio-group>
-          <mat-radio-button class="check" value="after">Si</mat-radio-button>
-          <mat-radio-button class="check" value="before">No</mat-radio-button>
+        <mat-radio-group  formControlName="esFestejo">
+          <mat-radio-button class="check" value="Si">Si</mat-radio-button>
+          <mat-radio-button class="check" value="No">No</mat-radio-button>
         </mat-radio-group>
       </section>
     </div>
     <div class="col-rigth">
       <mat-form-field appearance="outline">
         <mat-label>Edad de los niños</mat-label>
-        <input matInput placeholder="5 años">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="5 años"  formControlName="edadNinos" [class.is-invalid]="edadNinosNovalido">
+        <mat-hint *ngIf="edadNinosNovalido">Hint</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>¿Por que motivo?</mat-label>
-        <input matInput placeholder="Cumpleaños">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="Cumpleaños"  formControlName="motivo" >
       </mat-form-field>
     </div>
   </div>
+
+  <button class="send" style="margin-top: 0.7em;">Reservar</button>
 </form>

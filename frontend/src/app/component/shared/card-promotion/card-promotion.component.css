@@ -79,6 +79,8 @@
   text-decoration: none;
   margin: 0.45rem auto;
   cursor: pointer;
+  background: transparent;
+    border: 1px solid transparent;
 }
 
 .card .card-body .quantity-input {
@@ -95,6 +97,7 @@
   height: 1.5rem;
   border-radius: 8px;
   border: 1px solid #aaaaaa;
+  text-align: center;
 }
 
 .card .card-body .quantity-input button {
@@ -206,5 +209,17 @@
   .card .card-body .add-cart .circle {
     width: 0.9rem;
     height: 0.9rem;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .card{
+    max-width: 75%;
+    height: auto;
+    margin: 0 auto;
+    transform: scale(0.68);
+  }
+  .containter-img{
+    min-height: 200px;
   }
 }

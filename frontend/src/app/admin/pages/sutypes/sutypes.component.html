@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="conatiner-form">
+    <form autocomplete="off" (ngSubmit)="addSubtype()" [formGroup]='subtypeForm'>
+      <h2>Agrega 'Subtipo'</h2>
+
+      <div class="container-first-row">
+        <div class="col-left">
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre Subtipo</mat-label>
+            <input type="text" matInput placeholder="Clásicas" formControlName="subTypeName">
+            <mat-hint *ngIf="categoryEsValid('subTypeName')">Nombre es obligatorio</mat-hint>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <button type="submit" class="agregar"> Agregar </button>
+    </form>
+  </div>
+
+  <div class="container-list">
+    <div class="list">
+      <h2>Lista de 'Subtipos'</h2>
+      <br>
+      <div class="col justify-content-center">
+        <ul class="list-group-flush">
+          <li *ngFor="let art of subtype" class="card col-md-auto m-2">
+            <div class="row no-gutters">
+              <div class="col-9">
+                <div class="card-body">
+                  <h5 class="card-title text-center" style="width: 200px;">{{art.subTypeName | titlecase}}</h5>
+                </div>
+              </div>
+              <div class="col-3 mx-auto my-auto">
+                <button class="btn btn-danger" (click)="delete(art._id)">
+                  <img loading="lazy" src="assets/img/icon/trash.png" alt="">
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div *ngIf="!cargando && subtype.length === 0" class="text-center mt-3 animated fadeIn faster">
+          <h4 class="alert-heading text-warning">No hay registros</h4>
+          <p>
+            <i class="fa fa-exclamation fa-2x text-warning"></i>
+          </p>
+        </div>
+        <div *ngIf="cargando" class="cargando text-center mt-3 animated fadeIn faster">
+          <div class="loader"></div>
+          <h4 class="alert-heading text-white">Cargando</h4>
+          <p>
+            <i class="fa fa-sync-alt fa-spin fa-2x text-white"></i>
+          </p>
+          <p class="mb-0 text-white">
+            Espere por Favor
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

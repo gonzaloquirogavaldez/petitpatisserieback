@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent implements OnInit {
+  @ViewChild('commentNgForm') commentNgForm!: NgForm;
 
   public showPassword: boolean = false;
 
@@ -17,7 +18,7 @@ export class LoginComponent implements OnInit {
     password:['',[Validators.required,Validators.minLength(6)]],
   })
 
-  constructor(private fb:FormBuilder, private router:Router, private authServ:AuthService) { }
+  constructor(private fb:FormBuilder, private router:Router, private authServ:AuthService,private cd: ChangeDetectorRef) { }
 
   ngOnInit(): void {
   }
@@ -27,15 +28,42 @@ export class LoginComponent implements OnInit {
   }
 
   login(){
-    console.log(this.myForm.value)
+    if (this.myForm.invalid) {
+      return Object.values(this.myForm.controls).forEach(control => {
+        control.markAsTouched();
+      });
+    }
     const {email, password} = this.myForm.value;
     this.authServ.login(email,password).subscribe(resp=>{
-      if(resp === true){
-         this.router.navigateByUrl('/admin')
+      if (resp.ok === true) {
+        const isAuthenticated = resp.rol === true;
+
+        if (isAuthenticated) {
+          this.router.navigateByUrl('/admin');
+        } else {
+          this.router.navigateByUrl('/');
+        }
       }else{
         alert("Invalid Credentials")
       }
     })
-
+    this.commentNgForm.resetForm();
   }
+
+  get emailNoValido() {
+    const nameControl = this.myForm.get('email');
+    if (nameControl) {
+      return nameControl.invalid && nameControl.touched;
+    }
+    return false; // o cualquier otro valor por defecto que desees
+  }
+
+  get passNoValido() {
+    const nameControl = this.myForm.get('password');
+    if (nameControl) {
+      return nameControl.invalid && nameControl.touched;
+    }
+    return false; // o cualquier otro valor por defecto que desees
+  }
+
 }

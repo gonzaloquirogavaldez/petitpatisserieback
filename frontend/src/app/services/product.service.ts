@@ -5,35 +5,38 @@ import { Injectable } from '@angular/core';
 import { Category } from '../models/Categories';
 import { HttpClient } from '@angular/common/http';
 import { map, switchMap } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
 
+  private url:string =environment.apiUrl
+
   constructor(private http: HttpClient) { }
 
 
   getAll(): Observable<Product[]> {
-    return this.http.get<Product[]>('http://localhost:3000/products');
+    return this.http.get<Product[]>(`${this.url}/product`);
   }
 
   deleteProduct(id: string): Observable<string> {
     console.log(id)
-    return this.http.delete<string>(`http://localhost:3000/products/${id}`);
+    return this.http.delete<string>(`${this.url}/product/${id}`);
   }
 
-  postProduct(body: Product): Observable<string> {
-    console.log(body)
-    return this.http.post<string>(`http://localhost:3000/products`, body);
+  postProduct(body: any): Observable<any> {
+    return this.http.post<any>(`${this.url}/product`, body);
   }
 
-  putProduct(body: Product): Observable<string> {
-    return this.http.put<string>(`http://localhost:3000/products/${body.id}`, body);
+  putProduct(id:string,body: any): Observable<any> {
+    console.log('==>',body)
+    return this.http.put<any>(`${this.url}/product/${id}`, body);
   }
 
   getAllCategories(): Observable<Category[]> {
-    return this.http.get<Category[]>('http://localhost:3000/category');
+    return this.http.get<Category[]>(`${this.url}/category`);
   }
 
   getAllProductBySearchTerm(searchTerm: string): Observable<Product[]> {
@@ -44,17 +47,4 @@ export class ProductService {
         })
       );
   }
-
-  /*
-    getAllProductBySearchTerm(searchTerm: string) {
-      return this.getAll().filter(f => f.title.toLowerCase().includes(searchTerm.toLowerCase()))
-    }
-
-    getAllProductByCategory(category: string): Product[] {
-      return this.getAll().filter(f => f.category?.includes(category.toLowerCase()));
-    }
-
-    getProductById(productId: Product): Product {
-      return this.getAll().find(f => f.id === productId.id)?? new Product();
-    }*/
 }

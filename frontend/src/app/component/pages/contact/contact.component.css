@@ -1,4 +1,6 @@
 form{
+  min-width: 300px;
+  max-width: 500px;
   width: 60%;
   margin: 0 auto;
   padding: 0rem 0 2em;
@@ -21,4 +23,29 @@ h2,h3 {
 
 .mat-form-field {
   width: 100%;
+}
+
+.send {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  width:70%;
+  height: 1.95rem;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #9c3e65;
+  border-radius: 8px;
+  border: 1px solid #9c3e65;
+  cursor: pointer;
+}
+
+::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick{
+  color:#9c3e65 !important;
+}
+
+::ng-deep .mat-form-field .mat-form-field-label {
+  color:#9c3e65 !important;
 }

@@ -4,40 +4,41 @@
   <mat-drawer-content class="main-content">
     <div class="cabecera-cart">
       <a routerLink="/" class="close">
-        <img src="assets/img/icon/cancel.svg" alt="cancel">
+        <img loading="lazy" src="assets/img/icon/cancel.svg" alt="cancel">
       </a>
       <div class="text">
         <h2>
-          <img src="assets/img/icon/cart.svg" alt="cart">
+          <img loading="lazy" src="assets/img/icon/cart.svg" alt="cart">
           Detalle de mi compra
         </h2>
         Revisa los productos escogidos
       </div>
     </div>
     <div class="container-cartItem" *ngFor="let cartItem of cart.items">
+      <div class="main-card">
       <div class="container-img">
-        <img [src]="cartItem.product.imgDirectory" [alt]="cartItem.product.title">
+        <img loading="lazy" [src]="cartItem.product.imgDirectory" [alt]="cartItem.product.title">
       </div>
       <div class="body-single-card">
         <H5 class="title">{{cartItem.product.title}}</H5>
-        <p class="description">{{cartItem.product.ephitet}}</p>
-        <div class="container-select">
+        <p class="description">{{(cartItem.product.ephitet == 'null') ? '' : cartItem.product.ephitet}}</p>
+        <!--div class="container-select">
           Tamaño
           <select></select>
-        </div>
+        </!--div-->
         <div class="quantity-input">
           <button class="button-quantity" (click)="opertionValue(cartItem,-1)">
-            <img src="assets/img/icon/rest.svg" alt="rest">
+            <img loading="lazy" src="assets/img/icon/rest.svg" alt="rest">
           </button>
           <input type="number" id="quantity" min=0 [(ngModel)]="cartItem.quantity">
           <button class="button-quantity" (click)="opertionValue(cartItem,1)">
-            <img src="assets/img/icon/add.png" alt="add">
+            <img loading="lazy" src="assets/img/icon/add.png" alt="add">
           </button>
         </div>
 
         <div class="container-button" (click)="removeFromCart(cartItem)">
           <h2>
-            <img src="assets/img/icon/trash.png" alt="">
+            <img loading="lazy" src="assets/img/icon/trash.png" alt="">
             Eliminar
           </h2>
         </div>
@@ -45,13 +46,16 @@
       </div>
       <div class="pricie">$ {{cartItem.price}}</div>
     </div>
+    </div>
     <div class="checkout">
       <div class="foods-count">Descuento <h2 class="pricie">0 %</h2>
       </div>
       <div class="divisor"></div>
-      <div class="total-price">Total a pager <h2 class="pricie">$ {{cart.totalPrice}}</h2>
+      <div class="total-price">Total a pagar <h2 class="pricie">$ {{cart.totalPrice}}</h2>
       </div>
+
     </div>
+    <button class="submit" style="margin-top: 0.7em;" (click)="createOrden()" [disabled]="cart.items.length == 0">Continuar y pagar</button>
 
   </mat-drawer-content>
 </mat-drawer-container>

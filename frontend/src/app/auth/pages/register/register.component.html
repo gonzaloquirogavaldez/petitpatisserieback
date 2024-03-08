@@ -1,35 +1,37 @@
-<form autocomplete="off"  [formGroup]="myForm" (ngSubmit)="register()">
+<form autocomplete="off"   #commentNgForm="ngForm" [formGroup]="myForm" (ngSubmit)="register()">
   <div class="container-first-row">
     <mat-form-field appearance="outline">
       <mat-label>Nombre y apellido</mat-label>
-      <input matInput placeholder="Nombre y apellido del que reserva"  type="text" formControlName="name">
-      <mat-hint>Hint</mat-hint>
+      <input matInput placeholder="Nombre y apellido del que reserva"  type="text" formControlName="name" [class.is-invalid]="nameNoValido">
+      <mat-hint *ngIf="nameNoValido">Nombre es obligatorio</mat-hint>
     </mat-form-field>
   </div>
   <div class="container-center">
     <div class="col-left">
       <mat-form-field appearance="outline">
         <mat-label>Correo electrónico*</mat-label>
-        <input matInput placeholder="Correo electrónico"  type="email" formControlName="email">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="Correo electrónico"  type="email" formControlName="email" [class.is-invalid]="emailNoValido">
+        <mat-hint *ngIf="emailNoValido">Correo es obligatorio</mat-hint>
       </mat-form-field>
     </div>
     <div class="col-rigth">
       <mat-form-field appearance="outline">
         <mat-label>Contraseña*</mat-label>
-        <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Contraseña"  formControlName="password">
+        <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Contraseña"  formControlName="password" [class.is-invalid]="passwordValido">
         <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
-        <mat-hint>Hint</mat-hint>
+        <mat-hint *ngIf="passwordValido">La contraseña es invalida</mat-hint>
+        <mat-error *ngIf="myForm.get('password2')?.hasError('notEqual')">Las contraseñas no coinciden</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Repita Contraseña*</mat-label>
-        <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Repita Contraseña"  formControlName="password2">
+        <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Repita Contraseña"  formControlName="password2" [class.is-invalid]="password2NoValido">
         <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
-        <mat-hint>Hint</mat-hint>
+        <mat-hint *ngIf="password2NoValido">La contraseña es invalida</mat-hint>
+        <mat-error *ngIf="myForm.get('password2')?.hasError('notEqual')">Las contraseñas no coinciden</mat-error>
       </mat-form-field>
     </div>
   </div>
-  <button type="submit" [disabled]="myForm.invalid">Registrarme</button>
+  <button type="submit" [disabled]="myForm.invalid" style="margin-top: 0.7em;">Registrarme</button>
 </form>
 
-<h2> <a routerLink="/account/register" >¿Ya tienes cuenta?</a></h2>
+<h2> <a routerLink="/account/login" >¿Ya tienes cuenta?</a></h2>

@@ -7,19 +7,22 @@ import { RegisterComponent } from './pages/register/register.component';
 import { MainComponent } from './pages/main/main.component';
 import { MaterialModule } from '../material/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { RecoveryPassComponent } from './pages/recovery-pass/recovery-pass.component';
+import { AppModule } from '../app.module';
 
 
 @NgModule({
   declarations: [
     LoginComponent,
     RegisterComponent,
-    MainComponent
+    MainComponent,
+    RecoveryPassComponent,
   ],
   imports: [
     CommonModule,
     AuthRoutingModule,
     MaterialModule,
-    ReactiveFormsModule,
+    ReactiveFormsModule
   ]
 })
 export class AuthModule { }

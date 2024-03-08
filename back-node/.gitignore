@@ -1,0 +1,13 @@
+# Dependencias instaladas con npm
+node_modules/
+
+# Archivos de logs
+logs/
+*.log
+
+# Archivos de configuración locales
+.env
+
+# Archivos generados en la construcción
+/build/
+.DS_Store

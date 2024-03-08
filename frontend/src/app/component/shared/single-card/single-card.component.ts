@@ -29,21 +29,25 @@ export class SingleCardComponent implements OnInit {
     this.dialogRef.close();
   }
 
-  addToCart(prod: Product) {
-    this.addCart = true;
+  addToCart(prod: any) {
+    this.addCart=true;
+    this.add.emit(this.addCart);
+    let objTem={
+      id:prod._id, ...prod
+    }
+    delete objTem._id
     setTimeout(() => {
       if (prod != undefined)
-        this.cartService.addToCart(this.data, this.quantity);
+        this.cartService.addToCart(objTem, this.quantity);
       this.closeDialog();
       this.addCart = false;
       this.router.navigateByUrl('/cart-page');
     }, 2700)
   }
   opertionValue(value: number): void {
-    console.log(this.quantity);
     if (this.quantity <= 0 && value < 0)
       return;
     this.quantity += value;
-    console.log(this.quantity);
+
   }
 }

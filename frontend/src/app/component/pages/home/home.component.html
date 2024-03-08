@@ -1,6 +1,11 @@
-<app-search></app-search>
-
-<app-tabs></app-tabs>
-
+<app-search (searchChange)="onSearchChange($event)"></app-search>
+<mat-tab-group mat-align-tabs="center" (selectedIndexChange)="onTabChanged($event)">
+  <mat-tab label="Café">
+    <app-tabs [titleFilter]="selectedTab" *ngIf="selectedTab == 'Café'"></app-tabs>
+  </mat-tab>
+  <mat-tab label="Pastelería">
+    <app-tabs [titleFilter]="selectedTab" *ngIf="selectedTab != 'Café'"></app-tabs>
+  </mat-tab>
+</mat-tab-group>
 <app-news-section></app-news-section>
-<!--app-promotion></!--app-promotion-->
+<app-promotion></app-promotion>

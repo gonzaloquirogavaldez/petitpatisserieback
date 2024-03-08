@@ -3,7 +3,7 @@
   width: 100%;
   min-height: 20rem;
   justify-content: space-around;
-  padding: 1.5rem 0;
+  padding: 1.5rem 2.5rem;
 }
 
 .news .img-left-box,
@@ -64,12 +64,38 @@
   margin: 0 auto;
 }
 
+.enviar{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-gap: 0.25rem;
+  gap: 0.25rem;
+  width: 80%;
+  height: 1.95rem;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size:1rem;
+  font-weight: 600;
+  background: #9c3e65;
+  border-radius: 8px;
+  border: 1px solid #9c3e65;
+  cursor: pointer;
+}
+
 ::ng-deep .mat-form-field-flex > .mat-form-field-infix { padding: 0.4em 0px !important;}
 ::ng-deep .mat-form-field-label-wrapper { top: -1.5em; }
 
 ::ng-deep .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
     transform: translateY(-1.1em) scale(.75);
     width: 133.33333%;
+}
+
+::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick{
+  color:#9c3e65 !important;
+}
+
+::ng-deep .mat-form-field .mat-form-field-label {
+  color:#9c3e65 !important;
 }
 @media only screen and (max-width: 768px) {
   .news .img-left-box {

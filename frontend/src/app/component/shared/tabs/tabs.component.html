@@ -1,17 +1,48 @@
-<mat-tab-group mat-align-tabs="center">
-  <ng-container *ngFor="let cat of category">
-    <mat-tab label="{{cat.name}}">
-      <div class="cards-container">
-        <app-card *ngFor="let product of products" [product]="product" (add)="handleData($event)"></app-card>
-        <app-cart-animation *ngIf="addCart"></app-cart-animation>
-        <!--app-loading-page></!--app-loading-page-->
-      </div>
+<div class="container">
+  <mat-radio-group aria-label="Select an option" style="margin-top: 2rem;" [(ngModel)]="selectedOption"
+    (change)="onSelectionChange()" [disabled]="haveParams">
+    <mat-radio-button value="Todas">Todas</mat-radio-button>
+    <mat-radio-button *ngFor="let c of types" [value]="c.typeName">{{ c.typeName }}</mat-radio-button>
+  </mat-radio-group>
 
-      <div class="container-button">
-        <button class="button-left"> Ver más productos </button>
-        <button class="button-rigth"> <img class="download" src="assets/img/icon/download.svg" alt="footer-img.svg">
-          Catátalogo </button>
-      </div>
-    </mat-tab>
+  <mat-form-field appearance="outline" *ngIf="selectedOption !== 'Todas'">
+    <mat-label>Filtrar por </mat-label>
+    <mat-select [(ngModel)]="selectedSubtype" (selectionChange)="onSelectionSubType()">
+      <mat-option *ngFor="let food of subtypes" [value]="food.subTypeName">
+        {{ food.subTypeName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <ng-container *ngIf="products.length == 0; else productsList">
+    <h2 style="text-align: center;">No hay productos cargados</h2>
   </ng-container>
-</mat-tab-group>
+  <ng-template #productsList>
+    <div class="cards-container">
+        <ng-container *ngIf="selectedOption === 'Todas'; else filteredList">
+          <app-card *ngFor="let product of products" [product]="product" (add)="handleData($event)"></app-card>
+        </ng-container>
+        <ng-template #filteredList>
+          <ng-container *ngIf="selectedSubtype !== 'Todas' && filteredBySubtype.length == 0 && !subtype">
+            <app-card *ngFor="let product of filtersProduct" [product]="product" (add)="handleData($event)"></app-card>
+          </ng-container>
+          <ng-container *ngIf="subtype">
+            <ng-container *ngIf="filteredBySubtype.length == 0; else subtypeList">
+              <h2 style="text-align: center;">No hay productos cargados</h2>
+            </ng-container>
+            <ng-template #subtypeList>
+              <app-card *ngFor="let product of filteredBySubtype" [product]="product" (add)="handleData($event)"></app-card>
+            </ng-template>
+          </ng-container>
+        </ng-template>
+      </div>
+      <app-cart-animation *ngIf="addCart"></app-cart-animation>
+  </ng-template>
+  <app-loading-page *ngIf="loading"></app-loading-page>
+
+  <div class="container-button">
+    <button class="button-left"> Ver más productos </button>
+    <a href="https://wa.me/c/5492612344300"  target="_blank" class="button-rigth"> <img loading="lazy" class="download" src="assets/img/icon/download.svg" alt="footer-img.svg">
+      Catátalogo </a>
+  </div>
+</div>

@@ -1,26 +1,28 @@
 <h2>¿Tienes alguna duda? </h2>
 <h3>Estaremos felices de ayudarte</h3>
-<form>
+<form [formGroup]="myForm"  #commentNgForm="ngForm" (ngSubmit)="contacto()">
   <div class="container-first-row">
     <mat-form-field appearance="outline">
       <mat-label>Nombre y apellido</mat-label>
-      <input matInput placeholder="Nombre y apellido del que reserva">
-      <mat-hint>Hint</mat-hint>
+      <input matInput placeholder="Nombre y apellido del que reserva" type="text" formControlName="nombreApellido"
+      [class.is-invalid]="nombreApellidoNovalido">
+      <mat-hint *ngIf="nombreApellidoNovalido">Nombre es obligatorio</mat-hint>
     </mat-form-field>
   </div>
   <div class="container-center">
     <div class="col-left">
       <mat-form-field appearance="outline">
         <mat-label>Correo electrónico*</mat-label>
-        <input matInput placeholder="Correo electrónico">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="Correo electrónico" type="email" formControlName="correo"
+          [class.is-invalid]="correoNovalido">
+        <mat-hint  *ngIf="correoNovalido">Email es obligatorio</mat-hint>
       </mat-form-field>
     </div>
     <div class="col-rigth">
       <mat-form-field appearance="outline">
         <mat-label>Teléfono*</mat-label>
-        <input matInput placeholder="Teléfono">
-        <mat-hint>Hint</mat-hint>
+        <input matInput placeholder="Teléfono" formControlName="telefono" [class.is-invalid]="telefonoNovalido">
+        <mat-hint *ngIf="telefonoNovalido">Telefono es obligatorio</mat-hint>
       </mat-form-field>
     </div>
   </div>
@@ -30,8 +32,11 @@
       <textarea matInput
                 cdkTextareaAutosize
                 #autosize="cdkTextareaAutosize"
-                cdkAutosizeMinRows="1"
-                cdkAutosizeMaxRows="20"></textarea>
+                cdkAutosizeMinRows="4"
+                cdkAutosizeMaxRows="20" formControlName="mensaje" [class.is-invalid]="mensajeNovalido"></textarea>
     </mat-form-field>
+    <mat-hint *ngIf="mensajeNovalido">Rebiza la cantidad de caracteres</mat-hint>
   </div>
+  <button class="send" style="margin-top: 0.7em;">Enviar</button>
 </form>
+

@@ -1,5 +1,5 @@
 import { ProductService } from 'src/app/services/product.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Category } from 'src/app/models/Categories';
 
@@ -10,26 +10,24 @@ import { Category } from 'src/app/models/Categories';
 })
 export class SearchComponent implements OnInit {
 
+  @Output() searchChange = new EventEmitter<string>();
+
   category?: Category[];
   searchTerm = '';
-  selectedCategory=''
 
-  constructor(activatedRoute: ActivatedRoute, private router: Router, private productService:ProductService) {
+  constructor(activatedRoute: ActivatedRoute) {
     activatedRoute.params.subscribe((params) => {
       if (params.searchTerm) this.searchTerm = params.searchTerm;
     });
-    //this.category=this.productService.getAllCategories();
   }
 
   ngOnInit(): void {
   }
 
+
   search(term: string): void {
     if (term)
-      this.router.navigateByUrl('/search/' + term);
+      this.searchChange.emit(term);
   }
 
-  redirectToCategory() {
-    this.router.navigateByUrl(`/category/${this.selectedCategory.toLowerCase()}`);
-  }
 }

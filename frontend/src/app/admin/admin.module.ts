@@ -3,13 +3,19 @@ import { CommonModule } from '@angular/common';
 
 import { AdminRoutingModule } from './admin-routing.module';
 import { MaterialModule } from '../material/material/material.module';
-import { AdminComponent } from './pages/admin.component';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
+import { SutypesComponent } from './pages/sutypes/sutypes.component';
+import { TypesComponent } from './pages/types/types.component';
+import { CategoriesComponent } from './pages/categories/categories.component';
+import { ProductComponent } from './pages/product/product.component';
 
 @NgModule({
   declarations: [
-    AdminComponent
+    SutypesComponent,
+    TypesComponent,
+    CategoriesComponent,
+    ProductComponent
   ],
   imports: [
     CommonModule,

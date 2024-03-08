@@ -2,6 +2,7 @@ import { Cart } from '../../../data/Cart';
 import { Component, OnInit } from '@angular/core';
 import { CartItem } from 'src/app/data/CartItem';
 import { CartService } from 'src/app/services/cart.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cart-page',
@@ -12,7 +13,7 @@ export class CartPageComponent implements OnInit {
 
   cart!: Cart;
 
-  constructor(private cartServervice: CartService) {
+  constructor(private cartServervice: CartService, private router: Router) {
     this.cartServervice.getCartObsetvable().subscribe((cart) => {
       this.cart = cart;
     })
@@ -30,6 +31,10 @@ export class CartPageComponent implements OnInit {
       return;
     let quantity = cartItem.quantity += value;
     this.cartServervice.changeQuantity(cartItem.product.id.toString(), quantity);
+  }
+
+  createOrden() {
+      this.router.navigateByUrl('/pay-page')
   }
 
 }
