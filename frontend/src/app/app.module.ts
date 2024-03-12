@@ -69,7 +69,7 @@ import { APP_BASE_HREF } from '@angular/common';
   exports:[
     FooterComponent
   ],
-  providers: [{ provide: APP_BASE_HREF, useValue: '/##/' }],
+  providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

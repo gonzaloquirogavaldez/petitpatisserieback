@@ -22,7 +22,7 @@ services:
       - SECRET_JWT_SEED=3ST4_3S_L4_P4L4BR4_S3CR3T4
       - SERVER_CLIENT=http://localhost:4200
       - SERVER=http://localhost:4000
-      - MERCADOPAGO_API_KEY=TEST-6127318350423097-102417-b75f4d6abaefc21f872715fd1b9af035-201451813
+      - MERCADOPAGO_API_KEY=TEST-2571237314170731-121612-366f23eeaadf94d93854c4ed681db278-445692439
       - CLIENT_MAIL=petitpatisserie18@gmail.com
       - CODE_MAIL=hcmz emdy ivzw wpmz
 

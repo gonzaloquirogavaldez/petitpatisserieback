@@ -20,7 +20,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "baseHref": "/##/",
+            "baseHref": "/",
             "outputPath": "dist/frontend-Petit",
             "index": "src/index.html",
             "main": "src/main.ts",
