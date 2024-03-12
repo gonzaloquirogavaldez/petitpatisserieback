@@ -21,7 +21,7 @@ export class HeaderComponent implements OnInit {
   constructor(cartServ:CartService,private router: Router, private authServ: AuthService) {
     cartServ.getCartObsetvable().subscribe(n=>
       {this.cartQuantity=n.totalCount}
-      )
+      );
     }
 
     ngOnInit(): void {

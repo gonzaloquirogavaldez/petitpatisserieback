@@ -6,7 +6,7 @@ import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.css']
+  styleUrls: ['./register.component.css','./register-A.component.css','./register-B.component.css']
 })
 export class RegisterComponent implements OnInit {
   @ViewChild('commentNgForm') commentNgForm!: NgForm;
@@ -50,7 +50,7 @@ export class RegisterComponent implements OnInit {
       this.myForm.reset();
       this.commentNgForm.resetForm();
     }, (error: any) => {
-      console.log(error);
+      //console.log(error);
     });
   }
 

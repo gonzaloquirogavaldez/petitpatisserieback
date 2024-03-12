@@ -94,7 +94,7 @@ const loginUsuario = async (req, res = response) => {
 
 
     } catch (error) {
-        console.log(error);
+        //console.log(error);
 
         return res.status(500).json({
             ok: false,
@@ -107,7 +107,7 @@ const loginUsuario = async (req, res = response) => {
 const revalidarToken = async (req, res = response) => {
 
     const { uid } = req;
-    console.log('renew')
+    //console.log('renew')
 
     const dbUser = await Usuario.findById(uid);
 

@@ -1,13 +1,11 @@
-import { formatDate } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, NgForm, Validators } from '@angular/forms';
-import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 import { EmailsService } from 'src/app/services/emails.service';
 
 @Component({
   selector: 'app-bookings',
   templateUrl: './bookings.component.html',
-  styleUrls: ['./bookings.component.css']
+  styleUrls: ['./bookings.component.css','./bookings-A.component.css','./bookings-B.component.css']
 })
 export class BookingsComponent implements OnInit {
 
@@ -64,7 +62,7 @@ export class BookingsComponent implements OnInit {
       this.commentNgForm.resetForm();
       this.newFor()
     }, (error: any) => {
-      console.log(error);
+      //console.log(error);
     });
   }
 

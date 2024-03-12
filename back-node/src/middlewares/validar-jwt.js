@@ -29,7 +29,7 @@ const validarJWT = ( req, res = response, next ) => {
 
 
 
-    console.log('TODO OK!')
+    //console.log('TODO OK!')
     next();
 }
 

@@ -13,7 +13,7 @@ const generarJWT = ( uid, name ) => {
     
             if ( err ) {
                 // TODO MAL
-                console.log(err);
+                //console.log(err);
                 reject(err);
     
             } else {

@@ -5,7 +5,7 @@ const fs = require('fs/promises');
 
 
 const createProduct = async (req, res = response) => {
-    console.log(req.body)
+    //console.log(req.body)
     const {
         title,
         ephitet,        

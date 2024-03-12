@@ -29,6 +29,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TabsComponent } from './component/shared/tabs/tabs.component';
 import { AccountComponent } from './component/pages/account/account.component';
+import { APP_BASE_HREF } from '@angular/common';
 
 
 @NgModule({
@@ -68,7 +69,7 @@ import { AccountComponent } from './component/pages/account/account.component';
   exports:[
     FooterComponent
   ],
-  providers: [],
+  providers: [{ provide: APP_BASE_HREF, useValue: '/##/' }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

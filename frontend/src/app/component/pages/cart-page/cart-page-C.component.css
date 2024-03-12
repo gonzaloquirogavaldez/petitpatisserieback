@@ -1,0 +1,120 @@
+
+.checkout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  gap: 0.5rem;
+}
+
+.checkout .divisor {
+  border: 1px solid #666666;
+  width: 100%;
+}
+
+.checkout .foods-count,
+.checkout .total-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #475569;
+  font-weight: 600;
+}
+
+.checkout .foods-count H2,
+.checkout .total-price H2 {
+  text-align: right;
+  margin: unset;
+}
+
+.checkout .foods-count {
+  font-size: 1rem;
+}
+
+.checkout .total-price {
+  font-size: 1.2rem;
+}
+
+.submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  width:70%;
+  height: 1.95rem;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #9c3e65;
+  border-radius: 8px;
+  border: 1px solid #9c3e65;
+  cursor: pointer;
+}
+
+.submit:disabled{
+  background-color: rgba(0, 0, 0, 0.25);
+  border: rgba(0, 0, 0, 0.25);
+  cursor: not-allowed;
+}
+
+@media screen and (max-width: 700px) {
+  .example-container {
+    height: auto;
+  }
+
+  .main-content .cabecera-cart {
+    height: auto;
+  }
+
+  .example-container .rigth-drawer {
+    display: none;
+  }
+
+  .example-container .main-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content .cabecera-cart .text {
+    font-size: 0.7rem;
+  }
+
+  .example-container {
+    height: 100%;
+  }
+
+  .main-content .container-img {
+    width: 120px;
+  }
+
+  .main-content .pricie {
+    font-size: 1.1rem;
+  }
+
+  .main-content .body-single-card .title,
+  .main-content .body-single-card .description {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .main-content .cabecera-cart .text {
+    font-size: 0.6rem;
+  }
+
+  .main-content .container-img {
+    width: 80px;
+  }
+
+  .main-content .pricie {
+    font-size: 0.9rem;
+  }
+
+  .main-content .body-single-card .title,
+  .main-content .body-single-card .description {
+    font-size: 0.8rem;
+  }
+}

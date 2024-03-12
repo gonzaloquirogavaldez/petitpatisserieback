@@ -1,0 +1,51 @@
+
+.quantity-input button img {
+  transform: scale(0.7);
+}
+
+.container-center{
+  padding: 0 0.7rem;
+}
+.container-center h4 {
+  width: 100%;
+  text-align: left;
+  font-size: 1.1rem;
+  color: gray;
+  font-weight: 400;
+}
+
+.container-center .section-selection {
+  margin: 0.7rem 0;
+}
+
+.container-center .section-selection .mat-radio-group {
+  display: flex;
+  gap: 0.7em;
+}
+
+.check{
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.container-second-row .col-left{
+  align-items: flex-start;
+}
+.container-second-row .col-rigth{
+  padding: 0 0.7em;
+}
+
+.container-second-row .col-left .section-selection{
+  margin: 0.7rem 0;
+}
+
+.container-second-row .col-left .mat-radio-group {
+  display: flex;
+  gap: 0.7em;
+}
+
+mat-hint{
+  color: #DC4C64;
+}
+
+

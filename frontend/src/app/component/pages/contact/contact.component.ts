@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, NgForm, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
 import { EmailsService } from 'src/app/services/emails.service';
 
 @Component({
@@ -31,7 +30,7 @@ export class ContactComponent implements OnInit {
     this.emailServ.contact(this.myForm.value).subscribe(res => {
       this.commentNgForm.resetForm();
     }, (error: any) => {
-      console.log(error);
+      //console.log(error);
     });
   }
 

@@ -1,10 +1,9 @@
 import { Observable } from 'rxjs';
 import { Product } from './../models/Products';
 import { Injectable } from '@angular/core';
-//import { sample_categories, sample_products } from '../data/data';
 import { Category } from '../models/Categories';
 import { HttpClient } from '@angular/common/http';
-import { map, switchMap } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 
 @Injectable({
@@ -22,7 +21,7 @@ export class ProductService {
   }
 
   deleteProduct(id: string): Observable<string> {
-    console.log(id)
+    //console.log(id)
     return this.http.delete<string>(`${this.url}/product/${id}`);
   }
 
@@ -31,7 +30,7 @@ export class ProductService {
   }
 
   putProduct(id:string,body: any): Observable<any> {
-    console.log('==>',body)
+    //console.log('==>',body)
     return this.http.put<any>(`${this.url}/product/${id}`, body);
   }
 

@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -32,7 +32,7 @@ export class MainComponent implements OnInit {
       this.router.navigateByUrl('/account/login');
       this.commentNgForm.resetForm();
     }, (error: any) => {
-      console.log(error);
+      //console.log(error);
     });
     this.router.navigateByUrl('/account/login')
   }

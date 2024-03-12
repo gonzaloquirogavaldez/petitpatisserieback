@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-card-promotion',
   templateUrl: './card-promotion.component.html',
-  styleUrls: ['./card-promotion.component.css']
+  styleUrls: ['./card-promotion.component.css','./card-promotion-A.component.css','./card-promotion-B.component.css','./card-promotion-C.component.css']
 })
 export class CardPromotionComponent implements OnInit {
 

@@ -1,0 +1,58 @@
+
+.card .card-body .card-description {
+  font-size: 0.8rem;
+  text-align: center;
+  color: #666666;
+  font-weight: 400;
+  width: 100%;
+  height: 3.2rem;
+  padding: 0.2rem 0.5rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card .card-body .card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  color: #9c3e65;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 0.45rem auto;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.card .card-body .quantity-input {
+  display: flex;
+  width: 7rem;
+  gap: 0.25rem;
+  margin: 0.5rem auto;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.card .card-body .quantity-input input {
+  width: 3rem;
+  height: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #aaaaaa;
+  text-align: center;
+}
+
+.card .card-body .quantity-input button {
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #b3b3b3;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  cursor: pointer;
+}

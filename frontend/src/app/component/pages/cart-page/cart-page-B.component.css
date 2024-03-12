@@ -1,0 +1,65 @@
+
+.main-content .quantity-input {
+  width: 7rem;
+  margin: 0 auto;
+  justify-content: space-around;
+}
+
+.main-content .quantity-input input {
+  width: 2.5rem;
+  height: 1.8rem;
+  border-radius: 6px;
+  border: 1px solid #aaaaaa;
+  text-align: center;
+}
+
+.main-content .quantity-input button {
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #b3b3b3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.main-content .quantity-input button img {
+  transform: scale(0.7) translateX(5%);
+}
+
+.main-content .container-button {
+  width: 100%;
+  padding: 0.3rem 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.main-content .container-button h2 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #472138;
+  cursor: pointer;
+}
+
+.main-content .container-select {
+  font-size: 0.9rem;
+  color: #808080;
+  font-weight: 600;
+  width: 100%;
+  padding: 0.3rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content .container-select select {
+  border-radius: 6px;
+  border: 1px solid #aaaaaa;
+  width: 80%;
+  margin: 0.2rem auto;
+  display: flex;
+  flex-direction: column;
+}

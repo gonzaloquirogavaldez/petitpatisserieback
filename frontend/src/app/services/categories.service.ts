@@ -1,9 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Category, SubType, Type } from '../models/Categories';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { Category, SubType } from '../models/Categories';
+import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 @Injectable({
   providedIn: 'root'
@@ -17,7 +15,7 @@ export class CategoriesService {
     return this.http.get<Category[]>(`${this.url}/category`);
   }
   addCategories(body: any) {
-    console.log(body)
+    //console.log(body)
     return this.http.post(`${this.url}/category`, body);
   }
   updateCategory(id: string, body: any) {
@@ -30,7 +28,7 @@ export class CategoriesService {
 
   //tipos
   getAllTypes(): Observable<SubType[]> {
-    return this.http.get<SubType[]>('${this.url}/type');
+    return this.http.get<SubType[]>(`${this.url}/type`);
   }
   addType(body: any) {
     return this.http.post(`${this.url}/type`, body);
@@ -47,7 +45,7 @@ export class CategoriesService {
     return this.http.post(`${this.url}/subtype`, body);
   }
   getAllSubtypes(): Observable<SubType[]> {
-    return this.http.get<SubType[]>('${this.url}/subtype');
+    return this.http.get<SubType[]>(`${this.url}/subtype`);
   }
   deleteSubtypes(id: string) {
     return this.http.delete(`${this.url}/subtype/${id}`);

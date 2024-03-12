@@ -89,7 +89,7 @@ export class TabsComponent implements OnInit, OnChanges {
   getAll() {
     this.productServ.getAll().subscribe((resp: any) => {
       this.products = resp?.products;
-      this.products = this.products.filter(p => p.category[0].name === this._titleFilter)
+      this.products = this.products.filter(p => (p.category.length === 0)? this._titleFilter : p.category[0].name === this._titleFilter)
     });
   }
 
@@ -112,6 +112,6 @@ export class TabsComponent implements OnInit, OnChanges {
     this.filteredBySubtype = this.filtersProduct.filter(item => {
       return item.subType.includes(this.selectedSubtype);
     });
-    console.log(this.filteredBySubtype)
+    //console.log(this.filteredBySubtype)
   }
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Observable } from 'rxjs';
-import { Category, SubType, Type } from 'src/app/models/Categories';
+import { Category,  Type } from 'src/app/models/Categories';
 import { CategoriesService } from 'src/app/services/categories.service';
 import { ProductService } from 'src/app/services/product.service';
 import { map, startWith } from 'rxjs/operators';
@@ -262,7 +262,7 @@ export class ProductComponent implements OnInit {
   }
   editProduct(obj:any){
     this.Edit = true;
-    console.log(obj)
+    //console.log(obj)
     this.uploadForm.patchValue({
       _id: obj._id,
       title: obj.title,

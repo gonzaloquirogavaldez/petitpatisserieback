@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-cart-page',
   templateUrl: './cart-page.component.html',
-  styleUrls: ['./cart-page.component.css']
+  styleUrls: ['./cart-page.component.css','./cart-page-A.component.css','./cart-page-B.component.css','./cart-page-C.component.css']
 })
 export class CartPageComponent implements OnInit {
 

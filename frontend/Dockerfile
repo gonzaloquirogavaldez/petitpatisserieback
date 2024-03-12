@@ -10,7 +10,8 @@ RUN npm install
 
 COPY . /app
 
-RUN npm run build --prod
+RUN sed -i "s|REPLACE_API_URL|http://localhost:4000/api/v1|g" /app/src/environments/environment.prod.ts \
+    && npm run build --prod
 
 #Segunda Etapa
 

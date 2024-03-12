@@ -1,0 +1,66 @@
+
+@media only screen and (max-width: 768px) {
+  .card {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .card .containter-img {
+    max-height: 100%;
+    min-height: 120px;
+  }
+
+  .card .containter-img .card-price {
+    transform: translate(-50%, 1.4rem);
+  }
+
+  .card .card-body {
+    padding: 1rem 0.5rem;
+    border-radius: 0;
+  }
+
+  .card .card-body .card-title {
+    font-size: 0.75rem;
+  }
+
+  .card .card-body .card-description {
+    max-height: 2.4rem;
+    padding: 0.2rem 0.3rem;
+  }
+
+  .card .card-body .quantity-input {
+    width: 5.5rem;
+  }
+
+  .card .card-body .quantity-input input {
+    width: 2.3rem;
+    height: 1.2rem;
+  }
+
+  .card .card-body .quantity-input button {
+    height: 1.2rem;
+    width: 1.2rem;
+  }
+
+  .card .card-body .add-cart button {
+    width: 7.5rem;
+    font-size: 0.6rem;
+  }
+
+  .card .card-body .add-cart .circle {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .card{
+    max-width: 75%;
+    height: auto;
+    margin: 0 auto;
+    transform: scale(0.68);
+  }
+  .containter-img{
+    min-height: 200px;
+  }
+}

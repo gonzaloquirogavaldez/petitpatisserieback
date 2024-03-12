@@ -1,8 +1,8 @@
 import { EmailsService } from 'src/app/services/emails.service';
 import { Component, ElementRef, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
 import { MatTabChangeEvent } from '@angular/material/tabs';
-import { ActivatedRoute, Router } from '@angular/router';
+import {Router } from '@angular/router';
 import { Map, tileLayer, marker, icon, Marker } from 'leaflet'
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/auth/services/auth.service';
@@ -13,7 +13,7 @@ import { MapService } from 'src/app/services/map.service';
 @Component({
   selector: 'app-consumption',
   templateUrl: './consumption.component.html',
-  styleUrls: ['./consumption.component.css']
+  styleUrls: ['./consumption.component.css','./consumption-A.component.css','./consumption-B.component.css','./consumption-C.component.css','./consumption-D.component.css']
 })
 export class ConsumptionComponent implements OnInit, AfterViewInit {
   tabIndex: number = 0; // Índice inicial del tab
@@ -76,9 +76,6 @@ export class ConsumptionComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    /*this.authSubscription = this.authServ.isLoggedIn$.subscribe((isLoggedIn: boolean) => {
-      this.isLoggedIn = isLoggedIn;
-    });*/
     this.generateHours();
     // Suscribirse a los cambios en los formularios
     this.myForm.valueChanges.subscribe(() => {
@@ -172,11 +169,11 @@ export class ConsumptionComponent implements OnInit, AfterViewInit {
     // Maneja el evento de arrastre del marcador
     this.marker.on('dragend', (event: any) => {
       const newPosition = this.marker.getLatLng();
-      //console.log('Nuevas coordenadas:', newPosition.lat, newPosition.lng);
+      ////console.log('Nuevas coordenadas:', newPosition.lat, newPosition.lng);
       this.mapServ.location([newPosition.lat, newPosition.lng]).subscribe((u: any) => {
         const address = u.address
         this.ubi = (address) ? address : { nombre: u.display_name, prev: u.name }
-        //console.log(this.ubi)
+        ////console.log(this.ubi)
         const number = (this.ubi.house_number) ? this.ubi.house_number : '';
         const city = (this.ubi.city) ? this.ubi.city : this.ubi.state_district;
         this.myForm2.patchValue({
@@ -233,7 +230,7 @@ export class ConsumptionComponent implements OnInit, AfterViewInit {
     (this.dataUser) ? this.dataUser = { ...this.dataUser, ...this.myForm2.value } : this.dataUser = this.myForm2.value
   }
   async reservar3() {
-    console.log(this.cart)
+    //console.log(this.cart)
     if (this.myForm3.invalid) {
       Object.values(this.myForm3.controls).forEach(control => {
         control.markAsTouched();
@@ -357,15 +354,9 @@ export class ConsumptionComponent implements OnInit, AfterViewInit {
   /* Metodo Pago*/
   createOrden() {
     this.cartServervice.payCard(this.cart).subscribe(res => {
-      console.log('hola')
       localStorage.removeItem('Cart');
       window.open(res.redirectUrl.init_point)
     })
-    /*if (!this.isLoggedIn) {
-      this.router.navigateByUrl('/account/login')
-    } else {
-
-    }*/
   }
 
   openSnackBar() {

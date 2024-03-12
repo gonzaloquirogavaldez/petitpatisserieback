@@ -1,0 +1,37 @@
+
+.card .card-body .add-cart button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  width: 9.625rem;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: #9c3e65;
+  border-radius: 8px;
+  border: 1px solid #9c3e65;
+  cursor: pointer;
+}
+
+.card .card-body .add-cart .circle {
+  border: 1.25px solid #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1.5rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+.card .card-body .add-cart .circle span {
+  transform: translateY(-6%);
+}
+
+.footer-card {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  align-items: center;
+}

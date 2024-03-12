@@ -18,18 +18,20 @@ export class AuthService {
   isLoggedIn$: Observable<boolean> = this.isLoggedInSubject.asObservable();
   userRole$: Observable<boolean> = this.userRoleSubject.asObservable();
 
+  private readonly USER_ROLE_KEY = 'user_role';
+
   get usuario() {
     return { ...this._usuario };
   }
 
   constructor(private http: HttpClient) {
     this.verificarEstadoToken();
+    this.userRoleSubject.next(this.getUserRoleFromLocalStorage());
   }
 
   private verificarEstadoToken(): void {
     const token = localStorage.getItem('token');
     const estaAutenticado = !!token; // Verificar si el token existe
-
     this.isLoggedInSubject.next(estaAutenticado);
   }
 
@@ -50,6 +52,7 @@ export class AuthService {
         }
         this.isLoggedInSubject.next(true);
         this.userRoleSubject.next(resp.rol!);
+        localStorage.setItem(this.USER_ROLE_KEY, 'true');
         return r
       }),
       catchError(err => of(err.error.msg))
@@ -89,6 +92,12 @@ export class AuthService {
     localStorage.clear();
     this.isLoggedInSubject.next(false);
     this.userRoleSubject.next(false);
+    localStorage.removeItem(this.USER_ROLE_KEY);
+
+  }
+
+  private getUserRoleFromLocalStorage(): boolean {
+    return localStorage.getItem(this.USER_ROLE_KEY) === 'true';
   }
 }
 

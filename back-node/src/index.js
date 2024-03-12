@@ -48,5 +48,5 @@ app.use('/api/v1/pay', require('./routes/payment'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(process.env.PORT, () => {
-    console.log(`Servidor corriendo en puerto ${process.env.PORT}`);
+    //console.log(`Servidor corriendo en puerto ${process.env.PORT}`);
 });

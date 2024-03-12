@@ -1,0 +1,125 @@
+
+@media only screen and (max-width: 768px) {
+
+  .banner {
+    height: 100%;
+    overflow: auto;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .header,
+  .sub-header {
+    padding: 0.2rem 2rem;
+    /* Modifica según tus necesidades */
+  }
+
+  .header .card-link,
+  .sub-header .title {
+    font-size: 0.9rem;
+    /* Modifica según tus necesidades */
+  }
+
+  .banner-content {
+    transform: translate(-50%, 80%);
+    /* Modifica según tus necesidades */
+    height: 4.5rem;
+    /* Modifica según tus necesidades */
+  }
+
+  .container-forms {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 50%, rgba(251, 251, 251, 1) 80%);
+  }
+
+  .container-tabs {
+    width: 95%;
+    height: 80vh;
+    /* Modifica según tus necesidades */
+  }
+
+  h2 {
+    font-size: 1rem;
+    /* Modifica según tus necesidades */
+  }
+
+  .container-first-row,
+  .container-second-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .col-left,
+  .col-rigth {
+    width: 100%;
+    padding: 0.5rem;
+  }
+
+  .col-left .mat-form-field,
+  .col-rigth .mat-form-field {
+    width: 100%;
+  }
+
+  .send {
+    width: 90%;
+  }
+
+  .map-container {
+    height: 85px;
+    /* Modifica según tus necesidades */
+  }
+
+  .day {
+    width: 95%;
+  }
+
+  .hour {
+    width: 95%;
+  }
+
+  .container-first-row-third-form .section-selection .mat-radio-group {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .radio-container {
+    width: 250px;
+    justify-content: space-between;
+  }
+
+  .direction {
+    width: 90%;
+  }
+
+  .mat-form-field-flex>.mat-form-field-infix {
+    padding: 0.3em 0px !important;
+  }
+
+  .mat-form-field-label-wrapper {
+    top: -1.2em;
+  }
+
+  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+    transform: translateY(-0.9em) scale(0.75);
+    width: 133.33333%;
+  }
+
+}
+
+@media only screen and (max-width: 568px) {
+  .container-tabs {
+    height: auto;
+  }
+  .contain-msj{
+    height: auto !important;
+
+  }
+
+  .div-content{
+    max-width: 250px;
+  }
+  .div-content h3{
+    white-space: normal !important;
+  }
+
+}

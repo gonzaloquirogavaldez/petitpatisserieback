@@ -9,7 +9,7 @@ import { Cart } from 'src/app/data/Cart';
 @Component({
   selector: 'app-card',
   templateUrl: './card.component.html',
-  styleUrls: ['./card.component.css']
+  styleUrls: ['./card.component.css','./card-A.component.css','./card-B.component.css','./card-C.component.css']
 })
 export class CardComponent implements OnInit {
 

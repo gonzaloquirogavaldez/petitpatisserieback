@@ -73,6 +73,7 @@ export class CategoriesComponent implements OnInit {
 
   getTypes() {
     this.categoryS.getAllTypes().subscribe((res: any) =>{
+      //console.log(res)
       this.data$ = res.types;
     });
   }
@@ -160,7 +161,7 @@ export class CategoriesComponent implements OnInit {
     Swal.showLoading();
 
     if (this.categoryForm.controls._id.value == null) {
-      console.log(type)
+      //console.log(type)
      this.categoryS.addCategories(type).subscribe((data: any) => {
         Swal.fire({
           title: type.name,

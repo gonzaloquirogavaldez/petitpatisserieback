@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-recovery-pass',
   templateUrl: './recovery-pass.component.html',
-  styleUrls: ['./recovery-pass.component.css']
+  styleUrls: ['./recovery-pass.component.css','./recovery-pass-A.component.css','./recovery-pass-B.component.css']
 })
 export class RecoveryPassComponent implements OnInit {
 

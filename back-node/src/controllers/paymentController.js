@@ -9,6 +9,8 @@ const createOrder = async (req, res) => {
       return res.status(400).json({ message: "Missing access token" });
     }
 
+    //console.log(process.env.MERCADOPAGO_API_KEY)
+
     // Configurar MercadoPago con el access token proporcionado
     mercadopage.configure({
       access_token: process.env.MERCADOPAGO_API_KEY,
@@ -28,12 +30,12 @@ const createOrder = async (req, res) => {
     }
 
     // Validar que el teléfono sea un número con código de área
-const telefono = user.telefono.toString(); // Convertir a cadena en caso de ser un número
-const match = telefono.match(/^(\d{2})(\d{8,9})$/); // Expresión regular para separar código de área y número
+    const telefono = user.telefono.toString(); // Convertir a cadena en caso de ser un número
+    const match = telefono.match(/^(\d{2})(\d{8,9})$/); // Expresión regular para separar código de área y número
 
 
-const codigoArea = match[1]; // Capturar el código de área
-const numero = parseInt(match[2]); // Capturar el número de teléfono
+    const codigoArea = match[1]; // Capturar el código de área
+    const numero = parseInt(match[2]); // Capturar el número de teléfono
 
     // Mapear productos a un formato compatible con MercadoPago
     const mappedItems = items.map(p => ({
@@ -391,7 +393,7 @@ const receiveWebhook = async (req, res) => {
     if (payment.type === "payment") {
       const data = await mercadopage.payment.findById(payment["data.id"]);
       const status = data.status;
-      console.log(status);
+      //console.log(status);
     }
     return res.sendStatus(204);
   } catch (error) {

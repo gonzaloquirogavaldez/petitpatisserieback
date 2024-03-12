@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { SubType } from 'src/app/models/Categories';
 import { CategoriesService } from 'src/app/services/categories.service';
 import Swal from 'sweetalert2';
@@ -89,7 +89,7 @@ export class SutypesComponent implements OnInit {
     }).then(resp => {
       if (resp.value) {
         this.subtypeSer.deleteSubtypes(id).subscribe((res:any) => {
-          // console.log(res),
+          // //console.log(res),
           this.getSubtype();
         },
         (error: any) => {

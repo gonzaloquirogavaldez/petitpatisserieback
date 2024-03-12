@@ -1,0 +1,53 @@
+
+.card .card-body .card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  color: #9c3e65;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 0.45rem auto;
+  cursor: pointer;
+  background: transparent;
+    border: 1px solid transparent;
+}
+
+.card .card-body .quantity-input {
+  display: flex;
+  width: 7rem;
+  gap: 0.25rem;
+  margin: 0.5rem auto;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.card .card-body .quantity-input input {
+  width: 3rem;
+  height: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #aaaaaa;
+  text-align: center;
+}
+
+.card .card-body .quantity-input button {
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #b3b3b3;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #666666;
+  cursor: pointer;
+}
+
+.card .card-body .add-cart {
+  width: 50%;
+  height: 22px;
+  display: flex;
+  justify-content: center;
+}

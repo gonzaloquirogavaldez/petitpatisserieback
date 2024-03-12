@@ -1,0 +1,57 @@
+@media only screen and (max-width: 768px) {
+  ::ng-deep .mat-dialog-container {
+    width: 100%;
+    border-radius: 20px;
+    padding: 0;
+  }
+
+  .cabecera .close {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .body-single-card {
+    padding: 1rem 1.5rem;
+  }
+
+  .body-single-card .pricie {
+    left: 35%;
+    font-size: 1.2rem;
+  }
+
+  .body-single-card .title {
+    font-size: 0.9rem;
+  }
+
+  .body-single-card .description {
+    max-height: 2.2rem;
+    padding: 0.2rem 0.2rem;
+  }
+
+  .quantity-input {
+    width: 5rem;
+  }
+
+  .quantity-input input {
+    width: 2rem;
+    height: 1.2rem;
+  }
+
+  .quantity-input button {
+    height: 1.2rem;
+    width: 1.2rem;
+  }
+
+  .container-button button {
+    padding: 0.4rem 0.7rem;
+    min-width: 7rem;
+    height: 1.8rem;
+    font-size: 0.7rem;
+  }
+
+  .container-button .button-rigth .add {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+}

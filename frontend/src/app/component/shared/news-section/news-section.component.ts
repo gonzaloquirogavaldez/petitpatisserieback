@@ -30,7 +30,7 @@ export class NewsSectionComponent implements OnInit {
     this.emailServ.news(this.myForm.value).subscribe(res => {
       this.commentNgForm.resetForm();
     }, (error: any) => {
-      console.log(error);
+      //console.log(error);
     });
     this.myForm.reset();
   }

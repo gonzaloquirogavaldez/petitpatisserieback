@@ -1,26 +1,38 @@
 version: '3'
-services:
-  backend:
-    build:
-      context: ./backend
-    ports:
-      - "8080:8080"
-    depends_on:
-      - mysql
 
+services:
   frontend:
+    container_name: angular-front
     build:
       context: ./frontend
     ports:
-      - "4200:4200"
+      - "4200:80"
 
-  mysql:
+  back-end:
+    container_name: back-node
     build:
-      context: ./mySQL
+      context: ./back-node
     ports:
-      - "3306:3306"
+      - "4000:4000"
+    links:
+      - mongoDB
     environment:
-      MYSQL_ROOT_PASSWORD: ''
-      MYSQL_DATABASE: test
-      MYSQL_USER: root
-      MYSQL_PASSWORD: Cabezon1245!
+      - DB=mongodb://mongoDB/PetitDB
+      - PORT=4000
+      - SECRET_JWT_SEED=3ST4_3S_L4_P4L4BR4_S3CR3T4
+      - SERVER_CLIENT=http://localhost:4200
+      - SERVER=http://localhost:4000
+      - MERCADOPAGO_API_KEY=TEST-6127318350423097-102417-b75f4d6abaefc21f872715fd1b9af035-201451813
+      - CLIENT_MAIL=petitpatisserie18@gmail.com
+      - CODE_MAIL=hcmz emdy ivzw wpmz
+
+  mongoDB:
+    container_name: mongoDB
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
