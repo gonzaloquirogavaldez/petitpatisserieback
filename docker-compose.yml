@@ -16,8 +16,9 @@ services:
       - "4000:4000"
     links:
       - mongoDB
+    env_file:
+      - ./back-node/.env
     environment:
-      - DB=mongodb://mongoDB/PetitDB
       - PORT=4000
       - SECRET_JWT_SEED=3ST4_3S_L4_P4L4BR4_S3CR3T4
       - SERVER_CLIENT=http://localhost:4200

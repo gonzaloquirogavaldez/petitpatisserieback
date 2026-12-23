@@ -102,5 +102,6 @@
     </div>
   </div>
 
-  <button class="send" style="margin-top: 0.7em;">Reservar</button>
+  <p role="status">{{ mensajeReserva }}</p>
+  <button type="submit" [disabled]="enviando" class="send" style="margin-top: 0.7em;">{{ enviando ? 'Enviando...' : 'Reservar' }}</button>
 </form>

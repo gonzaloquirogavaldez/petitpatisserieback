@@ -1,42 +1,74 @@
-<h2>¿Tienes alguna duda? </h2>
-<h3>Estaremos felices de ayudarte</h3>
-<form [formGroup]="myForm"  #commentNgForm="ngForm" (ngSubmit)="contacto()">
-  <div class="container-first-row">
-    <mat-form-field appearance="outline">
-      <mat-label>Nombre y apellido</mat-label>
-      <input matInput placeholder="Nombre y apellido del que reserva" type="text" formControlName="nombreApellido"
-      [class.is-invalid]="nombreApellidoNovalido">
-      <mat-hint *ngIf="nombreApellidoNovalido">Nombre es obligatorio</mat-hint>
-    </mat-form-field>
-  </div>
-  <div class="container-center">
-    <div class="col-left">
+<section class="contact-page">
+  <header class="contact-intro">
+    <p class="eyebrow">Petit Patisserie</p>
+    <h1>Hagamos algo especial</h1>
+    <p>Consultanos por desayunos y almuerzos empresariales, catering privado o eventos en nuestro espacio. Te responderemos para conversar disponibilidad y propuesta.</p>
+  </header>
+
+  <form [formGroup]="myForm" #commentNgForm="ngForm" (ngSubmit)="contacto()">
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>¿En qué podemos ayudarte?</mat-label>
+        <mat-select formControlName="servicio">
+          <mat-option value="consulta">Consulta general</mat-option>
+          <mat-option value="desayuno-empresarial">Desayuno empresarial</mat-option>
+          <mat-option value="almuerzo-empresarial">Almuerzo empresarial</mat-option>
+          <mat-option value="catering-privado">Catering privado</mat-option>
+          <mat-option value="evento-en-el-local">Evento en nuestro espacio</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre y apellido*</mat-label>
+        <input matInput type="text" formControlName="nombreApellido">
+        <mat-hint *ngIf="nombreApellidoNovalido">El nombre es obligatorio.</mat-hint>
+      </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Correo electrónico*</mat-label>
-        <input matInput placeholder="Correo electrónico" type="email" formControlName="correo"
-          [class.is-invalid]="correoNovalido">
-        <mat-hint  *ngIf="correoNovalido">Email es obligatorio</mat-hint>
+        <input matInput type="email" formControlName="correo">
+        <mat-hint *ngIf="correoNovalido">Ingresá un correo válido.</mat-hint>
       </mat-form-field>
-    </div>
-    <div class="col-rigth">
       <mat-form-field appearance="outline">
         <mat-label>Teléfono*</mat-label>
-        <input matInput placeholder="Teléfono" formControlName="telefono" [class.is-invalid]="telefonoNovalido">
-        <mat-hint *ngIf="telefonoNovalido">Telefono es obligatorio</mat-hint>
+        <input matInput type="tel" formControlName="telefono">
+        <mat-hint *ngIf="telefonoNovalido">Ingresá un teléfono válido.</mat-hint>
       </mat-form-field>
     </div>
-  </div>
-  <div class="container-second-row">
-    <mat-form-field appearance="outline">
-      <mat-label>Mensajes * </mat-label>
-      <textarea matInput
-                cdkTextareaAutosize
-                #autosize="cdkTextareaAutosize"
-                cdkAutosizeMinRows="4"
-                cdkAutosizeMaxRows="20" formControlName="mensaje" [class.is-invalid]="mensajeNovalido"></textarea>
-    </mat-form-field>
-    <mat-hint *ngIf="mensajeNovalido">Rebiza la cantidad de caracteres</mat-hint>
-  </div>
-  <button class="send" style="margin-top: 0.7em;">Enviar</button>
-</form>
 
+    <div class="service-details" *ngIf="esSolicitudServicio">
+      <h2>Contanos un poco más</h2>
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Empresa u organización (opcional)</mat-label>
+          <input matInput formControlName="empresa">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha tentativa</mat-label>
+          <input matInput type="date" formControlName="fechaEvento">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Cantidad aproximada de personas</mat-label>
+          <input matInput type="number" min="1" formControlName="cantidadPersonas">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Modalidad</mat-label>
+          <mat-select formControlName="modalidad">
+            <mat-option value="en-local">En nuestro local</mat-option>
+            <mat-option value="a-domicilio">En otra ubicación / a domicilio</mat-option>
+            <mat-option value="a-definir">A definir</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <mat-form-field appearance="outline" class="message-field">
+      <mat-label>Mensaje*</mat-label>
+      <textarea matInput rows="5" maxlength="1000" formControlName="mensaje" placeholder="Fecha, horario, preferencias o cualquier detalle que nos ayude a preparar una propuesta"></textarea>
+      <mat-hint *ngIf="mensajeNovalido">El mensaje debe tener entre 3 y 1000 caracteres.</mat-hint>
+    </mat-form-field>
+
+    <p class="feedback success" *ngIf="enviado" role="status">¡Gracias! Recibimos tu consulta y pronto nos pondremos en contacto.</p>
+    <p class="feedback error" *ngIf="errorEnvio" role="alert">No pudimos enviar el mensaje. Probá nuevamente en unos minutos.</p>
+    <button class="send" type="submit" [disabled]="enviando">{{ enviando ? 'Enviando…' : 'Enviar consulta' }}</button>
+    <p class="form-note">La solicitud no confirma una reserva. Coordinaremos disponibilidad y detalles por correo o teléfono.</p>
+  </form>
+</section>

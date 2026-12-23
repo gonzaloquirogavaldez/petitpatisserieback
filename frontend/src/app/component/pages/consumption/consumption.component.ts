@@ -25,6 +25,16 @@ export class ConsumptionComponent implements OnInit, AfterViewInit {
     'Confirmar': 'check_circle_outline',
   };
 
+  iconoTexto(tab: string): string {
+    const iconos: Record<string, string> = {
+      Datos: '●',
+      Entrega: '▣',
+      Pagar: '$',
+      Confirmar: '✓'
+    };
+    return iconos[tab] || '•';
+  }
+
   @ViewChild('commentNgForm') commentNgForm!: NgForm;
   @ViewChild('map') mapElement!: ElementRef;
 

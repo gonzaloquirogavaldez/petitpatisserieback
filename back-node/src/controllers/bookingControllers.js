@@ -1,6 +1,13 @@
 const { response } = require('express');
 const nodemailer = require('nodemailer');
 
+const escapeHtml = (value = '') => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 
 const createBooking = async (req, res = response) => {
     const {
@@ -18,66 +25,59 @@ const createBooking = async (req, res = response) => {
         visitaEspecifica,
         visitaNinos
     } = req.body;
-    try {
+    const user = process.env.CLIENT_MAIL?.trim();
+    const pass = process.env.CODE_MAIL?.replace(/\s/g, '');
+    if (!user || !pass) {
+        console.error('Reservas: falta CLIENT_MAIL o CODE_MAIL');
+        return res.status(503).json({ ok: false, msg: 'Servicio de reservas no disponible' });
+    }
 
-        // Configura el correo electrónico
+    try {
         const transporter = nodemailer.createTransport({
             service: 'gmail',
-            auth: {
-                user: process.env.CLIENT_MAIL, // Cambia esto
-                pass: process.env.CODE_MAIL,   // Cambia esto
-            },
+            auth: { user, pass },
+            connectionTimeout: 10000,
+            greetingTimeout: 10000,
+            socketTimeout: 20000,
         });
-        const formattedDate = new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date(diaSeleccionado));
-        // Estructura el cuerpo del correo con los datos de la reserva
+        const formattedDate = new Intl.DateTimeFormat('es-AR', {
+            day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC'
+        }).format(new Date(diaSeleccionado));
         const mailOptions = {
-            from: correo, // Cambia esto por tu dirección de correo
-            to: process.env.CLIENT_MAIL, // Cambia esto por el correo del dueño del café
-            cc: correo,
+            from: user,
+            replyTo: correo,
+            to: process.env.BOOKING_TO?.trim() || 'doblebepaginasweb@gmail.com',
             subject: 'Solicitud de Reserva Petit Patisserie',
             html: `
-                <p>Estimada Belén,</p>
-
-                <p>Quisiera realizar una reserva para visitar su establecimiento. A continuación, detallo la información necesaria:</p>
                 <ul>
-                    <li><strong>Cantidad de Comensales:</strong> ${cantidadComensales}</li>
-                    <li><strong>Nombre y Apellido:</strong> ${nombreApellido}</li>
-                    <li><strong>Correo Electrónico:</strong> ${correo}</li>
-                    <li><strong>DNI:</strong> ${dni}</li>
-                    <li><strong>Teléfono:</strong> ${telefono}</li>
-                    <li><strong>Edad de los Niños:</strong> ${edadNinos}</li>
-                    <li><strong>¿Es un Festejo?:</strong> ${esFestejo}</li>
-                    <li><strong>Hora Seleccionada:</strong> ${horaSeleccionada}</li>
-                    <li><strong>Lugar Deseado:</strong> ${lugarSeleccionado}</li>
-                    <li><strong>Motivo:</strong> ${motivo}</li>
-                    <li><strong>¿Visita Específica?:</strong> ${visitaEspecifica}</li>
-                    <li><strong>¿Visitan Niños?:</strong> ${visitaNinos}</li>
-                    <li><strong>Fecha Seleccionada:</strong> ${formattedDate}</li>
+                    <li><strong>Cantidad de Comensales:</strong> ${escapeHtml(cantidadComensales)}</li>
+                    <li><strong>Nombre y Apellido:</strong> ${escapeHtml(nombreApellido)}</li>
+                    <li><strong>Correo Electrónico:</strong> ${escapeHtml(correo)}</li>
+                    <li><strong>DNI:</strong> ${escapeHtml(dni)}</li>
+                    <li><strong>Teléfono:</strong> ${escapeHtml(telefono)}</li>
+                    <li><strong>Edad de los Niños:</strong> ${escapeHtml(edadNinos)}</li>
+                    <li><strong>¿Es un Festejo?:</strong> ${escapeHtml(esFestejo)}</li>
+                    <li><strong>Hora Seleccionada:</strong> ${escapeHtml(horaSeleccionada)}</li>
+                    <li><strong>Lugar Deseado:</strong> ${escapeHtml(lugarSeleccionado)}</li>
+                    <li><strong>Motivo:</strong> ${escapeHtml(motivo)}</li>
+                    <li><strong>¿Visita Específica?:</strong> ${escapeHtml(visitaEspecifica)}</li>
+                    <li><strong>¿Visitan Niños?:</strong> ${escapeHtml(visitaNinos)}</li>
+                    <li><strong>Fecha Seleccionada:</strong> ${escapeHtml(formattedDate)}</li>
                 </ul>
-
-               <p> Agradecería mucho si pudiera confirmarme la disponibilidad para la fecha y hora indicada.</p>
-
-               <p>Quedo a la espera de su pronta respuesta.</p>
-
-               <p>¡Muchas gracias!</p>
-
-               <p>Atentamente,</p>
-
-               <p>${nombreApellido}</p>
             `,
         };
 
         // Envía el correo electrónico
-        const info = await transporter.sendMail(mailOptions);
+        await transporter.sendMail(mailOptions);
 
         res.status(200).json({
             ok: true,
-            msg: 'Correo electrónico de solicitud de reserva enviado al propietario del café',
+            msg: 'Solicitud de reserva enviada',
         });
 
     } catch (error) {
-        console.error(error);
-        res.status(500).json({
+        console.error('Error SMTP de reservas', error.code, error.command, error.responseCode);
+        res.status(502).json({
             ok: false,
             msg: 'Error al enviar el correo electrónico',
         });
@@ -85,65 +85,38 @@ const createBooking = async (req, res = response) => {
 };
 
 const contactMe = async (req, res = response) => {
-    const {
-        correo,
-        nombreApellido,
-        telefono,
-        mensaje
-    } = req.body;
+    const { correo, nombreApellido, telefono, mensaje, servicio, empresa, fechaEvento, cantidadPersonas, modalidad } = req.body;
     try {
-
-        // Configura el correo electrónico
         const transporter = nodemailer.createTransport({
             service: 'gmail',
-            auth: {
-                user: process.env.CLIENT_MAIL, // Cambia esto
-                pass: process.env.CODE_MAIL,   // Cambia esto
-            },
+            auth: { user: process.env.CLIENT_MAIL, pass: process.env.CODE_MAIL },
         });
-
         const mailOptions = {
-            from: correo,
+            from: process.env.CLIENT_MAIL,
+            replyTo: correo,
             to: process.env.CLIENT_MAIL,
-            subject: 'Solicitud de Contacto Petit Patisserie',
+            subject: `Consulta Petit Patisserie: ${escapeHtml(servicio || 'general')}`,
             html: `
-                <p>Estimada Belén,</p>
-
-                <p>Quisiera contactarme con ustedes:</p>
-
-                <p><strong>Nombre:</strong> ${nombreApellido}</p>
-                <p><strong>Teléfono:</strong> ${telefono}</p>
-                <p><strong>Correo Electrónico:</strong> ${correo}</p>
+                <h2>Nueva consulta desde la web</h2>
+                <p><strong>Tipo de consulta:</strong> ${escapeHtml(servicio || 'Consulta general')}</p>
+                <p><strong>Nombre:</strong> ${escapeHtml(nombreApellido)}</p>
+                <p><strong>Teléfono:</strong> ${escapeHtml(telefono)}</p>
+                <p><strong>Correo:</strong> ${escapeHtml(correo)}</p>
+                <p><strong>Empresa:</strong> ${escapeHtml(empresa || 'No indicada')}</p>
+                <p><strong>Fecha tentativa:</strong> ${escapeHtml(fechaEvento || 'No indicada')}</p>
+                <p><strong>Personas:</strong> ${escapeHtml(cantidadPersonas || 'No indicado')}</p>
+                <p><strong>Modalidad:</strong> ${escapeHtml(modalidad || 'No indicada')}</p>
                 <p><strong>Mensaje:</strong></p>
-                 <p>${mensaje}</p>
-            
-               <p>Quedo a la espera de su pronta respuesta.</p>
-
-               <p>¡Muchas gracias!</p>
-
-               <p>Atentamente,</p>
-
-               <p>${nombreApellido}</p>
+                <p>${escapeHtml(mensaje).replace(/\r?\n/g, '<br>')}</p>
             `,
         };
-
-        // Envía el correo electrónico
-        const info = await transporter.sendMail(mailOptions);
-
-        res.status(200).json({
-            ok: true,
-            msg: 'Correo electrónico de de contacto enviado al propietario del café',
-        });
-
+        await transporter.sendMail(mailOptions);
+        res.status(200).json({ ok: true, msg: 'Consulta enviada al propietario del café' });
     } catch (error) {
         console.error(error);
-        res.status(500).json({
-            ok: false,
-            msg: 'Error al enviar el correo electrónico',
-        });
+        res.status(500).json({ ok: false, msg: 'Error al enviar el correo electrónico' });
     }
 };
-
 const news = async (req, res = response) => {
     const {
         name,

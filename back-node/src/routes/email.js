@@ -1,20 +1,19 @@
 const { Router } = require('express');
-const { check } = require('express-validator');
+const { body, check } = require('express-validator');
 const { createBooking,contactMe,news } = require('../controllers/bookingControllers');
 const { validarCampos } = require('../middlewares/validar-campos');
 const router = Router();
 
-// Ruta para crear una nueva categoría
 router.post(
     '/booking',
-   [
-        check('cantidadComensales', 'El nombre de la categoría es obligatorio').not().isEmpty(),
-        check('diaSeleccionado', 'El nombre de la categoría es obligatorio').not().isEmpty(),
-        check('dni', 'El nombre de la categoría es obligatorio').not().isEmpty(),
-        check('correo', 'El nombre de la categoría es obligatorio').not().isEmpty(),
-        check('horaSeleccionada', 'El nombre de la categoría es obligatorio').not().isEmpty(),
-        check('nombreApellido', 'El nombre de la categoría es obligatorio').not().isEmpty(),
-        check('telefono', 'El nombre de la categoría es obligatorio').not().isEmpty(),
+    [
+        body('cantidadComensales', 'Cantidad inválida').isInt({ min: 1 }),
+        body('diaSeleccionado', 'Fecha inválida').isString().isISO8601({ strict: true }).custom(value => Number.isFinite(Date.parse(value))),
+        body('dni', 'DNI obligatorio').notEmpty(),
+        body('correo', 'Correo inválido').isString().trim().isEmail(),
+        body('horaSeleccionada', 'Hora obligatoria').notEmpty(),
+        body('nombreApellido', 'Nombre obligatorio').notEmpty(),
+        body('telefono', 'Teléfono obligatorio').notEmpty(),
         validarCampos, // Middleware para validar los campos
     ],
     createBooking

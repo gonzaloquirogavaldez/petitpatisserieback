@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'REPLACE_API_URL',
+  apiUrl: 'http://localhost:4000/api/v1',
 };
 
 /*

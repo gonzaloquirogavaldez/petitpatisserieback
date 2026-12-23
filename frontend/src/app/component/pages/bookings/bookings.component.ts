@@ -52,17 +52,32 @@ export class BookingsComponent implements OnInit {
     }
   }
 
+  enviando = false;
+  mensajeReserva = '';
+
   reservar() {
+    if (this.enviando) return;
+    this.mensajeReserva = '';
     if (this.myForm.invalid) {
       return Object.values(this.myForm.controls).forEach(control => {
         control.markAsTouched();
       });
     }
-    this.emailServ.booking(this.myForm.value).subscribe(res => {
+    this.enviando = true;
+    const datos = this.myForm.value;
+    const fecha = datos.diaSeleccionado;
+    const diaSeleccionado = [fecha.getFullYear(), fecha.getMonth() + 1, fecha.getDate()]
+      .map(n => String(n).padStart(2, '0')).join('-');
+    this.emailServ.booking({ ...datos, diaSeleccionado }).subscribe(() => {
+      this.enviando = false;
+      this.mensajeReserva = 'Solicitud enviada. La reserva queda pendiente de confirmación.';
       this.commentNgForm.resetForm();
       this.newFor()
     }, (error: any) => {
-      //console.log(error);
+      this.enviando = false;
+      this.mensajeReserva = error.status === 400
+        ? 'Revisá los datos de la reserva e intent? de nuevo.'
+        : 'No pudimos verificar el envío. Intentá más tarde o contactanos.';
     });
   }
 

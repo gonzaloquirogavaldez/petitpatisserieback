@@ -11,7 +11,7 @@
       <mat-form-field appearance="outline">
         <mat-label>Contraseña*</mat-label>
         <input [type]="showPassword ? 'text' : 'password'" matInput placeholder="Contraseña"  formControlName="password"  [class.is-invalid]="passNoValido">
-        <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
+        <span class="ui-icon" matSuffix role="button" tabindex="0" aria-label="Mostrar u ocultar contraseña" (click)="togglePasswordVisibility()">{{showPassword ? '◉' : '⊘'}}</span>
         <mat-hint *ngIf="passNoValido">La contraseña no es valida</mat-hint>
       </mat-form-field>
     </div>

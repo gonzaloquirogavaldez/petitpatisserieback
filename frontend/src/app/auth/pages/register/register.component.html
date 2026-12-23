@@ -18,14 +18,14 @@
       <mat-form-field appearance="outline">
         <mat-label>Contraseña*</mat-label>
         <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Contraseña"  formControlName="password" [class.is-invalid]="passwordValido">
-        <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
+        <span class="ui-icon" matSuffix role="button" tabindex="0" aria-label="Mostrar u ocultar contraseña" (click)="togglePasswordVisibility()">{{showPassword ? '◉' : '⊘'}}</span>
         <mat-hint *ngIf="passwordValido">La contraseña es invalida</mat-hint>
         <mat-error *ngIf="myForm.get('password2')?.hasError('notEqual')">Las contraseñas no coinciden</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Repita Contraseña*</mat-label>
         <input [type]="showPassword ? 'text' : 'password'" name="password" matInput placeholder="Repita Contraseña"  formControlName="password2" [class.is-invalid]="password2NoValido">
-        <mat-icon matSuffix (click)="togglePasswordVisibility()"> {{showPassword?'visibility':'visibility_off'}}</mat-icon>
+        <span class="ui-icon" matSuffix role="button" tabindex="0" aria-label="Mostrar u ocultar contraseña" (click)="togglePasswordVisibility()">{{showPassword ? '◉' : '⊘'}}</span>
         <mat-hint *ngIf="password2NoValido">La contraseña es invalida</mat-hint>
         <mat-error *ngIf="myForm.get('password2')?.hasError('notEqual')">Las contraseñas no coinciden</mat-error>
       </mat-form-field>

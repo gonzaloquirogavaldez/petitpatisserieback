@@ -14,8 +14,17 @@ export class ContactComponent implements OnInit {
     nombreApellido: ['', Validators.required],
     correo: ['', [Validators.required, Validators.email, Validators.pattern('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$')]],
     telefono: ['', [Validators.required, Validators.pattern('^[0-9]{9,10}$')]],
-    mensaje: ['', [Validators.minLength(3),Validators.maxLength(200)]]
+    servicio: ['consulta', Validators.required],
+    empresa: [''],
+    fechaEvento: [''],
+    cantidadPersonas: ['', Validators.pattern('^[0-9]+$')],
+    modalidad: [''],
+    mensaje: ['', [Validators.required, Validators.minLength(3),Validators.maxLength(1000)]]
   });
+
+  enviando = false;
+  enviado = false;
+  errorEnvio = false;
 
   constructor(private fb: FormBuilder, private emailServ: EmailsService) { }
 
@@ -27,11 +36,21 @@ export class ContactComponent implements OnInit {
         control.markAsTouched();
       });
     }
+    this.enviando = true;
+    this.errorEnvio = false;
     this.emailServ.contact(this.myForm.value).subscribe(res => {
+      this.enviando = false;
+      this.enviado = true;
       this.commentNgForm.resetForm();
+      this.myForm.patchValue({ servicio: 'consulta', modalidad: '' });
     }, (error: any) => {
-      //console.log(error);
+      this.enviando = false;
+      this.errorEnvio = true;
     });
+  }
+
+  get esSolicitudServicio(): boolean {
+    return this.myForm.get('servicio')?.value !== 'consulta';
   }
 
   get nombreApellidoNovalido() {
